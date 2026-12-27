@@ -2,10 +2,13 @@
 import numpy as np
 import pandas as pd
 
+import surge
+
 FAST, SLOW = 60, 240          # 均線
 RECENT = 20                   # 保留最近幾個交易日內的黃金交叉
 KD_N = 9                      # KD(9,3,3)
 MACD_P = (12, 26, 9)
+MIN_BARS = 30                 # 上市天數少於這個數字就不列入
 VP_WINDOWS = (60, 120, 240)   # 分價圖回看天數
 VP_BINS = 40                  # 分價圖價格格數
 SHOW_D, SHOW_W, SHOW_M = 240, 104, 60
@@ -84,12 +87,10 @@ def last_cross(ma_f, ma_s):
 def analyse(df):
     """df: DatetimeIndex + o,h,l,c,v。回傳 (清單摘要, 圖表明細) 或 None。"""
     df = df[(df.c > 0) & (df.h > 0) & (df.l > 0)].dropna()
-    if len(df) < SLOW + 1:
+    if len(df) < MIN_BARS:
         return None
     ma_f, ma_s = df.c.rolling(FAST).mean(), df.c.rolling(SLOW).mean()
     ago = last_cross(ma_f, ma_s)
-    if ago is None:
-        return None
     dk, dd = kd(df)
     dif, dea = macd(df.c)
     out, last = {}, {}
@@ -108,16 +109,20 @@ def analyse(df):
                 "f": r(ma_f.iloc[-n:]), "s": r(ma_s.iloc[-n:]),
                 "k": r(dk[-n:], 1), "d": r(dd[-n:], 1),
                 "dif": r(dif.iloc[-n:], 3), "dea": r(dea.iloc[-n:], 3)}
+    fs_d, fs_s = surge.chart_and_summary(df, n)
+    out["d"].update(fs_d)
+    out["six"] = fs_s.pop("table")
     out["vp"] = {str(w): volume_profile(df.iloc[-w:]) for w in VP_WINDOWS}
     c = df.c
     summary = {
         "close": round(float(c.iloc[-1]), 2),
         "chg": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2),
-        "ago": ago, "cross": t[-1 - ago],
+        "ago": ago, "cross": None if ago is None else t[-1 - ago],
         "lots": int(df.v.iloc[-20:].mean() / 1000),
         "kd": [round(float(dk[-1]), 1), round(float(dd[-1]), 1)],
         "kw": last["w"], "km": last["m"],
         "osc": round(float(dif.iloc[-1] - dea.iloc[-1]), 3),
         "vp": {w: (v["pos"] if v else None) for w, v in out["vp"].items()},
+        **fs_s,
     }
     return summary, out

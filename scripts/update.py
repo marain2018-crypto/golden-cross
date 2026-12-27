@@ -15,10 +15,11 @@ from indicators import analyse
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
 TPE = timezone(timedelta(hours=8))
-# True = 還原除權息股價；False = 一般未還原股價。兩者的交叉日期可能不同。
-ADJUST = True
+# False = 一般股價（和 TradingView 預設、多數看盤軟體相同）；True = 還原除權息股價。
+ADJUST = False
 MIN_OK = 0.8      # 成功率低於 80% 就中止，不拿殘缺資料覆蓋網站
 CHUNK = 80
+DEMO_N = int(os.environ.get("DEMO_N", 900))
 LISTS = [
     ("上市", ".TW", "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL", "Code", "Name"),
     ("上櫃", ".TWO", "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes", "SecuritiesCompanyCode", "CompanyName"),
@@ -111,7 +112,7 @@ def demo():
     end = pd.Timestamp("2026-12-25")
     idx = pd.bdate_range(end=end, periods=1700)
     names, data = {}, {}
-    for i in range(900):
+    for i in range(DEMO_N):
         n = len(idx)
         vol = rng.uniform(.012, .024)
         phase, per = rng.uniform(0, 6.28), rng.uniform(380, 800)
@@ -149,7 +150,7 @@ def main():
     day = Counter(x.index[-1] for x in data.values()).most_common(1)[0][0]
     shutil.rmtree(OUT / "stocks", ignore_errors=True)
     (OUT / "stocks").mkdir(parents=True)
-    rows, scanned = [], 0
+    rows, everything, scanned = [], [], 0
     for t, df in data.items():
         df = df[df.index <= day]
         if df.empty or df.index[-1] != day:
@@ -159,9 +160,14 @@ def main():
         if not hit:
             continue
         code, name, market = names[t]
-        rows.append({"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]})
+        row = {"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]}
+        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")})
+        if hit[0]["ago"] is not None:
+            rows.append(row)
         vault.write(OUT / "stocks" / f"{vault.name(code)}.json", hit[1])
     rows.sort(key=lambda x: (x["ago"], -x["lots"]))
+    everything.sort(key=lambda x: x["code"])
+    vault.write(OUT / "all.json", everything)
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows}
     vault.write(OUT / "latest.json", meta)
