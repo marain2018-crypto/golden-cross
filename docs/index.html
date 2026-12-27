@@ -21,6 +21,11 @@ header p{margin:8px 0 0;color:var(--mute);font-size:15px}
 #n{font-size:clamp(48px,7vw,80px);font-weight:300;line-height:.9;color:var(--sky)}
 #demo{background:var(--poc);color:#240010;padding:8px clamp(16px,3vw,40px);font-weight:500;font-size:15px}
 </style>
+<style>
+#note{position:sticky;top:0;z-index:5;background:#f2f7fc;color:#0a2540;padding:8px clamp(16px,3vw,40px);font-size:15px;text-align:center}
+#note b{font-weight:700}
+</style>
+<div id="note" role="note"><b>僅提供參考</b>，不構成投資建議或買賣推薦，投資請自行判斷並承擔風險。</div>
 <div id="demo" hidden>目前是模擬資料，股票名稱與價格皆為虛構，只供試用操作。</div>
 <style>
 #lock{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;padding:16px}
@@ -30,7 +35,7 @@ header p{margin:8px 0 0;color:var(--mute);font-size:15px}
 #lock button{height:48px;border:0;border-radius:6px;background:var(--sky);color:#06213a;font-weight:600;cursor:pointer}#lock button:disabled{opacity:.6}
 #bad{margin:0;color:var(--up);min-height:1.5em}
 </style>
-<div id="lock" hidden><form id="lf"><h2>黃金交叉選股</h2><label for="pw">請輸入密碼</label><input id="pw" type="password" autocomplete="current-password" required><label class="rem"><input id="rem" type="checkbox">在這台裝置記住我</label><button id="go">進入</button><p id="bad" role="alert"></p></form></div>
+<div id="lock" hidden><form id="lf"><h2>黃金交叉選股</h2><label for="pw">請輸入密碼</label><input id="pw" type="password" autocomplete="current-password" required><label class="rem"><input id="rem" type="checkbox">在這台裝置記住我</label><button id="go">進入</button><p id="bad" role="alert"></p><p class="mute" style="margin:0;font-size:14px">本網站資訊僅提供參考，不構成投資建議或買賣推薦，投資請自行判斷並承擔風險。</p></form></div>
 <header><div><h1>60MA 剛穿越 240MA</h1><p id="meta">載入資料中</p></div><div><span id="n"></span> <span id="nu" class="mute"></span></div></header>
 <style>
 #f{display:flex;flex-wrap:wrap;gap:12px 28px;padding:14px clamp(16px,3vw,40px);background:var(--deep)}
