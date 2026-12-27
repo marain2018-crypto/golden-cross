@@ -1,0 +1,32 @@
+# 黃金交叉選股
+
+每個交易日盤後掃描台股上市、上櫃普通股，找出 60MA 剛向上穿越 240MA 的股票。
+
+## 上線步驟（只需做一次）
+1. 在 GitHub 建立新的儲存庫，預設分支為 `main`。免費帳號使用 GitHub Pages 需設為公開（Public）。
+2. 先到 **Settings → Pages → Build and deployment → Source**，選 **GitHub Actions**。
+3. 到 **Settings → Secrets and variables → Actions → New repository secret**，名稱填 `SITE_PASSWORD`，內容填你要的網站密碼（至少 12 個字元，不要和其他網站共用）。
+4. 把這個資料夾的所有內容上傳到儲存庫，包含隱藏的 `.github` 資料夾。
+5. 到 **Actions** 查看「盤後更新」。成功後，網址會顯示在該次執行的頁面上。
+
+之後週一至週五台灣時間 18:17 自動執行（GitHub 排程可能延遲）。也可以在 Actions 按 **Run workflow** 手動更新。
+
+更換密碼：更新 `SITE_PASSWORD` 後按一次 **Run workflow**。舊版資料仍留在 Git 紀錄中，知道舊密碼的人仍可解開舊清單。
+
+資料以 AES-256 加密，但加密檔是公開的，任何人都能離線猜密碼，所以請用長密碼。
+
+## 修改條件
+- 均線天數、KD、MACD、分價圖天數與格數：`scripts/indicators.py` 最上方
+- 還原／未還原股價：`scripts/update.py` 的 `ADJUST`
+- 執行時間：`.github/workflows/update.yml` 的 `cron`（UTC，台灣時間減 8 小時）
+
+## 在自己的電腦執行
+    pip install -r requirements.txt
+    python scripts/update.py --demo   # 模擬資料；真實資料需先設定環境變數 SITE_PASSWORD
+    python -m http.server -d docs     # 開啟 http://localhost:8000
+
+## 資料來源與限制
+- 股票清單：證交所、櫃買中心 OpenAPI。歷史價量：Yahoo Finance（透過非官方套件 yfinance，可能限流或失效）。
+- 成功下載率低於 80% 時會中止，網站保留前一次的資料。
+- 上市未滿 241 個交易日、當日無交易的股票與 ETF 不列入。
+- 公開或商業使用前，請確認各資料來源的授權條款。
