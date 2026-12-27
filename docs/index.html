@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黃金交叉選股</title>
+<meta name="claude:search" content="台股黃金交叉選股工具：篩出 60 日均線剛向上穿越 240 日均線的股票，可依交叉天數與是否站上分價圖最大量區篩選，並查看 K 線、分價圖、MACD 及日、週、月 KD 走勢圖。深藍色介面，左側清單、右側圖表。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--line:#24435f;--ink:#f2f7fc;--mute:#a9bfd4;--sky:#8fd3ff;--fast:#3987e5;--slow:#c98500;--up:#ff6b6b;--dn:#2fc08a;--poc:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mute{color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:24px clamp(16px,3vw,40px) 20px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0;font-weight:700}
+header p{margin:8px 0 0;color:var(--mute);font-size:15px}
+#n{font-size:clamp(48px,7vw,80px);font-weight:300;line-height:.9;color:var(--sky)}
+#demo{background:var(--poc);color:#240010;padding:8px clamp(16px,3vw,40px);font-weight:500;font-size:15px}
+</style>
+<div id="demo" hidden>目前是模擬資料，股票名稱與價格皆為虛構，只供試用操作。</div>
+<style>
+#lock{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;padding:16px}
+#lock form{width:min(380px,100%);display:grid;gap:12px}
+#lock h2{margin-bottom:4px}#lock input[type=password]{height:48px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 12px;font-size:16px}
+#lock .rem{display:flex;gap:10px;align-items:center;min-height:44px}#lock .rem input{width:20px;height:20px}
+#lock button{height:48px;border:0;border-radius:6px;background:var(--sky);color:#06213a;font-weight:600;cursor:pointer}#lock button:disabled{opacity:.6}
+#bad{margin:0;color:var(--up);min-height:1.5em}
+</style>
+<div id="lock" hidden><form id="lf"><h2>黃金交叉選股</h2><label for="pw">請輸入密碼</label><input id="pw" type="password" autocomplete="current-password" required><label class="rem"><input id="rem" type="checkbox">在這台裝置記住我</label><button id="go">進入</button><p id="bad" role="alert"></p></form></div>
+<header><div><h1>60MA 剛穿越 240MA</h1><p id="meta">載入資料中</p></div><div><span id="n"></span> <span id="nu" class="mute"></span></div></header>
+<style>
+#f{display:flex;flex-wrap:wrap;gap:12px 28px;padding:14px clamp(16px,3vw,40px);background:var(--deep)}
+#f>div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:0;background:none;min-height:44px;padding:0 12px;border-radius:6px;cursor:pointer;color:var(--mute);font-size:15px}
+.seg button:hover{background:var(--line);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sky);color:#06213a;font-weight:600}
+</style>
+<div id="f">
+<div><span class="mute">交叉發生</span><span class="seg" data-k="ago"></span></div>
+<div><span class="mute">股價對最大量區</span><span class="seg" data-k="pos"></span></div>
+<div><span class="mute">分價圖回看</span><span class="seg" data-k="win"></span></div>
+<div><span class="mute">市場</span><span class="seg" data-k="mkt"></span></div>
+</div>
+<style>
+main{display:grid;grid-template-columns:330px minmax(0,1fr)}
+#side{border-right:1px solid var(--line)}
+#side>label{display:block;padding:12px 16px 12px clamp(16px,3vw,40px)}
+#q{width:100%;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 12px;font-size:16px}
+#list{max-height:1180px;overflow-y:auto}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:10px 16px 10px clamp(16px,3vw,40px);cursor:pointer}
+.row:hover{background:#103252}.row[aria-current=true]{background:#174468}
+.row b{font-weight:600}.row small{font-size:13px;color:var(--mute)}.row>:nth-child(even){text-align:right}
+#empty{padding:24px 16px 24px clamp(16px,3vw,40px);color:var(--mute)}
+#det{padding:20px clamp(16px,3vw,40px) 40px}
+#top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+h2{margin:0;font-size:28px;line-height:1.2}#px{font-size:28px;font-weight:300}
+#facts{display:flex;flex-wrap:wrap;gap:4px 24px;margin:8px 0 16px;font-size:15px}
+section{margin-top:18px}
+h3{margin:0;font-size:16px;font-weight:600;display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline}
+h3 span{font-size:13px;font-weight:400;color:var(--mute)}
+h3 i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+svg{display:block;width:100%;touch-action:pan-y}svg text{font-size:13px;fill:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+footer{padding:20px clamp(16px,3vw,40px) 32px;background:var(--deep);color:var(--mute);font-size:14px}
+footer p{max-width:80ch;margin:0 0 6px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#side{border:0}#list{max-height:300px}#det{border-top:4px solid var(--line)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><div id="side"><label><input id="q" type="search" placeholder="搜尋代號或名稱" aria-label="搜尋代號或名稱"></label><div id="list"></div><p id="empty" hidden></p></div>
+<div id="det" hidden>
+<div id="top"><h2 id="nm"></h2><span id="px"></span></div><div id="facts"></div>
+<section><h3>日 K 線與分價圖 <span id="r-p"></span></h3><svg id="p" height="340" role="img" aria-label="日K線、60MA、240MA 與分價圖"></svg></section>
+<section><h3>成交量 <span id="r-v"></span></h3><svg id="v" height="80" role="img" aria-label="每日成交量"></svg></section>
+<section><h3>MACD <span id="r-m"></span></h3><svg id="m" height="140" role="img" aria-label="MACD 走勢"></svg></section>
+<section><h3>日 KD <span id="r-kd"></span></h3><svg id="kd" height="140" role="img" aria-label="日KD 走勢"></svg></section>
+<div class="two"><section><h3>週 KD <span id="r-kw"></span></h3><svg id="kw" height="150" role="img" aria-label="週KD 走勢"></svg></section>
+<section><h3>月 KD <span id="r-km"></span></h3><svg id="km" height="150" role="img" aria-label="月KD 走勢"></svg></section></div>
+</div></main>
+<footer><p>黃金交叉：前一日 60MA ≤ 240MA，當日 60MA > 240MA，且至今仍在上方。KD 為 (9,3,3)，MACD 為 (12,26,9)，柱狀體為 DIF − MACD。週、月 KD 含尚未結束的當期。</p>
+<p>分價圖是把每日成交量平均攤在當天高低價之間的估算，最大量區會和看盤軟體的逐筆分價略有差異。「站上」指收盤價高於最大量區上緣。</p>
+<p id="adj"></p><p>資料可能有誤或延遲。本頁只列出符合技術條件的股票，不是買賣建議。</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KEY=null;
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+async function derive(pw,b){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(b.salt),iterations:b.iter},m,256)}
+const dec=async(b,k)=>b.enc?JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(b.iv)},k,un(b.ct)))):b;
+const NS='http://www.w3.org/2000/svg';
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
+const C=Object.fromEntries(['up','dn','fast','slow','poc','line','ink','mute','sky'].map(k=>[k,css(k)]));
+const OPT={ago:[[0,'最新日'],[2,'3 日內'],[4,'5 日內'],[9,'10 日內'],[19,'20 日內']],pos:[['all','不限'],['1','已站上'],['0','在量區內'],['-1','未站上']],win:[['60','60 日'],['120','120 日'],['240','240 日']],mkt:[['all','全部'],['上市','上市'],['上櫃','上櫃']]};
+let S={ago:4,pos:'all',win:'120',mkt:'all'},D=null,cur=null,J=null,hov=null,token=0;
+try{const s=JSON.parse(localStorage.getItem('gc-filter')||'{}');for(const k in OPT)if(OPT[k].some(o=>o[0]===s[k]))S[k]=s[k]}catch(e){}
+const POS={1:'已站上最大量區',0:'在最大量區內','-1':'未站上最大量區'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const nf=(x,d=2)=>x==null?'無':Number(x).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>0?'▲':x<0?'▼':'')+nf(Math.abs(x))+'%',cl=x=>x>0?'up':x<0?'dn':'';
+const agoT=a=>a?`${a} 個交易日前交叉`:'最新交易日交叉';
+function segs(){document.querySelectorAll('.seg').forEach(g=>{const k=g.dataset.k;g.replaceChildren(...OPT[k].map(([v,t])=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',S[k]===v);b.onclick=()=>{S[k]=v;try{localStorage.setItem('gc-filter',JSON.stringify(S))}catch(e){}[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();facts();draw()};return b}))})}
+function list(){
+ if(!D)return;const q=$('q').value.trim().toLowerCase();
+ const L=D.stocks.filter(s=>s.ago<=S.ago&&(S.pos==='all'||String(s.vp[S.win])===S.pos)&&(S.mkt==='all'||s.market===S.mkt)&&(!q||(s.code+s.name).toLowerCase().includes(q)));
+ $('n').textContent=L.length;$('nu').textContent='檔符合';
+ $('list').replaceChildren(...L.map(s=>{const b=el('button','row');b.type='button';b.dataset.c=s.code;
+  b.append(el('b','',`${s.code} ${s.name}`),el('span',cl(s.chg),`${nf(s.close)} ${sg(s.chg)}`),el('small','',agoT(s.ago)),el('small','',POS[s.vp[S.win]]||'無分價資料'));
+  b.onclick=()=>{open(s);if(innerWidth<=900)$('det').scrollIntoView()};return b}));
+ $('empty').hidden=L.length>0;$('empty').textContent=D.stocks.length?'沒有符合的股票。可以把交叉天數放寬，或把最大量區條件改成「不限」。':'近 20 個交易日沒有股票出現黃金交叉。';
+ mark();if(L.length&&!L.includes(cur))open(L[0]);if(!L.length){cur=J=null;token++;$('det').hidden=true}
+}
+function mark(){document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-current',!!cur&&b.dataset.c===cur.code))}
+async function open(s){cur=s;J=null;hov=null;const t=++token;mark();$('det').hidden=false;$('nm').textContent=`${s.code} ${s.name}`;$('px').textContent=`${nf(s.close)}  ${sg(s.chg)}`;$('px').className=cl(s.chg);draw();facts();
+ try{const r=await fetch(`data/stocks/${encodeURIComponent(s.file||s.code)}.json`);if(!r.ok)throw 0;const j=await dec(await r.json(),KEY);if(t!==token)return;J=j;facts();draw()}catch(e){if(t===token)$('facts').textContent='這檔的圖表資料載入失敗，請再點一次。'}}
+function facts(){if(!cur||!J)return $('facts').replaceChildren();const v=J.vp[S.win];
+ $('facts').replaceChildren(...[`${cur.cross} 黃金交叉`,v?`${POS[v.pos]}（${nf(v.a)}～${nf(v.b)}）`:'無分價資料',`20 日均量 ${nf(cur.lots,0)} 張`,cur.market].map(x=>el('span','',x)))}
+const mk=(s,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;s.append(e);return e};
+const AX=58;
+function frame(id,lo,hi,ticks,fmt,right=0){const s=$(id),W=s.clientWidth,H=+s.getAttribute('height');s.replaceChildren();const y=v=>8+(hi-v)/((hi-lo)||1)*(H-32);
+ ticks.forEach(v=>{mk(s,'line',{x1:0,x2:W-AX,y1:y(v),y2:y(v),stroke:C.line});mk(s,'text',{x:W-AX+6,y:y(v)+4},fmt(v))});return{s,W,H,y,w:W-AX-right}}
+function xlab(f,t,x){const n=Math.max(2,Math.floor(f.w/110));for(let i=0;i<n;i++){const j=Math.round(i*(t.length-1)/n);mk(f.s,'text',{x:x(j),y:f.H-4},t[j].slice(0,7).replace('-','/'))}}
+function path(f,a,x,c){let d='',on=0;a.forEach((v,i)=>{if(v==null){on=0;return}d+=(on?'L':'M')+x(i).toFixed(1)+' '+f.y(v).toFixed(1);on=1});mk(f.s,'path',{d,fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round'})}
+const nice=(lo,hi,n=4)=>{const r=(hi-lo)||1,p=10**Math.floor(Math.log10(r/n)),st=[1,2,5,10].map(k=>k*p).find(k=>r/k<=n)||p*10,o=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-6;v+=st)o.push(+v.toPrecision(10));return o};
+const key=(id,date,items)=>{$(id).replaceChildren(date+'　',...items.flatMap(([c,t])=>{const w=el('span');w.style.cssText='display:inline-block;margin-right:12px';if(c){const i=el('i');i.style.background=c;w.append(i)}w.append(t);return w}))};
+const reads=[];
+function hook(f,n,x,cb){const l=mk(f.s,'line',{y1:4,y2:f.H-22,stroke:C.ink,'stroke-dasharray':'3 3',visibility:'hidden'});
+ const at=e=>{const r=f.s.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-x(0))/(x(1)-x(0)))))};
+ f.s.onpointermove=f.s.onpointerdown=e=>cb(at(e));f.s.onpointerleave=()=>cb(null);
+ return i=>{l.setAttribute('visibility',i==null?'hidden':'visible');if(i!=null){l.setAttribute('x1',x(i));l.setAttribute('x2',x(i))}}}
+function kdChart(id,o,right,cb){const f=frame(id,0,100,[20,50,80],String,right),n=o.t.length,x=i=>(i+.5)*f.w/n;path(f,o.d,x,C.slow);path(f,o.k,x,C.fast);xlab(f,o.t,x);
+ const read=i=>{const j=i??n-1;key('r-'+id,o.t[j],[[C.fast,'K '+nf(o.k[j],1)],[C.slow,'D '+nf(o.d[j],1)]])};let mv;const own=i=>{mv(i);read(i)};mv=hook(f,n,x,cb||own);read(null);return own}
+function draw(){
+ if(!J){['p','v','m','kd','kw','km'].forEach(i=>{$(i).replaceChildren();$('r-'+i).textContent=''});return}
+ const d=J.d,n=d.t.length,vp=J.vp[S.win],W=$('p').clientWidth,R=Math.round(Math.min(170,(W-AX)*.22));
+ const all=[...d.h,...d.l,...d.f,...d.s,...(vp?[vp.lo,vp.lo+vp.step*vp.vol.length]:[])].filter(v=>v!=null),lo=Math.min(...all),hi=Math.max(...all);
+ reads.length=0;const go=i=>reads.forEach(f=>f(i));
+ const f=frame('p',lo,hi,nice(lo,hi),v=>nf(v,hi<50?1:0),R),x=i=>(i+.5)*f.w/n,bw=Math.max(1,f.w/n*.65);
+ if(vp){const mx=Math.max(...vp.vol);vp.vol.forEach((v,i)=>{const a=f.y(vp.lo+vp.step*(i+1)),b=f.y(vp.lo+vp.step*i),w=v/mx*(R-10);mk(f.s,'rect',{x:f.w+8,y:a+.5,width:w,height:Math.max(1,b-a-1),fill:i===vp.poc?C.poc:'#47708f'})});
+  mk(f.s,'rect',{x:0,y:f.y(vp.b),width:f.w+8,height:Math.max(2,f.y(vp.a)-f.y(vp.b)),fill:C.poc,opacity:.3})}
+ const st=n-+S.win;if(st>0)mk(f.s,'line',{x1:x(st)-bw,x2:x(st)-bw,y1:8,y2:f.H-24,stroke:C.mute,'stroke-dasharray':'2 5'});
+ d.c.forEach((c,i)=>{const u=c>=d.o[i],k=u?C.up:C.dn,a=f.y(Math.max(c,d.o[i])),b=f.y(Math.min(c,d.o[i]));mk(f.s,'line',{x1:x(i),x2:x(i),y1:f.y(d.h[i]),y2:f.y(d.l[i]),stroke:k});mk(f.s,'rect',{x:x(i)-bw/2,y:a,width:bw,height:Math.max(1,b-a),fill:k})});
+ path(f,d.s,x,C.slow);path(f,d.f,x,C.fast);
+ const ci=d.t.indexOf(cur.cross);if(ci>=0)mk(f.s,'circle',{cx:x(ci),cy:f.y(d.f[ci]),r:6,fill:C.sky,stroke:'#0a2540','stroke-width':2});
+ xlab(f,d.t,x);const rp=i=>{const j=i??n-1;key('r-p',d.t[j],[[0,`開 ${nf(d.o[j])} 高 ${nf(d.h[j])} 低 ${nf(d.l[j])} 收 ${nf(d.c[j])}`],[C.fast,'60MA '+nf(d.f[j])],[C.slow,'240MA '+nf(d.s[j])],[C.poc,'最大量區'],[C.sky,'黃金交叉']])};
+ const a=hook(f,n,x,go);reads.push(a,rp);
+ const vm=Math.max(...d.v),g=frame('v',0,vm,[vm/2,vm],v=>v>=1e7?nf(v/1e7,1)+'萬':nf(v/1e3,0),R);d.v.forEach((v,i)=>mk(g.s,'rect',{x:x(i)-bw/2,y:g.y(v),width:bw,height:g.y(0)-g.y(v),fill:d.c[i]>=d.o[i]?C.up:C.dn}));
+ reads.push(hook(g,n,x,go),i=>key('r-v',d.t[i??n-1],[[0,nf(d.v[i??n-1]/1000,0)+' 張']]));
+ const os=d.dif.map((v,i)=>v-d.dea[i]),mm=Math.max(...[...d.dif,...d.dea,...os].map(Math.abs))||1,h=frame('m',-mm,mm,[-mm/2,0,mm/2],v=>nf(v,mm<2?2:1),R);
+ os.forEach((v,i)=>mk(h.s,'rect',{x:x(i)-bw/2,y:Math.min(h.y(0),h.y(v)),width:bw,height:Math.max(.5,Math.abs(h.y(0)-h.y(v))),fill:v>=0?C.up:C.dn}));path(h,d.dea,x,C.slow);path(h,d.dif,x,C.fast);
+ reads.push(hook(h,n,x,go),i=>{const j=i??n-1;key('r-m',d.t[j],[[C.fast,'DIF '+nf(d.dif[j])],[C.slow,'MACD '+nf(d.dea[j])],[0,'柱狀體 '+nf(os[j])]])});
+ reads.push(kdChart('kd',d,R,go));kdChart('kw',J.w,0);kdChart('km',J.m,0);go(null);
+}
+$('q').oninput=list;segs();
+let w0=0;new ResizeObserver(()=>{const w=$('det').clientWidth;if(w&&w!==w0){w0=w;draw()}}).observe($('det'));
+fetch('data/latest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async b=>{if(!b.enc)return start(b);
+ let k=null;try{k=localStorage.getItem('gc-key')}catch(e){}
+ if(k)try{KEY=await imp(un(k));return start(await dec(b,KEY))}catch(e){}
+ $('lock').hidden=false;$('pw').focus();
+ $('lf').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('bad').textContent='';let d;
+  try{const raw=await derive($('pw').value,b);KEY=await imp(raw);d=await dec(b,KEY);if($('rem').checked)try{localStorage.setItem('gc-key',btoa(String.fromCharCode(...new Uint8Array(raw))))}catch(e){}}catch(e){$('bad').textContent='密碼不正確，請再試一次。';$('pw').select()}
+  $('go').disabled=false;if(d){$('pw').value='';$('lock').hidden=true;start(d)}}
+}).catch(()=>{$('meta').textContent='資料載入失敗，請重新整理頁面。'});
+function start(d){D=d;$('demo').hidden=!d.demo;
+ const old=!d.demo&&(Date.now()-new Date(d.date+'T14:00:00+08:00'))/864e5>5;
+ $('meta').textContent=`資料日期 ${d.date}，共掃描 ${nf(d.scanned,0)} 檔`+(old?'。資料已超過 5 天未更新，請確認是否連假或更新失敗':d.demo?'':'，每個交易日盤後更新');
+ $('adj').textContent=d.adjusted?'均線與股價採還原權息價，和未還原的看盤軟體相比，交叉日期可能不同。':'均線與股價採未還原權息價。';list()}
+}
+</script></body></html>

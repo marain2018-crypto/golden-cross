@@ -1,0 +1,172 @@
+"""盤後更新：抓上市＋上櫃普通股 → 篩 60MA 黃金交叉 240MA → 輸出 docs/data。
+用法： python scripts/update.py          真實資料
+       python scripts/update.py --demo   模擬資料（不連網）
+"""
+import argparse, base64, hashlib, hmac, json, os, re, shutil, sys, time
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+from indicators import analyse
+
+OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
+TPE = timezone(timedelta(hours=8))
+# True = 還原除權息股價；False = 一般未還原股價。兩者的交叉日期可能不同。
+ADJUST = True
+MIN_OK = 0.8      # 成功率低於 80% 就中止，不拿殘缺資料覆蓋網站
+CHUNK = 80
+LISTS = [
+    ("上市", ".TW", "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL", "Code", "Name"),
+    ("上櫃", ".TWO", "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes", "SecuritiesCompanyCode", "CompanyName"),
+]
+
+
+class Vault:
+    """有設定 SITE_PASSWORD 時，用 PBKDF2 + AES-256-GCM 加密所有輸出資料。"""
+    ITER = 600_000
+
+    def __init__(self, password):
+        self.key = None
+        if password:
+            from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+            site = "golden-cross|" + os.environ.get("GITHUB_REPOSITORY", "local")
+            self.salt = hashlib.sha256(site.encode()).digest()[:16]   # 每個網站不同，每天固定
+            self.key = hashlib.pbkdf2_hmac("sha256", password.encode(), self.salt, self.ITER, 32)
+            self.aes = AESGCM(self.key)
+
+    def name(self, code):
+        """加密時檔名也不透露股票代號。"""
+        return hmac.new(self.key, code.encode(), "sha256").hexdigest()[:24] if self.key else code
+
+    def write(self, path, obj):
+        text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        if self.key:
+            iv = os.urandom(12)
+            b64 = lambda x: base64.b64encode(x).decode()
+            text = json.dumps({"enc": 1, "iter": self.ITER, "salt": b64(self.salt), "iv": b64(iv),
+                               "ct": b64(self.aes.encrypt(iv, text.encode(), None))})
+        path.write_text(text, "utf-8")
+
+
+def stock_list():
+    res = {}
+    for market, suffix, url, ck, nk in LISTS:
+        for attempt in range(4):
+            try:
+                q = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=40)
+                q.raise_for_status()
+                got = {x[ck].strip() + suffix: (x[ck].strip(), x[nk].strip(), market)
+                       for x in q.json() if re.fullmatch(r"[1-9]\d{3}", x[ck].strip())}   # 只留普通股
+                if not got:
+                    raise ValueError("清單是空的")
+                res.update(got)
+                print(f"{market}: {len(got)} 檔")
+                break
+            except Exception as e:
+                print(f"{market}清單第 {attempt + 1} 次失敗: {e}")
+                time.sleep(5 * (attempt + 1))
+        else:
+            sys.exit(f"無法取得{market}股票清單，保留舊資料")
+    return res
+
+
+def download(tickers):
+    import yfinance as yf
+    res, todo = {}, list(tickers)
+    for rnd in range(3):
+        for i in range(0, len(todo), CHUNK):
+            part = todo[i:i + CHUNK]
+            try:
+                raw = yf.download(part, period="7y", interval="1d", auto_adjust=ADJUST, group_by="ticker",
+                                  threads=4, progress=False, timeout=30)
+            except Exception as e:
+                print("下載失敗:", e)
+                raw = None
+            if raw is not None and len(raw):
+                have = set(raw.columns.get_level_values(0))
+                for t in part:
+                    if t not in have:
+                        continue
+                    x = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
+                    if len(x):
+                        x.columns = list("ohlcv")
+                        x.index = pd.DatetimeIndex(x.index).tz_localize(None)
+                        res[t] = x
+            time.sleep(1.5)
+        todo = [t for t in tickers if t not in res]
+        print(f"第 {rnd + 1} 輪：成功 {len(res)}，剩 {len(todo)}")
+        if not todo:
+            break
+        time.sleep(30)
+    return res
+
+
+def demo():
+    """產生虛構股票，挑出近期黃金交叉者。"""
+    rng = np.random.default_rng(60240)
+    end = pd.Timestamp("2026-12-25")
+    idx = pd.bdate_range(end=end, periods=1700)
+    names, data = {}, {}
+    for i in range(900):
+        n = len(idx)
+        vol = rng.uniform(.012, .024)
+        phase, per = rng.uniform(0, 6.28), rng.uniform(380, 800)
+        drift = np.sin(np.arange(n) / per * 6.28 + phase) * .0016 + .0002
+        c = rng.uniform(25, 160) * np.exp(np.cumsum(drift + rng.normal(0, vol, n).clip(-.09, .09)))
+        o = np.r_[c[0], c[:-1]] * np.exp(rng.normal(0, vol / 4, n))
+        h = np.maximum(o, c) * np.exp(np.abs(rng.normal(0, vol / 3, n)))
+        l = np.minimum(o, c) * np.exp(-np.abs(rng.normal(0, vol / 3, n)))
+        v = rng.lognormal(0, .45, n) * rng.uniform(4e5, 2e7) * (1 + 14 * np.abs(np.r_[0, np.diff(np.log(c))]))
+        t = f"S{i}"
+        data[t] = pd.DataFrame(dict(o=o, h=h, l=l, c=c, v=v), index=idx)
+        names[t] = (f"D{i:03d}", f"模擬股 {i:03d}", "上市" if i % 2 else "上櫃")
+    return names, data
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--demo", action="store_true")
+    is_demo = a.parse_args().demo
+    password = os.environ.get("SITE_PASSWORD", "")
+    if not is_demo and len(password) < 12:
+        sys.exit("請先設定 SITE_PASSWORD（至少 12 個字元），避免選股結果未加密就公開")
+    vault = Vault(password)
+    if is_demo:
+        names, data = demo()
+    else:
+        names = stock_list()
+        data = download(list(names))
+        for m in ("上市", "上櫃"):
+            want = [t for t in names if names[t][2] == m]
+            ok = sum(t in data for t in want)
+            if ok < len(want) * MIN_OK:
+                sys.exit(f"{m}只抓到 {ok}/{len(want)} 檔，中止並保留舊資料")
+    # 以多數股票的最後交易日為準；停牌或資料落後的個股不列入
+    day = Counter(x.index[-1] for x in data.values()).most_common(1)[0][0]
+    shutil.rmtree(OUT / "stocks", ignore_errors=True)
+    (OUT / "stocks").mkdir(parents=True)
+    rows, scanned = [], 0
+    for t, df in data.items():
+        df = df[df.index <= day]
+        if df.empty or df.index[-1] != day:
+            continue
+        scanned += 1
+        hit = analyse(df)
+        if not hit:
+            continue
+        code, name, market = names[t]
+        rows.append({"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]})
+        vault.write(OUT / "stocks" / f"{vault.name(code)}.json", hit[1])
+    rows.sort(key=lambda x: (x["ago"], -x["lots"]))
+    meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M"),
+            "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows}
+    vault.write(OUT / "latest.json", meta)
+    print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
+
+
+if __name__ == "__main__":
+    main()
