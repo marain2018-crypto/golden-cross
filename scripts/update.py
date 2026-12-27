@@ -11,6 +11,9 @@ import numpy as np
 import pandas as pd
 import requests
 
+import inst
+import margin
+import opt
 from indicators import analyse
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
@@ -51,6 +54,58 @@ class Vault:
             text = json.dumps({"enc": 1, "iter": self.ITER, "salt": b64(self.salt), "iv": b64(iv),
                                "ct": b64(self.aes.encrypt(iv, text.encode(), None))})
         path.write_text(text, "utf-8")
+
+    def read(self, b):
+        if not b.get("enc"):
+            return b
+        un = base64.b64decode
+        return json.loads(self.aes.decrypt(un(b["iv"]), un(b["ct"]), None))
+
+
+def load_old(vault, name):
+    """讀回上次發布在網站上的檔案；第一次、換過密碼或讀取失敗時回傳空的，從頭補。"""
+    try:
+        owner, repo = os.environ["GITHUB_REPOSITORY"].split("/")
+        q = requests.get(f"https://{owner}.github.io/{repo}/data/{name}", params={"t": int(time.time())}, timeout=60)
+        q.raise_for_status()
+        return vault.read(q.json())
+    except Exception as e:
+        print(f"沒有可用的 {name}，重新補抓:", type(e).__name__)
+        return {}
+
+
+def demo_inst(names, days):
+    rng = np.random.default_rng(7)
+    res = {"上市": {}, "上櫃": {}}
+    for d in days[-inst.DAYS:]:
+        for m in res:
+            res[m][d] = {c: [int(x) for x in rng.lognormal(12.5, 1, 6) * np.repeat([3, .6, .4], 2) * np.repeat(rng.random(3) > .15, 2)]
+                         for c, _, k in names.values() if k == m}
+    return res
+
+
+def options(vault, is_demo):
+    """策略三。來源失敗時沿用網站上一份，不影響其他功能。"""
+    try:
+        if is_demo:
+            import opt_demo
+            o, ins, fut, bars, daily = opt_demo.make()
+            ds = sorted(o)
+            old = {d: [s for s in (opt.summary(t, c, datetime.fromisoformat(d).date()) for c, t in opt.tables(o[d]).items()) if s] for d in ds[:-2]}
+            res, _ = opt.build({d: o[d] for d in ds[-2:]}, old, ins, fut, bars, daily)
+        else:
+            res, hist = opt.run(load_old(vault, "opthist.json"))
+            vault.write(OUT / "opthist.json", hist)
+        print("選擇權", res["date"], "歷史", res["bt"]["days"], "天")
+    except Exception as e:
+        print("選擇權資料更新失敗，沿用上一份:", type(e).__name__, e)
+        res = load_old(vault, "opt.json")
+        hist = load_old(vault, "opthist.json")
+        if hist:
+            vault.write(OUT / "opthist.json", hist)
+    if res:
+        vault.write(OUT / "opt.json", res)
+    return res.get("date")
 
 
 def stock_list():
@@ -150,6 +205,30 @@ def main():
     day = Counter(x.index[-1] for x in data.values()).most_common(1)[0][0]
     shutil.rmtree(OUT / "stocks", ignore_errors=True)
     (OUT / "stocks").mkdir(parents=True)
+    days = [d.strftime("%Y-%m-%d") for d, n in sorted(Counter(i for x in data.values() for i in x.index[-90:]).items())
+            if d <= day and n > len(data) * .5]
+    if is_demo:
+        flows = demo_inst(names, days)
+    else:
+        try:
+            flows = inst.update(load_old(vault, "inst.json"), days)
+        except Exception as e:
+            print("法人資料更新失敗，其他功能照常:", e)
+            flows = {"上市": {}, "上櫃": {}}
+    if not is_demo:
+        vault.write(OUT / "inst.json", flows)
+    opt_date = options(vault, is_demo)
+    if is_demo:
+        credit = margin.demo(names, days)
+    else:
+        old = load_old(vault, "mgn.json")
+        try:
+            credit = margin.update(old, days)
+        except Exception as e:
+            print("融資融券更新失敗，沿用上一份:", e)
+            credit = {m: old.get(m) or {} for m in ("上市", "上櫃")}
+        vault.write(OUT / "mgn.json", credit)
+    study = margin.Study()
     rows, everything, scanned = [], [], 0
     for t, df in data.items():
         df = df[df.index <= day]
@@ -160,16 +239,22 @@ def main():
         if not hit:
             continue
         code, name, market = names[t]
+        summary, detail = inst.for_stock(flows[market], days, code)
+        hit[1]["inst"] = detail
+        mg, hit[1]["mg"] = margin.for_stock(credit[market], days, code)
+        study.add(df, hit[1]["mg"])
         row = {"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]}
-        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")})
+        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ab", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")} | {"ins": summary, "mg": mg})
         if hit[0]["ago"] is not None:
             rows.append(row)
         vault.write(OUT / "stocks" / f"{vault.name(code)}.json", hit[1])
     rows.sort(key=lambda x: (x["ago"], -x["lots"]))
     everything.sort(key=lambda x: x["code"])
     vault.write(OUT / "all.json", everything)
-    meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M"),
-            "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows}
+    meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
+            "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
+            "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date}}
     vault.write(OUT / "latest.json", meta)
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 

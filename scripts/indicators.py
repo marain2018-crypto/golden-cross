@@ -117,6 +117,7 @@ def analyse(df):
     summary = {
         "close": round(float(c.iloc[-1]), 2),
         "chg": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2),
+        "ab": None if len(df) < SLOW else bool(ma_f.iloc[-1] > ma_s.iloc[-1]),
         "ago": ago, "cross": None if ago is None else t[-1 - ago],
         "lots": int(df.v.iloc[-20:].mean() / 1000),
         "kd": [round(float(dk[-1]), 1), round(float(dd[-1]), 1)],
