@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import requests
 
+import chip
 import inst
 import margin
 import opt
@@ -64,14 +65,20 @@ class Vault:
 
 def load_old(vault, name):
     """讀回上次發布在網站上的檔案；第一次、換過密碼或讀取失敗時回傳空的，從頭補。"""
-    try:
-        owner, repo = os.environ["GITHUB_REPOSITORY"].split("/")
-        q = requests.get(f"https://{owner}.github.io/{repo}/data/{name}", params={"t": int(time.time())}, timeout=60)
-        q.raise_for_status()
-        return vault.read(q.json())
-    except Exception as e:
-        print(f"沒有可用的 {name}，重新補抓:", type(e).__name__)
-        return {}
+    for i in range(3):
+        try:
+            owner, repo = os.environ["GITHUB_REPOSITORY"].split("/")
+            q = requests.get(f"https://{owner}.github.io/{repo}/data/{name}", params={"t": int(time.time())}, timeout=120)
+            if getattr(q, "status_code", 200) == 404:
+                print(f"{name} 還不存在，從頭建立")
+                return {}
+            q.raise_for_status()
+            return vault.read(q.json())
+        except Exception as e:
+            err = e
+            time.sleep(5 * (i + 1))
+    print(f"沒有可用的 {name}，重新補抓:", type(err).__name__)
+    return {}
 
 
 def demo_inst(names, days):
@@ -150,6 +157,8 @@ def download(tickers):
                     x = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
                     if len(x):
                         x.columns = list("ohlcv")
+                        adj = raw[t]["Adj Close"] if "Adj Close" in raw[t] else x.c
+                        x["a"] = adj.reindex(x.index).fillna(x.c)      # 還原股價，只給策略五算報酬用
                         x.index = pd.DatetimeIndex(x.index).tz_localize(None)
                         res[t] = x
             time.sleep(1.5)
@@ -178,7 +187,7 @@ def demo():
         l = np.minimum(o, c) * np.exp(-np.abs(rng.normal(0, vol / 3, n)))
         v = rng.lognormal(0, .45, n) * rng.uniform(4e5, 2e7) * (1 + 14 * np.abs(np.r_[0, np.diff(np.log(c))]))
         t = f"S{i}"
-        data[t] = pd.DataFrame(dict(o=o, h=h, l=l, c=c, v=v), index=idx)
+        data[t] = pd.DataFrame(dict(o=o, h=h, l=l, c=c, v=v, a=c), index=idx)
         names[t] = (f"D{i:03d}", f"模擬股 {i:03d}", "上市" if i % 2 else "上櫃")
     return names, data
 
@@ -229,6 +238,25 @@ def main():
             credit = {m: old.get(m) or {} for m in ("上市", "上櫃")}
         vault.write(OUT / "mgn.json", credit)
     study = margin.Study()
+    each, chip_date = {}, None
+    try:
+        if is_demo:
+            page, _, each = chip.demo(names, data, flows, credit, day)
+        else:
+            old, hist = load_old(vault, "chiplog.json"), load_old(vault, "chiphist.json")
+            vault.write(OUT / "chiplog.json", old)
+            vault.write(OUT / "chiphist.json", hist)          # 先原樣寫回，後面就算失敗也不會遺失
+            idx = chip.indexes(day)
+            hist = chip.backfill(hist, flows, [d.strftime("%Y-%m-%d") for d in idx["上市"].index if d <= day])
+            vault.write(OUT / "chiphist.json", hist)
+            page, state, each = chip.run(names, data, flows, credit, day, old, idx, hist)
+            vault.write(OUT / "chiplog.json", state)
+        chip_date = page["date"]
+        print("籌碼選股", chip_date, page["state"], page["funnel"])
+    except Exception as e:
+        print("籌碼選股更新失敗:", type(e).__name__, e)
+        page = {"fail": f"{day:%Y-%m-%d} 的籌碼選股沒有算成功，可能是大盤指數或族群資料還沒公布。為避免誤用，不顯示前一天的名單，請等下一次更新。"}
+    vault.write(OUT / "chip.json", page)
     rows, everything, scanned = [], [], 0
     for t, df in data.items():
         df = df[df.index <= day]
@@ -244,7 +272,7 @@ def main():
         mg, hit[1]["mg"] = margin.for_stock(credit[market], days, code)
         study.add(df, hit[1]["mg"])
         row = {"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]}
-        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ab", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")} | {"ins": summary, "mg": mg})
+        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ab", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")} | {"ins": summary, "mg": mg, "cs": each.get(code)})
         if hit[0]["ago"] is not None:
             rows.append(row)
         vault.write(OUT / "stocks" / f"{vault.name(code)}.json", hit[1])
@@ -254,7 +282,7 @@ def main():
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
-                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date}}
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "籌碼選股": chip_date}}
     vault.write(OUT / "latest.json", meta)
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 

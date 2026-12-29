@@ -26,6 +26,7 @@
     python -m http.server -d docs     # 開啟 http://localhost:8000
 
 ## 資料來源與限制
+- 策略五（`scripts/chip.py`）：大盤指數來自 FinMind，族群與股本來自證交所、櫃買中心。回測用的法人歷史存在加密檔 `chiphist.json`，每次更新最多花 12 分鐘往前補，目標 740 個交易日；`chiplog.json` 保留每天實際名單。券商分點沒有免費來源，以三大法人集中度代替。
 - 策略四（`scripts/margin.py`）：融資融券來自證交所 MI_MARGN 與櫃買中心。第一次補 80 個交易日。判定門檻在檔案最上方。
 - 策略三（`scripts/opt.py`）：選擇權、台指期、法人期貨來自 FinMind 公開 API（整理自期交所），加權指數 15 分 K 與日 K 來自 Yahoo Finance。第一次補 60 個交易日，之後只抓最新兩天；失敗時沿用上一份。`scripts/opt_demo.py` 只供模擬資料使用。
 - 三大法人：證交所 T86、櫃買中心三大法人買賣明細。第一次會補 60 個交易日，之後只補新的；抓不到時其他功能照常。
