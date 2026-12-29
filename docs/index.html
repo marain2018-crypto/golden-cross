@@ -549,7 +549,7 @@ function clock(){const t=TW(),day=864e5;$('tnow').textContent=`${t.getUTCFullYea
  if(!D)return;const u=Date.parse(D.updated.replace(' ','T')+(D.updated.length<17?':00':'')+'Z'),due=all.filter(a=>a[0]+3*36e5<+t).at(-1),late=!D.demo&&due&&u<due[0]-36e5;
  $('tup').textContent=D.updated.replace(/-/g,'/')+(late?'（更新延遲）':'');$('tupw').className=late?'late':'';
  $('tmd').textContent='各項資料日期：'+Object.entries(D.dates||{}).map(([k,v])=>k+' '+(v?v.slice(5).replace('-','/'):'尚無')).join('、')}
-clock();setInterval(clock,1000);
+(function tick(){clock();setTimeout(tick,1003-Date.now()%1000)})();
 
 // ---------- 策略五 籌碼選股 ----------
 let CP=null,CE='';
@@ -575,10 +575,10 @@ function cHead(){const b=$('cp');b.hidden=false;if(CE){b.replaceChildren(el('p',
  if(S.cv==='grp'){A.push(H('族群輪動圖','先找「轉強」，再等它變「領先」。圓點是今天的位置。'),rotBox());A.push(H('族群轉強排行','三項符合兩項才算轉強：成交占比高於 20 日平均、法人合計買超、過半個股上漲。依證交所與櫃買中心的產業別分類。'),TB(['族群','判定','成交占比','20 日平均','法人買超','上漲比例','資金龍頭占比','市值龍頭','資金龍頭','股價龍頭'],o.groups.map(g=>[g.g+`（${g.n}）`,[g.ok?'sg1':'mute',g.single?'單一個股行情':g.ok?'轉強':'未轉強'],[g.c[0]?'yes':'',nf(g.share)+'%'],nf(g.avg)+'%',[g.c[1]?'yes':cl(g.net),g.net==null?'未公布':pt(g.net)+' 億'],[g.c[2]?'yes':'',nf(g.up,0)+'%'],nf(g.top,0)+'%',g.cap||'無',g.amt||'無',g.px||'無'])),el('p','hint','黃字代表該項符合。股價龍頭是當天創 60 日新高或漲停的股票，再比大盤下跌日誰比較抗跌。'))}
  if(S.cv==='trk'){A.push(H('追蹤與失效','入選並符合策略的股票，隔日開盤價起算，追蹤到失效或觀察期滿。同時符合兩種策略時，以先觸發的失效條件為準。'));A.push(o.track.length?TB(['入選日','股票','策略','狀態','原因','報酬%','贏大盤%','截至'],o.track.map(t=>[md(t.d)+(t.src==='回推'?'（回推）':''),lk(t.code,t.name),t.tags.map(x=>CT[x][0]).join('、'),[t.st==='有效'?'yes':t.st==='失效'?'dn':'mute',t.st],t.why||'',[cl(t.ret),pt(t.ret)],[cl(t.ex),pt(t.ex)],t.end?md(t.end):'等隔日開盤'])):el('p','','目前沒有符合策略的追蹤標的。'));
   A.push(H('四種策略'),TB(['策略','適合大盤','觀察條件','失效條件','觀察期'],Object.entries(CT).map(([k,v])=>[v[0],k==='突破'||k==='補漲'?'偏多':'偏多、中性',v[1],v[2],v[3]])))}
- if(S.cv==='chk'){const L=o.log,T=o.test,c=v=>v&&v.n?[cl(v.avg),pt(v.avg)+'%']:'樣本不足',ok=['5','10','20'].every(h=>{const q=T.h[h];return['前段','近一年'].every(p=>q.high[p].avg!=null&&q.low[p].avg!=null&&q.high[p].avg>q.low[p].avg)});
+ if(S.cv==='chk'){const L=o.log,T=o.test,c=v=>v&&v.n?[cl(v.avg),pt(v.avg)+'%']:'樣本不足',ok=!T||['5','10','20'].every(h=>{const q=T.h[h];return['前段','近一年'].every(p=>q.high[p].avg!=null&&q.low[p].avg!=null&&q.high[p].avg>q.low[p].avg)});
   cBt(A,o.bt,c);if(!ok)A.push(el('p','cw','RS 高分股沒有在兩段時間都贏過低分股。依照策略文件，應先修改規則，不要投入資金。'));
-  A.push(H('每日名單的後續表現',`隔日開盤買進，和所屬大盤指數比較。回推 ${o.days[0]} 天、實際記錄 ${o.days[1]} 天。扣成本是再減 ${nf(o.cost,3)}%（手續費、交易稅、滑價）。`),TB(['持有','來源','檔次','平均贏大盤','扣成本後','贏大盤機率'],['5','10','20'].flatMap(h=>['回推','實際'].map(k=>{const v=L[h][k];return[h+' 日',k,v.n,c(v),v.n?[cl(v.net),pt(v.net)+'%']:'樣本不足',v.n?nf(v.win*100,0)+'%':'']}))));
-  A.push(H('RS 分數長期驗證',`從 ${T.from} 起，每 5 個交易日取樣一次，只用股價條件，因為法人歷史資料沒有這麼長。${T.cut} 之後沒有拿來調整規則。`),TB(['持有','組別','之前平均','之前勝率','近一年平均','近一年勝率'],['5','10','20'].flatMap(h=>[['high','RS 80 以上'],['low','RS 20 以下'],['gate','通過大盤與個股關卡']].map(([k,t])=>{const a=T.h[h][k]['前段'],b=T.h[h][k]['近一年'],w=v=>v.n?nf(v.win*100,0)+'%':'';return[h+' 日',t,c(a),w(a),c(b),w(b)]}))));
+  if(L)A.push(H('每日名單的後續表現',`隔日開盤買進，和所屬大盤指數比較。回推 ${o.days[0]} 天、實際記錄 ${o.days[1]} 天。扣成本是再減 ${nf(o.cost,3)}%（手續費、交易稅、滑價）。`),TB(['持有','來源','檔次','平均贏大盤','扣成本後','贏大盤機率'],['5','10','20'].flatMap(h=>['回推','實際'].map(k=>{const v=L[h][k];return[h+' 日',k,v.n,c(v),v.n?[cl(v.net),pt(v.net)+'%']:'樣本不足',v.n?nf(v.win*100,0)+'%':'']}))));
+  if(T)A.push(H('RS 分數長期驗證',`從 ${T.from} 起，每 5 個交易日取樣一次，只用股價條件，因為法人歷史資料沒有這麼長。${T.cut} 之後沒有拿來調整規則。`),TB(['持有','組別','之前平均','之前勝率','近一年平均','近一年勝率'],['5','10','20'].flatMap(h=>[['high','RS 80 以上'],['low','RS 20 以下'],['gate','通過大盤與個股關卡']].map(([k,t])=>{const a=T.h[h][k]['前段'],b=T.h[h][k]['近一年'],w=v=>v.n?nf(v.win*100,0)+'%':'';return[h+' 日',t,c(a),w(a),c(b),w(b)]}))));
   const u=el('ul');['主力集中度需要券商分點資料，目前沒有免費來源，所以用「三大法人 5 日買賣超÷5 日成交量」代替，和文件原本的定義不同。','族群用官方產業別，比「網通工控」「資安」這類題材分類粗。','回測只含現在還在交易的股票，沒有已下市股票，結果會偏樂觀。族群分類用現在的分類。','文件沒寫明的細節由我補上：量價分數、股價龍頭的算法、「20 日線附近」為 3% 內、「尚未大漲」為 20 日漲幅未滿 15%。','成交額用收盤價乘成交量估算。漲跌停鎖死時，實際上可能買不到或賣不掉。'].forEach(t=>u.append(el('li','',t)));A.push(H('和策略文件不同的地方'),u)}
  b.replaceChildren(...A);cAfter()}
 function cAfter(){if(S.cv==='chk'&&CP.bt)btDraw(CP.bt);if(S.cv==='map')treeDraw();if(S.cv==='grp')rotDraw()}
@@ -625,10 +625,10 @@ function cTune(A){const f=el('div','sld'),out=el('div');out.id='tno';
   L.push(H(`觀察名單 ${t.n[4]} 檔`),...t.ok.slice(0,t.max).map(r=>row(r,1)));if(!t.n[4])L.push(el('p','','目前的門檻沒有股票通過，可以放寬一點看看。'));if(t.ok.length>t.max)L.push(H('過關但超過名單上限'),...t.ok.slice(t.max,t.max+10).map(r=>row(r,0)));if(near.length)L.push(H('只差一關'),...near.map(r=>row(r,0)));out.replaceChildren(...L)}
  go()}
 function sync(k){document.querySelectorAll(`[data-k=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S[k]))}
-function cBt(A,t,c){if(!t){A.push(el('p','big2','回測資料還不夠，等法人歷史補齊後會自動出現。'));return}
+function cBt(A,t,c){const hs=()=>{if(CP.hist)A.push(el('p','hint',`已存的法人歷史：上市 ${nf(CP.hist['上市'],0)} 天、上櫃 ${nf(CP.hist['上櫃'],0)} 天，每次更新結束前會再往前補，下一次更新開始使用。`))};if(!t){A.push(el('p','big2','回測資料還不夠，等法人歷史補齊後會自動出現。'));hs();return}
  const full=t.days>=t.want*.9,q=['5','10','20'].map(h=>t.q[h]),two=q.every(z=>['前段','近一年'].every(p=>z[p].n>=10)),good=q.every(z=>['前段','近一年'].every(p=>!z[p].n||z[p].hi>z[p].lo)),win=t.ret>t.bench;
  A.push(el('p','big2',`回測 ${t.from} 到 ${t.to}：策略 ${pt(t.ret,1)}%，加權指數 ${pt(t.bench,1)}%。`+(win?'策略贏過大盤。':'策略沒有贏過大盤。')));
- A.push(el('p',full&&win&&good?'':'cw',(full?'':`目前只有 ${t.days} 天法人資料，目標是 ${t.want} 天（約 3 年）。每次更新會自動往前補，補齊前結論還不可靠。`)+(good?two?'總分高的股票在兩段時間都贏過總分低的。':'總分高的股票目前贏過總分低的，但樣本還不夠。':'總分高的股票沒有穩定贏過總分低的。依照策略文件，應先修改規則，不要投入資金。')));
+ A.push(el('p',full&&win&&good?'':'cw',(full?'':`目前只有 ${t.days} 天法人資料，目標是 ${t.want} 天（約 3 年）。每次更新會自動往前補，補齊前結論還不可靠。`)+(good?two?'總分高的股票在兩段時間都贏過總分低的。':'總分高的股票目前贏過總分低的，但樣本還不夠。':'總分高的股票沒有穩定贏過總分低的。依照策略文件，應先修改規則，不要投入資金。')));hs();
  const s=document.createElementNS(NS,'svg');s.id='cbt';s.setAttribute('height',260);s.setAttribute('role','img');s.setAttribute('aria-label','策略與加權指數累積報酬');const h=H('四關完整回測');h.firstChild.append(' ',Object.assign(el('span'),{id:'r-cbt'}));h.append(el('p','hint','每天把資金分成 10 份，各在隔日開盤買進當天名單，持有 10 個交易日後收盤賣出，已扣成本。當天沒有名單的那份放現金。'));A.push(h,s);
  const g=el('div','tiles ct');[['策略報酬',pt(t.ret,1)+'%',t.ret],['加權指數',pt(t.bench,1)+'%',t.bench],['策略最大回落','-'+nf(t.dd,1)+'%',0],['指數最大回落','-'+nf(t.bdd,1)+'%',0]].forEach(([a,b,v])=>g.append(tile(v>0?'buy':v<0?'sell':'',a,b)));A.push(g,el('p','hint',`共 ${t.days} 個交易日，其中 ${t.empty} 天沒有股票通過。`));
  A.push(H('每年表現'),TB(['年度','策略','加權指數','差距','交易日'],t.years.map(y=>[y[0],[cl(y[1]),pt(y[1],1)+'%'],[cl(y[2]),pt(y[2],1)+'%'],[cl(y[1]-y[2]),pt(y[1]-y[2],1)+'%'],y[3]])));

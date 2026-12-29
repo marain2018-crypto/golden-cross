@@ -10,7 +10,7 @@ import requests
 import inst
 
 GROUPS = {"01": "水泥", "02": "食品", "03": "塑膠", "04": "紡織", "05": "電機機械", "06": "電器電纜", "08": "玻璃陶瓷", "09": "造紙", "10": "鋼鐵", "11": "橡膠",
-          "12": "汽車", "14": "建材營造", "15": "航運", "16": "觀光餐旅", "17": "金融保險", "18": "貿易百貨", "20": "其他", "21": "化學", "22": "生技醫療",
+          "12": "汽車", "14": "建材營造", "15": "航運", "16": "觀光餐旅", "17": "金融保險", "18": "貿易百貨", "19": "綜合", "20": "其他", "21": "化學", "22": "生技醫療",
           "23": "油電燃氣", "24": "半導體", "25": "電腦及週邊", "26": "光電", "27": "通信網路", "28": "電子零組件", "29": "電子通路", "30": "資訊服務", "31": "其他電子",
           "32": "文化創意", "33": "農業科技", "34": "電子商務", "35": "綠能環保", "36": "數位雲端", "37": "運動休閒", "38": "居家生活"}
 W = {5: .30, 20: .45, 60: .25}
@@ -20,6 +20,7 @@ PLAN = {"突破": 10, "拉回": 20, "認養": 40, "補漲": 8}      # 觀察期�
 COST = .1425 * 2 + .3 + .1 * 2                              # 手續費兩次＋交易稅＋滑價兩次，單位 %
 HOLDS = (5, 10, 20)
 PAST = 740                 # 回測要用的法人歷史交易日數，約 3 年
+GAP = 5                    # 往前補歷史時，同一來源每次請求的最短間隔秒數
 BACKFILL = 12 * 60         # 每次更新最多花幾秒往前補
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 
@@ -34,34 +35,67 @@ def index_history(code, start):
             d = d[d.close > 0]
             if len(d) < 300:
                 raise ValueError(f"{code} 指數資料不足 {len(d)}")
-            return pd.DataFrame({"o": d.open.to_numpy(float), "c": d.close.to_numpy(float)}, index=pd.DatetimeIndex(d.date))
+            x = pd.DataFrame({"o": d.open.to_numpy(float), "c": d.close.to_numpy(float)}, index=pd.DatetimeIndex(d.date))
+            return x[~x.index.duplicated(keep="last")].sort_index()
         except Exception as e:
             err = e
             time.sleep(5 * (i + 1))
     raise RuntimeError(f"指數 {code}: {type(err).__name__} {err}")
 
 
-def profile(old):
-    """{代號: [族群, 發行股數]}。官方上市、上櫃基本資料；抓不到時用上一份（族群很少變動）。"""
-    out = {}
-    for u in ("https://openapi.twse.com.tw/v1/opendata/t187ap03_L", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"):
+def note(kind, text):
+    """寫進 GitHub 執行頁面的公開註記，方便查原因。只寫筆數和錯誤類型，不寫股票資料。"""
+    print(f"::{kind} title=策略五::" + re.sub(r"\s+", " ", str(text))[:400])
+
+
+def group_of(name):
+    """把 FinMind 的產業名稱對到官方分類。"""
+    t = re.sub(r"(工業|事業|業|類)$", "", name or "")
+    if t in ("電子", "化學生技醫療", ""):
+        return None
+    fit = [v for v in GROUPS.values() if t == v or t.startswith(v) or (len(t) >= 2 and v.startswith(t))]
+    return t if t in fit else max(fit, key=len) if fit else None
+
+
+def profile(old, names):
+    """{代號: [族群, 發行股數]}。官方上市、上櫃基本資料；某個市場抓不到時依序用上一份、FinMind 產業別。"""
+    out, old = {}, old or {}
+    want = {m: [c for c, _, k in names.values() if k == m] for m in ("上市", "上櫃")}
+    for m, u in (("上市", "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"), ("上櫃", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O")):
+        got = {}
+        for i in range(3):
+            try:
+                q = requests.get(u, headers=UA, timeout=60)
+                q.raise_for_status()
+                for x in q.json():
+                    find = lambda *p: next((str(v).replace(",", "").strip() for k, v in x.items() if any(re.search(a, k, re.I) for a in p)), "")
+                    code, ind = find(r"^公司代號$", r"^SecuritiesCompanyCode$"), find(r"^產業別$", r"IndustryCode")
+                    sh, cap = find(r"已發行普通股數", r"issue.*share"), find(r"^實收資本額", r"paid.?in.*capital")
+                    num = lambda s: float(s) if re.fullmatch(r"\d+(\.\d+)?", s) else 0
+                    if re.fullmatch(r"[1-9]\d{3}", code) and ind.zfill(2) in GROUPS:
+                        got[code] = [GROUPS[ind.zfill(2)], num(sh) or num(cap) / 10]
+                if len(got) >= 300:
+                    break
+                raise ValueError(f"只有 {len(got)} 檔")
+            except Exception as e:
+                err = f"{type(e).__name__} {e}"
+                time.sleep(8 * (i + 1))
+        else:
+            note("warning", f"{m}族群資料官方來源失敗，改用備援：{err}")
+        out.update(got)
+    out = {**old, **out}
+    if any(sum(c in out for c in cs) < len(cs) * .8 for cs in want.values() if cs):
         try:
-            q = requests.get(u, headers=UA, timeout=60)
+            q = requests.get("https://api.finmindtrade.com/api/v4/data", params={"dataset": "TaiwanStockInfo"}, timeout=90)
             q.raise_for_status()
-            n = 0
-            for x in q.json():
-                find = lambda *p: next((str(v).replace(",", "").strip() for k, v in x.items() if any(re.search(a, k, re.I) for a in p)), "")
-                code, ind = find(r"^公司代號$", r"^SecuritiesCompanyCode$"), find(r"^產業別$", r"IndustryCode")
-                sh, cap = find(r"已發行普通股數", r"issue.*share"), find(r"^實收資本額", r"paid.?in.*capital")
-                num = lambda s: float(s) if re.fullmatch(r"\d+(\.\d+)?", s) else 0
-                if re.fullmatch(r"[1-9]\d{3}", code) and ind.zfill(2) in GROUPS:
-                    out[code] = [GROUPS[ind.zfill(2)], num(sh) or num(cap) / 10]
-                    n += 1
-            if n < 300:
-                raise ValueError(f"只有 {n} 檔")
+            for x in sorted(q.json()["data"], key=lambda x: str(x.get("date"))):
+                g = group_of(x.get("industry_category"))
+                if g and x["stock_id"] not in out | old:
+                    out[x["stock_id"]] = [g, 0.]
         except Exception as e:
-            print("族群資料失敗，沿用上一份:", u.split("/")[-1], type(e).__name__, e)
-    return {**(old or {}), **out}
+            note("warning", f"族群備援來源失敗：{type(e).__name__} {e}")
+    note("notice", "族群資料 " + "、".join(f"{m} {sum(c in out for c in cs)}/{len(cs)}" for m, cs in want.items()))
+    return out
 
 
 pack = lambda v: base64.b64encode(zlib.compress(json.dumps({c: [a[0] - a[1], a[2] - a[3], a[0] - a[1] + a[2] - a[3] + a[4] - a[5]] for c, a in v.items()}, separators=(",", ":")).encode(), 9)).decode()
@@ -77,20 +111,22 @@ def backfill(hist, flows, days):
             if v:
                 res[m][d] = pack(v)
     end, fails = time.time() + BACKFILL, {"上市": 0, "上櫃": 0}
+    err, last = {}, {"上市": 0., "上櫃": 0.}
     for d in reversed(days[:-5]):
         for m in res:
             if d in res[m] or fails[m] >= 4 or time.time() > end:
                 continue
+            time.sleep(max(0, last[m] + GAP - time.time()))      # 同一個來源至少間隔 GAP 秒，避免被當成濫用
+            last[m] = time.time()
             try:
                 v = inst.get(m, d)
                 res[m][d] = pack(v) if v else "-"
                 fails[m] = 0
             except Exception as e:
                 fails[m] += 1
-                print(f"回測用法人 {m} {d} 失敗: {e}")
-                time.sleep(5)
-            time.sleep(1.5)
-    print("回測用法人天數:", {m: sum(x != "-" for x in v.values()) for m, v in res.items()}, "目標", len(days))
+                err[m] = f"{type(e).__name__} {e}"
+                time.sleep(10)
+    note("warning" if err else "notice", "回測用法人天數 " + "、".join(f"{m} {len(v)}/{len(days)}" for m, v in res.items()) + ("；" + "；".join(f"{m} {e}" for m, e in err.items()) if err else ""))
     return res
 
 
@@ -105,7 +141,8 @@ class Panel:
     def __init__(self, names, data, idx, prof, flows, credit, day, hist=None):
         """names {t:(code,name,market)}；data {t:DataFrame o,h,l,c,v,a}；idx {市場: DataFrame o,c}；day 最新交易日。"""
         use = [t for t in names if t in data and names[t][0] in prof]
-        keep = lambda k: pd.DataFrame({names[t][0]: data[t][k] for t in use}).sort_index()
+        one = lambda s: s if s.index.is_unique else s[~s.index.duplicated(keep="last")]
+        keep = lambda k: pd.DataFrame({names[t][0]: one(data[t][k]) for t in use}).sort_index()
         C = keep("c")
         ref = idx["上市"].index
         C = C[(C.index <= day) & C.index.isin(ref) & (C.notna().sum(axis=1) > len(use) * .4)]
@@ -120,7 +157,7 @@ class Panel:
         self.mk = pd.Series({names[t][0]: names[t][2] for t in use})[self.cols]
         self.grp = pd.Series({c: prof[c][0] for c in self.cols})
         self.shares = pd.Series({c: prof[c][1] for c in self.cols})
-        I = {m: x.reindex(self.d).ffill() for m, x in idx.items()}
+        I = {m: one(x).reindex(self.d).ffill() for m, x in idx.items()}
         self.ix = I["上市"]
         pick = lambda k: pd.DataFrame(np.where((self.mk == "上市").to_numpy()[None, :], I["上市"][k].to_numpy()[:, None], I["上櫃"][k].to_numpy()[:, None]), self.d, self.cols)
         self.IC, self.IO = pick("c"), pick("o")
@@ -162,6 +199,8 @@ class Panel:
         for m in ("上市", "上櫃"):
             col = np.flatnonzero((self.mk == m).to_numpy())
             cs = [self.cols[j] for j in col]
+            if not cs:
+                continue
             for src, conv in (((hist or {}).get(m) or {}, unpack), (flows.get(m) or {}, lambda v: {c: [a[0] - a[1], a[2] - a[3], a[0] - a[1] + a[2] - a[3] + a[4] - a[5]] for c, a in v.items()})):
                 for dd, raw in src.items():
                     i = self.key.get(dd)
@@ -176,7 +215,7 @@ class Panel:
         self.f5, self.t5, self.n5 = (x.rolling(5).sum() for x in (self.f, self.t, self.net))
         v5 = self.V.rolling(5).sum().replace(0, np.nan)
         self.conc = self.n5 / v5
-        both = lambda x: pd.concat([x.loc[:, (self.mk == m).to_numpy()].notna().any(axis=1) for m in idx], axis=1).all(axis=1)
+        both = lambda x: pd.concat([x.loc[:, (self.mk == m).to_numpy()].notna().any(axis=1) for m in idx if (self.mk == m).any()], axis=1).all(axis=1)
         self.fresh, self.full = both(self.net), both(self.net) & both(self.f5)      # 上市、上櫃都公布才算數
         self.tr5 = self.t5 / v5
         self.gnet = by((self.net * C).fillna(0)).where(by(self.net.notna().astype(int)) > 0)
@@ -368,6 +407,15 @@ class Panel:
         return out
 
 
+def safe(name, f, *a):
+    """回測、驗證這類附加功能出錯時，不影響當天名單。"""
+    try:
+        return f(*a)
+    except Exception as e:
+        note("warning", f"{name}失敗：{type(e).__name__} {e}")
+        return None
+
+
 def result(P, log):
     """回傳 (網頁資料, 新的名單紀錄, 每檔摘要)。"""
     n = len(P.d) - 1
@@ -465,7 +513,7 @@ def result(P, log):
     if turn: rep.append("籌碼轉差（融資增、法人賣）：" + "、".join(f"{c} {P.name[c]}" for c in turn))
     cm = {m: day in ((P.credit or {}).get(m) or {}) for m in ("上市", "上櫃")}
     page = {"date": day, "stage": "初版" if not fresh else "完整" if all(cm.values()) else "法人版", "fresh": fresh, "credit": all(cm.values()), "state": st, "above": bool(P.above.iloc[n]), "ix": R(P.ix.c.iloc[n], 2), "ma": R(P.ix.c.iloc[n - 19:].mean(), 2),
-            "adv": R(P.adv.iloc[n] * 100, 0), "max": LIMIT[st], "funnel": funnel, "cand": cand, "out": out, "groups": gl, "track": track, "rep": rep, "test": P.long_test(), "log": P.log_test(log), "bt": P.backtest(log, quint),
+            "adv": R(P.adv.iloc[n] * 100, 0), "max": LIMIT[st], "funnel": funnel, "cand": cand, "out": out, "groups": gl, "track": track, "rep": rep, "test": safe("RS 驗證", P.long_test), "log": safe("名單表現", P.log_test, log), "bt": safe("回測", P.backtest, log, quint),
             "days": [sum(v["src"] == k for v in log.values()) for k in ("回推", "實際")], "cost": round(COST, 3)}
     each = {}
     for c in x.index:
@@ -485,10 +533,13 @@ def indexes(day):
 
 
 def run(names, data, flows, credit, day, cache, idx, hist):
-    prof = profile(cache.get("prof"))
-    if len(prof) < 300:
-        raise RuntimeError("沒有族群資料")
+    prof = cache.get("prof") or {}
+    for m in ("上市", "上櫃"):
+        cs = [c for c, _, k in names.values() if k == m]
+        if sum(c in prof for c in cs) < len(cs) * .5:
+            raise RuntimeError(f"{m}沒有族群資料")
     page, log, each = result(Panel(names, data, idx, prof, flows, credit, day, hist), cache.get("log") or {})
+    page["hist"] = {m: sum(x != "-" for x in (hist.get(m) or {}).values()) for m in ("上市", "上櫃")}
     return page, {"prof": prof, "log": log}, each
 
 

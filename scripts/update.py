@@ -158,7 +158,7 @@ def download(tickers):
                     if len(x):
                         x.columns = list("ohlcv")
                         adj = raw[t]["Adj Close"] if "Adj Close" in raw[t] else x.c
-                        x["a"] = adj.reindex(x.index).fillna(x.c)      # 還原股價，只給策略五算報酬用
+                        x["a"] = adj.reindex(x.index).fillna(x.c)      # 還原股價，只給策略五算報酬用（要在改時區之前對齊）
                         x.index = pd.DatetimeIndex(x.index).tz_localize(None)
                         res[t] = x
             time.sleep(1.5)
@@ -238,7 +238,7 @@ def main():
             credit = {m: old.get(m) or {} for m in ("上市", "上櫃")}
         vault.write(OUT / "mgn.json", credit)
     study = margin.Study()
-    each, chip_date = {}, None
+    each, chip_date, idx, hist = {}, None, None, {}
     try:
         if is_demo:
             page, _, each = chip.demo(names, data, flows, credit, day)
@@ -246,16 +246,19 @@ def main():
             old, hist = load_old(vault, "chiplog.json"), load_old(vault, "chiphist.json")
             vault.write(OUT / "chiplog.json", old)
             vault.write(OUT / "chiphist.json", hist)          # 先原樣寫回，後面就算失敗也不會遺失
+            old["prof"] = chip.profile(old.get("prof"), names)
+            vault.write(OUT / "chiplog.json", old)
             idx = chip.indexes(day)
-            hist = chip.backfill(hist, flows, [d.strftime("%Y-%m-%d") for d in idx["上市"].index if d <= day])
-            vault.write(OUT / "chiphist.json", hist)
             page, state, each = chip.run(names, data, flows, credit, day, old, idx, hist)
             vault.write(OUT / "chiplog.json", state)
         chip_date = page["date"]
         print("籌碼選股", chip_date, page["state"], page["funnel"])
     except Exception as e:
-        print("籌碼選股更新失敗:", type(e).__name__, e)
-        page = {"fail": f"{day:%Y-%m-%d} 的籌碼選股沒有算成功，可能是大盤指數或族群資料還沒公布。為避免誤用，不顯示前一天的名單，請等下一次更新。"}
+        import traceback
+        at = traceback.extract_tb(e.__traceback__)[-1]
+        why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
+        chip.note("error", why)
+        page = {"fail": f"{day:%Y-%m-%d} 的籌碼選股沒有算成功。為避免誤用，不顯示前一天的名單，請等下一次更新。原因：{why[:300]}"}
     vault.write(OUT / "chip.json", page)
     rows, everything, scanned = [], [], 0
     for t, df in data.items():
@@ -284,6 +287,11 @@ def main():
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
                       "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "籌碼選股": chip_date}}
     vault.write(OUT / "latest.json", meta)
+    if idx and not is_demo:      # 全部寫完才往前補回測用的歷史，來源就算拒絕也不影響今天的結果
+        try:
+            vault.write(OUT / "chiphist.json", chip.backfill(hist, flows, [d.strftime("%Y-%m-%d") for d in idx["上市"].index if d <= day]))
+        except Exception as e:
+            chip.note("warning", f"補歷史失敗：{type(e).__name__} {e}")
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 
 
