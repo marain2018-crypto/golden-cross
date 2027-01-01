@@ -1,0 +1,18 @@
+{
+ "對應": {
+  "核對": 26193,
+  "核對錯": 1,
+  "核對空白": 744,
+  "列": 31889,
+  "成交額內": 4163759120,
+  "不是這次的股票": 1974,
+  "成交額外": 280224260
+ },
+ "天數": {
+  "上市": 2,
+  "上櫃": 1
+ },
+ "含息": true,
+ "錯誤": "ile \"/home/runner/work/golden-cross/golden-cross/scripts/warrant_bt.py\", line 177, in <module>\n    res.update(run(P, W, have))\n               ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/golden-cross/golden-cross/scripts/warrant_bt.py\", line 111, in run\n    res[\"範圍\"] = {\"有資料天數\": int(ok.sum()), \"可用天數\": J.days, \"從\": P.ds[np.flatnonzero(full)[0]], \"到\": P.ds[span[-1]], \"中間\": P.ds[J.mid], \"每天可比股票\": round(float(elig[full].sum(1).mean()), 1)}\n                                                                               ~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: index 0 is out of bounds for axis 0 with size 0\n",
+ "秒": 262
+}
