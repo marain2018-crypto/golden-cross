@@ -1,0 +1,266 @@
+{
+ "BLS 行事曆": {
+  "http": 403,
+  "kb": 1,
+  "秒": 0.3,
+  "型別": "text/html",
+  "開頭": "<!DOCTYPE HTML> <html lang=\"en-us\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <title>Access Denied</title> </head> <style typ"
+ },
+ "BEA 行事曆": {
+  "http": 200,
+  "kb": 42,
+  "秒": 0.2,
+  "型別": "text/plain; charset=utf-8",
+  "事件": 170,
+  "2027": [
+   " SUMMARY:U.S. International Trade in Goods and Services\\, November 2026 DTSTART:20270107T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:60c2963e-adbe-4467-b7b3-c55dd",
+   " SUMMARY:GDP (Advance Estimate)\\, 4th Quarter and Year 2026 DTSTART:20270128T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:20dea777-8e6b-48a2-93a7-d92e7215956d SEQU",
+   " SUMMARY:Personal Income and Outlays\\, December 2026 DTSTART:20270128T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:e3a6de0c-0553-47aa-a115-727090032aea SEQUENCE:0 ",
+   " SUMMARY:U.S. International Trade in Goods and Services\\, December and Annu al 2026 DTSTART:20270204T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:0a6d54c6-da4d-402",
+   " SUMMARY:GDP (Second Estimate)\\, 4th Quarter and Year 2026 DTSTART:20270225T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:6eb95591-6442-4506-9491-2e80266bad4c SEQUE",
+   " SUMMARY:Personal Income and Outlays\\, January 2027 DTSTART:20270225T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:bff6f863-4cbc-43e7-a895-80d020f4ea6e SEQUENCE:0 D"
+  ]
+ },
+ "BEA json": {
+  "http": 200,
+  "kb": 11,
+  "秒": 0.1,
+  "型別": "application/json",
+  "筆": 0,
+  "欄": [
+   "U.S. International Trade in Goods and Services",
+   "Gross Domestic Product",
+   "Personal Income and Outlays",
+   "Travel and Tourism Satellite Account",
+   "U.S. International Transactions",
+   "U.S. International Investment Position",
+   "Gross Domestic Product by State and Personal Income by State",
+   "Space Economy Statellite Account"
+  ],
+  "例": null
+ },
+ "聯準會": {
+  "http": 404,
+  "kb": 80,
+  "秒": 0.1,
+  "型別": "text/html",
+  "開頭": "﻿<!doctype html> <html lang=\"en\" class=\"no-js\"> <head> <meta charset=\"utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta name=\"viewport\" co"
+ },
+ "聯準會新聞RSS": {
+  "http": 200,
+  "kb": 14,
+  "秒": 0.0,
+  "型別": "text/xml",
+  "則": 20,
+  "例": "<item> <title>Minutes of the Federal Open Market Committee, December 8-9, 2026</title> <link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm]]></link> <guid><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm]]></guid> <description><![CDATA[Minutes of the "
+ },
+ "Census": {
+  "http": 200,
+  "kb": 82,
+  "秒": 0.1,
+  "型別": "text/html;charset=UTF-8",
+  "開頭": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xh"
+ },
+ "ForexFactory 本週": {
+  "http": 200,
+  "kb": 4,
+  "秒": 0.1,
+  "型別": "application/json",
+  "筆": 38,
+  "欄": [
+   "title",
+   "country",
+   "date",
+   "impact",
+   "forecast",
+   "previous"
+  ],
+  "例": "{'title': 'Bank Holiday', 'country': 'NZD', 'date': '2026-12-27T15:00:00-05:00', 'impact': 'Holiday', 'forecast': '', 'previous': ''}"
+ },
+ "ForexFactory 下週": {
+  "http": 404,
+  "kb": 0,
+  "秒": 0.1,
+  "型別": "text/html",
+  "開頭": "<html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> "
+ },
+ "上市重大訊息": {
+  "http": 200,
+  "kb": 248,
+  "秒": 1.7,
+  "型別": "application/json",
+  "筆": 142,
+  "欄": [
+   "出表日期",
+   "發言日期",
+   "發言時間",
+   "公司代號",
+   "公司名稱",
+   "主旨 ",
+   "符合條款",
+   "事實發生日",
+   "說明"
+  ],
+  "例": "{'出表日期': '1160101', '發言日期': '1151231', '發言時間': '91443', '公司代號': '1527', '公司名稱': '鑽全', '主旨 ': '公告本公司資安主管異動', '符合條款': '第8款', '事實發生日': '1151231', '說明': '1.人員變動別（請輸入發言人、代理發言人、重要營運主管(如:執行長、營運長、\\n行銷長及策略長等)、財務主管、會計主管、公司治理主管、資訊安全長、研發主管、\\n內部稽核主管或訴訟及非訟代理人）:資安主管\\n2.發生變動日期:115/12/31\\n3.舊任者姓名、級職及簡歷:徐美玲、本公司資管部經理\\n4.新任者姓名、級職及簡歷:林玉潔、本公司資管部組長\\n5"
+ },
+ "上櫃重大訊息": {
+  "http": 200,
+  "kb": 108,
+  "秒": 0.4,
+  "型別": "application/json",
+  "筆": 75,
+  "欄": [
+   "Date",
+   "發言日期",
+   "發言時間",
+   "SecuritiesCompanyCode",
+   "CompanyName",
+   "主旨",
+   "符合條款",
+   "事實發生日",
+   "說明"
+  ],
+  "例": "{'Date': '1160101', '發言日期': '1151231', '發言時間': '63837', 'SecuritiesCompanyCode': '6945', 'CompanyName': '圓祥生技', '主旨': '本公司接獲授權合作公司天士力生物醫藥股份有限公司通知，\\r\\n其就B1962(AP505)注射液聯合化療用於膽管癌治療之二期臨床試驗\\r\\n，已獲中國國家藥品監督管理局(NMPA)核准', '符合條款': '第10款', '事實發生日': '1151230', '說明': '1.事實發生日:115/12/30\\n2.研發新藥名稱或代號:B1962(AP505)\\n3.用途:B1962(AP505)注射液聯合mFOLFO"
+ },
+ "中央社財經RSS": {
+  "http": 200,
+  "kb": 13,
+  "秒": 0.2,
+  "型別": "text/xml; charset=utf-8",
+  "則": 20,
+  "例": "<item> <title>川普海湖俱樂部跨年冠蓋雲集 韓媒：台灣金寶董事長出席</title> <link>https://www.cna.com.tw/news/aopl/202701010203.aspx</link> <guid isPermaLink=\"false\">CNA/2027-01-01/202701010203</guid> <pubDate>Fri, 01 Jan 2027 19:30:42 +0800</pubDate> <description><![CDATA[（中央社邁阿密1日綜合外電報導）美國總統川普（Donald Trump）私人宅邸海湖俱樂部（Mar-a-Lago）跨年慶祝活動連續舉辦多年，昨晚的派對冠蓋雲集，韓國媒"
+ },
+ "中央社RSS2": {
+  "http": 404,
+  "kb": 5,
+  "秒": 1.1,
+  "型別": "text/html; charset=utf-8",
+  "開頭": "<!DOCTYPE html><html><head><title> 404 | 中央社 CNA </title><meta name=\"description\" /> <meta name=\"robots\" content=\"noindex\" /> <meta charset=\"utf-8\" /> <meta nam"
+ },
+ "經濟日報RSS": {
+  "http": 200,
+  "kb": 13,
+  "秒": 0.1,
+  "型別": "text/xml;charset=UTF-8",
+  "則": 20,
+  "例": "<item> <title><![CDATA[工商團體肯定總統元旦談話方向 籲支持產業均衡發展、減輕企業負擔]]></title> <link>https://money.udn.com/money/story/5612/9975300</link> <pubDate>Fri, 01 Jan 2027 19:24:51 +0800</pubDate> <description><![CDATA[賴清德總統1日發表2027年新年談話，提出新年六大方向，其中包含未來每年投入250億元協助中小微企業導入AI、提出獎勵政府以鼓勵民間企業為員工加薪等具體措施。工商團體對談話方向整體表達肯定，也提醒政策如何落實仍是關鍵，呼籲政府細分產業需求，兼顧產業均衡發展，並減"
+ },
+ "Yahoo股市RSS": {
+  "http": 200,
+  "kb": 37,
+  "秒": 0.2,
+  "型別": "text/xml; charset=utf-8",
+  "則": 50,
+  "例": "<item><title><![CDATA[外資當台股ATM提款513億！轉身敲進「3金控股」176萬張、再掃貨長榮航、南亞]]></title><link>https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%95%B6%E5%8F%B0%E8%82%A1atm%E6%8F%90%E6%AC%BE513%E5%84%84-%E8%BD%89%E8%BA%AB%E6%95%B2%E9%80%B2-3%E9%87%91%E6%8E%A7%E8%82%A1-176%E8%90%AC%E5%BC%B5-%E5%86%8D%E6%8E%83%E8%B2%A8%E9%95%B7%E6%A6%AE%E8%88%"
+ },
+ "Yahoo國際RSS": {
+  "http": 200,
+  "kb": 36,
+  "秒": 0.4,
+  "型別": "text/xml; charset=utf-8",
+  "則": 50,
+  "例": "<item><title><![CDATA[輝達投資的Starcloud太空資料中心獲FCC批准！最多可部署8.8萬顆運算衛星]]></title><link>https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E6%8A%95%E8%B3%87%E7%9A%84starcloud%E5%A4%AA%E7%A9%BA%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E7%8D%B2fcc%E6%89%B9%E5%87%86-%E6%9C%80%E5%A4%9A%E5%8F%AF%E9%83%A8%E7%BD%B28-8%E8%90%AC%E9%A1%86%E9%81%8B%E7%"
+ },
+ "鉅亨": {
+  "http": 200,
+  "kb": 32,
+  "秒": 0.4,
+  "型別": "application/json",
+  "筆": 0,
+  "欄": [
+   "items",
+   "message",
+   "statusCode"
+  ],
+  "例": null
+ },
+ "Google新聞": {
+  "http": 200,
+  "kb": 178,
+  "秒": 0.5,
+  "型別": "application/xml; charset=utf-8",
+  "則": 102,
+  "例": "<item><title>美轟古巴，台股狂飆千點暗藏危機？下波黑馬曝光! - 鉅亨網</title><link>https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ENlBiSU12MlZONnNnR1JneVB5bFl3ek83eWhZZ21ZX1ZFT0diUl9pVWozRkVMVU83SGxHNlFaR3drZFhqSVFqVGhDTQ?oc=5</link><guid isPermaLink=\"false\">CBMiS0FVX3lxTE1ENlBiSU12MlZONnNnR1JneVB5bFl3ek83eWhZZ21ZX1ZFT0diUl9pVWozRkVMVU83SGxHNlFaR3drZ"
+ },
+ "主計總處": {
+  "http": 200,
+  "kb": 132,
+  "秒": 1.9,
+  "型別": "text/html; charset=utf-8",
+  "開頭": " <!DOCTYPE html> <html id=\"FormHtml\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"zh-Hant-tw\"> <head id=\"Head1\"> <style> .for_accessibility a { position: absolute"
+ },
+ "財政部統計": {
+  "http": 200,
+  "kb": 167,
+  "秒": 1.7,
+  "型別": "text/html;charset=UTF-8",
+  "開頭": " <!doctype html> <html lang=\"zh-Hant-TW\"> <head> <meta charset=\"UTF-8\" name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title> 財政部全球資訊網 </title> "
+ },
+ "央行新聞RSS": {
+  "http": 200,
+  "kb": 66,
+  "秒": 1.8,
+  "型別": "text/html; charset=utf-8",
+  "開頭": "<!DOCTYPE html><html lang=\"zh-Hant-TW\" class=\"no-js\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <meta http-equiv=\"X-UA-Compatib"
+ },
+ "國發會景氣": {
+  "http": 403,
+  "kb": 4,
+  "秒": 0.5,
+  "型別": "text/html; charset=UTF-8",
+  "開頭": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-"
+ },
+ "除權息預告": {
+  "http": 200,
+  "kb": 5,
+  "秒": 0.5,
+  "型別": "application/json",
+  "筆": 22,
+  "欄": [
+   "Date",
+   "Code",
+   "Name",
+   "Exdividend",
+   "StockDividendRatio",
+   "SubscriptionRatio",
+   "SubscriptionPricePerShare",
+   "CashDividend",
+   "SharesOffered",
+   "SharesEmpOwner",
+   "SharesholderOwner",
+   "StockHoldingRatio"
+  ],
+  "例": "{'Date': '1160107', 'Code': '00400A', 'Name': '主動國泰動能高息', 'Exdividend': '息', 'StockDividendRatio': '', 'SubscriptionRatio': '', 'SubscriptionPricePerShare': '', 'CashDividend': '', 'SharesOffered': '', 'SharesEmpOwner': '', 'SharesholderOwner': '', 'StockHoldingRatio': ''}"
+ },
+ "法說會": {
+  "http": 200,
+  "kb": 0,
+  "秒": 1.4,
+  "型別": "text/html; charset=utf-8",
+  "開頭": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xh"
+ },
+ "月營收": {
+  "http": 200,
+  "kb": 597,
+  "秒": 1.3,
+  "型別": "application/json",
+  "筆": 1090,
+  "欄": [
+   "出表日期",
+   "資料年月",
+   "公司代號",
+   "公司名稱",
+   "產業別",
+   "營業收入-當月營收",
+   "營業收入-上月營收",
+   "營業收入-去年當月營收",
+   "營業收入-上月比較增減(%)",
+   "營業收入-去年同月增減(%)",
+   "累計營業收入-當月累計營收",
+   "累計營業收入-去年累計營收",
+   "累計營業收入-前期比較增減(%)",
+   "備註"
+  ],
+  "例": "{'出表日期': '1151217', '資料年月': '11511', '公司代號': '1101', '公司名稱': '台泥', '產業別': '水泥工業', '營業收入-當月營收': '13955298', '營業收入-上月營收': '16357176', '營業收入-去年當月營收': '13121753', '營業收入-上月比較增減(%)': '-14.683940553063684', '營業收入-去年同月增減(%)': '6.352390568546748', '累計營業收入-當月累計營收': '143360999', '累計營業收入-去年累計營收': '136442298', '累計營業收入-前期比較增減(%)': '5.07078897"
+ }
+}
