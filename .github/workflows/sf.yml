@@ -1,0 +1,29 @@
+name: 股票期貨回測（背景，不影響網站）
+on:
+  push:
+    branches: [s5-backtest]
+    paths: [scripts/sf_bt.py]
+permissions:
+  contents: write
+concurrency:
+  group: sf-bt
+  cancel-in-progress: true
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with: {path: sf, key: "sf-none", restore-keys: "sf-"}
+      - run: python -u scripts/sf_bt.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: sf, key: "sf-${{ github.run_id }}"}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sf_bt.json && git commit -m "股票期貨回測統計 [skip ci]" && git pull --rebase -q origin s5-backtest && git push origin HEAD:s5-backtest
