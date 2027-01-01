@@ -28,7 +28,7 @@ def build(R, P):
             if x[I["rs"]] : put.setdefault(k, d)
         for c, x in (v.get("t") or {}).items():
             if c in K: B["vol"][i, K[c]] = f(x[4]) if x[4] else 0
-    col = {c: j for j, c in enumerate(P.code)}; own = np.array([col.get(c[:4], -1) if len(c) == 5 else -1 for c in codes])
+    col = {c: j for j, c in enumerate(P.code)}; own = np.array([col.get(c[:4], -1) for c in codes])
     # 交換債或代號對不到的：官方列的股價要跟股票收盤價對得上才算
     same = []
     for k, j in enumerate(own):
