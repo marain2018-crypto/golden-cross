@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import requests
 
+import cb
 import chip
 import chipsx
 import flow
@@ -285,6 +286,29 @@ def worlds(vault, is_demo, day):
     return page.get("date")
 
 
+def bonds(vault, is_demo, names, data, day):
+    """策略十。抓不到就沿用上一份並標資料日期。回傳資料日期。"""
+    old = {} if is_demo else load_old(vault, "cb.json")
+    try:
+        if is_demo:
+            page, bad = cb.demo(names, data, day), []
+        else:
+            cnt = Counter(i for x in data.values() for i in x.index[-cb.KEEP - 10:])
+            days = [d.strftime("%Y-%m-%d") for d, n in sorted(cnt.items()) if d <= day and n > len(data) * .5]
+            page, bad = cb.run(old, days)
+        page = cb.stocks(page, names, data, day)
+        page["study"] = cb.study()
+        cb.note("warning" if bad else "notice", f"可轉債 {page['date']} 共 {len(page['list'])} 檔，歷史 {len(page['days'])} 天，對到股票 {len(page['stk'])} 檔" + (f"，沒抓到 {bad[:3]}" if bad else ""))
+    except Exception as e:
+        import traceback
+        at = traceback.extract_tb(e.__traceback__)[-1]
+        why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
+        cb.note("error", "可轉債 " + why[:300])
+        page = old if old.get("list") else {"fail": f"可轉債資料這次沒有抓到，請等下一次更新。原因：{why[:200]}"}
+    vault.write(OUT / "cb.json", page)
+    return page.get("date")
+
+
 def demo():
     """產生虛構股票，挑出近期黃金交叉者。"""
     rng = np.random.default_rng(60240)
@@ -389,10 +413,11 @@ def main():
     chip_page(vault, extra, errs, sorted(picks, key=lambda x: x[0]), days, flows, credit, wr_page)
     world_date = worlds(vault, is_demo, day)
     flow_date = big_flow(vault, is_demo, day)
+    bond_date = bonds(vault, is_demo, names, data, day)
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
-                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date, "全球股市": world_date, "法人動向": flow_date}}
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date, "全球股市": world_date, "法人動向": flow_date, "可轉債": bond_date}}
     vault.write(OUT / "latest.json", meta)
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 
