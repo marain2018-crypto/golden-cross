@@ -1,359 +1,65 @@
 {
- "櫃買 /zh-tw/index.html": {
-  "狀態": 200,
-  "長度": 21781,
-  "網址": "https://www.tpex.org.tw/zh-tw/index.html",
-  "文字": "證券櫃檯買賣中心 跳至主要內容 ::: EN 日本語 網站導覽 搜尋 證券櫃檯買賣中心 EN 日本語 網站導覽 搜尋 交易資訊 最近掛牌 重大訊息 臺股儀表板 ::: 上櫃大盤走勢 更新時間： 櫃買指數 即時 週 月 季 年 成交金額不含零股、鉅額、盤後定價、議價及標購。 櫃買市場大盤資訊 上櫃公司入口網 整合上櫃公司所需相關證券市場規章和表單，環境、社會及公司治理( ESG )相關資訊、規範及政"
- },
- "連結 /zh-tw/index.html": [
-  [
-   "https://www.tpex.org.tw/zh-tw/bond/issue/sustainability/index.html",
-   "永續發展債券專區 立即前往"
-  ]
+ "表單": [
+  "<form id=\"form1\" name=\"form1\" action=\"/mops/web/ajax_t108sb08_1_q2\" onsubmit=\"return false;\" method=\"post\">",
+  "<input type=\"hidden\" id=\"subMenuID\" value=\"[10,10010]\">",
+  "<input type=\"hidden\" name=\"step\" value=\"1\">",
+  "<input type=\"hidden\" name=\"firstin\" value=\"ture\">",
+  "<input type=\"hidden\" name=\"off\" value=\"1\">",
+  "<input type=\"hidden\" name=\"keyword4\">",
+  "<input type=\"hidden\" name=\"code1\">",
+  "<input type=\"hidden\" name=\"TYPEK2\">",
+  "<input type=\"hidden\" name=\"checkbtn\">",
+  "<input type=\"hidden\" name=\"queryName\">",
+  "<input type=\"hidden\" name=\"inpuType\" value=\"co_id\">",
+  "<select id=\"TYPEK\" name=\"TYPEK\" onkeydown=\"{if(event.keyCode==13){document.getElementById('co_id_1').focus(); return false;}}\">",
+  "<input name=\"co_id_1\" type=\"text\" class=\"textbox\" id=\"co_id_1\" value=\"\" size=\"10\" oninput=\"autoComplete(this.form , 'co_id_1' , 'auto-complete-data' , event);\" onkeydown=\"{if(event.keyCode==13){document.getElementById('c",
+  "<input type=\"button\" value=\"代號查詢\" onclick=\"showsh2('quicksearch9','showTable9');document.form1.queryName.value='co_id_1';document.form1.step.value='4';action='/mops/web/ajax_quickpgm';ajax1(this.form,'quicksearch9');\">",
+  "<input name=\"co_id_2\" type=\"text\" class=\"textbox\" id=\"co_id_2\" value=\"\" size=\"10\" oninput=\"autoComplete(this.form , 'co_id_2' , 'auto-complete-data2' , event);\" onkeydown=\"{if(event.keyCode==13){document.getElementById('",
+  "<input type=\"button\" value=\"代號查詢\" onclick=\"showsh2('quicksearch9','showTable9');document.form1.queryName.value='co_id_2';document.form1.step.value='4';action='/mops/web/ajax_quickpgm';ajax1(this.form,'quicksearch9');\">",
+  "<input name=\"year\" type=\"text\" class=\"textbox\" id=\"year\" value=\"\" size=\"3\" maxlength=\"3\" onkeydown=\"{if(event.keyCode==13){document.getElementById('month').focus(); return false;}}\"/>",
+  "<select name=\"month\" id=\"month\" onkeydown=\"{if(event.keyCode==13){document.getElementsById('b_date').focus(); return false;}}\">",
+  "<select name=\"b_date\" id=\"b_date\" onkeydown=\"{if(event.keyCode==13){document.getElementsById('e_date').focus(); return false;}}\">",
+  "<select name=\"e_date\" id=\"e_date\" onkeydown=\"{if(event.keyCode==13){ajax1(document.form1,'table01');}}\">",
+  "<input type=\"button\" value=\" 查詢 \" onclick=\"javascript:doAction();ajax1(document.form1,'table01');\"/>"
  ],
- "櫃買 /zh-tw/bond/index.html": {
+ "otc11508": {
   "狀態": 200,
-  "長度": 9913,
-  "網址": "https://www.tpex.org.tw/errors",
-  "文字": "404 - 證券櫃檯買賣中心 跳至主要內容 ::: EN 日本語 網站導覽 搜尋 證券櫃檯買賣中心 EN 日本語 網站導覽 搜尋 404 您好。很抱歉，您所輸入的網址並不存在，建議您可以利用搜尋功能查詢。 Sorry, the page you requested was not found. Please check the URL for proper spelling and capital"
+  "長度": 3123,
+  "標題": [],
+  "列": 0,
+  "調整": 0,
+  "調整樣本": [],
+  "其他樣本": [],
+  "開頭": "公開資訊觀測站"
  },
- "連結 /zh-tw/bond/index.html": [],
- "櫃買 /zh-tw/sitemap.html": {
+ "otc11512": {
   "狀態": 200,
-  "長度": 9835,
-  "網址": "https://www.tpex.org.tw/zh-tw/sitemap.html",
-  "文字": "網站導覽 - 證券櫃檯買賣中心 跳至主要內容 ::: EN 日本語 網站導覽 搜尋 證券櫃檯買賣中心 EN 日本語 網站導覽 搜尋 網站導覽 網站導覽 本網站依照「無障礙網頁開發規範」原則設計，遵循無障礙網站設計之規範提供網頁導盲磚(:::)、網站導覽 (Site Navigator)、鍵盤快速鍵 (Access Key) 等設計方式。 下列為本網站使用鍵盤快速鍵 (Access Key) 操作方"
+  "長度": 3123,
+  "標題": [],
+  "列": 0,
+  "調整": 0,
+  "調整樣本": [],
+  "其他樣本": [],
+  "開頭": "公開資訊觀測站"
  },
- "連結 /zh-tw/sitemap.html": [],
- "櫃買 /zh-tw/bond/issue/cb.html": {
+ "sii11508": {
   "狀態": 200,
-  "長度": 9913,
-  "網址": "https://www.tpex.org.tw/errors",
-  "文字": "404 - 證券櫃檯買賣中心 跳至主要內容 ::: EN 日本語 網站導覽 搜尋 證券櫃檯買賣中心 EN 日本語 網站導覽 搜尋 404 您好。很抱歉，您所輸入的網址並不存在，建議您可以利用搜尋功能查詢。 Sorry, the page you requested was not found. Please check the URL for proper spelling and capital"
+  "長度": 3123,
+  "標題": [],
+  "列": 0,
+  "調整": 0,
+  "調整樣本": [],
+  "其他樣本": [],
+  "開頭": "公開資訊觀測站"
  },
- "連結 /zh-tw/bond/issue/cb.html": [],
- "觀測站 t120sg03": {
+ "otc11008": {
   "狀態": 200,
-  "長度": 30089,
-  "網址": "https://mopsov.twse.com.tw/mops/web/t120sg03",
-  "文字": "公開資訊觀測站 --> --> 全站搜尋 營收 除權息 電子書 法說會 庫藏股 董監持股 獨立董事 董監酬金 ETF TDR $(document).ready(function() { $('#list').clickMenu(); document.getElementById('list').style.display='block'; }); --> 常用報表 基本資料 彙總報表 股東會及股利 公司治理 財務報表 重大訊息與公告 營運概況 投資專區 認購（售）權證 債券 資產證券化 西元日期+版次+程式設計師) 2024080224bristol:(T88K)修改連結 國際債券 交易資"
- },
- "表單 t120sg03": [
-  "<form name='fh' style='margin:0;' action='/mops/web/ajax_autoComplete' method='post' onsubmit='return false;'><input type='hidden' name='firstin' id='firstin' value = '1'><input type='hidden' name='TYPEK' id='TYPEK' value = 'all'><input type='hidden' name='step' id='step' value = '1'><input type='hidden' name='co_id' value = ''><input type='hidden' name = 'funcName' value = 't120sg03'><input type='hidden' name='searchtype' id='searchtype' value = ''><input type='hidden' name='inpuType' id='inpuType' value = 'keyword'><input type='hidden' name='auto-more' id='auto-more' value = ''><input type = 'hidden' name = 'keycon' value = ''><div id='head'><div id='head_02'><a href='/mops/web/index' alt='回首頁'><img src='images/blank.gif' width='232' height='52' border='0'></a></div><div id='head_03'><div id='search_bar'><div id='nav'><a style='color:yellow;text-decoration:none;'>全站搜尋</a></div><div id='search_b1' align='left'><table><tr><td align='left'><input name='keyword' type='text' class='textbox' id='keyword' size='45' oninput=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onkeydown='chkKeyDown(this.form , this , \"auto-complete-data\" , event);' onkeyUp=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" placeholder='請輸入公司代號、簡稱，或報表關鍵字' autocomplete='off'></td><td><input type='button' name='rulesubmit' id='rulesubmit' value=' 搜尋 ' onclick=\"document.fh.action='/mops/web/autoAction';document.fh.submit();\"></td></tr></table></div><div id='search_txt' class='search_b2' style='z-index:1;'><table border='0'><tr><td><div style='background-image: url(images/map01.jpg) ; height: 19px; width:32px;background-position:-161px 0px;'></div></td><td><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"營收\";goaction(\"營收\" , \"0\");'>營收</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"除權息\";goaction(\"除權息\" , \"0\");'>除權息</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"電子書\";goaction(\"電子書\" , \"0\");'>電子書</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"法說會\";goaction(\"法說會\" , \"0\");'>法說會</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"庫藏股\";goaction(\"庫藏股\" , \"0\");'>庫藏股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監持股\";goaction(\"董監持股\" , \"0\");'>董監持股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"獨立董事\";goaction(\"獨立董事\" , \"0\");'>獨立董事</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監酬金\";goaction(\"董監酬金\" , \"0\");'>董監酬金</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"ETF\";goaction(\"ETF\" , \"0\");'>ETF</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"TDR\";goaction(\"TDR\" , \"0\");'>TDR</a></td></tr></table></div></div></div><div id='head_04'><a href='http://emops.twse.com.tw/emops_all.htm'><img src='images/blank.gif' width='89' height='32' border='0' /></a><p style='margin-left:11px;'><a href='/mops/web/ezsearch'><img src='images/blank.png' border='0'></a></p></div></div></form>",
-  "<form action='/mops/web/ajax_t120sg03' method='post' onsubmit='return false;'> <input type='hidden' name='firstin' value='ture'> <input type='hidden' name='step' value='1'> <input type='hidden' name='TYPEK' value=''><input type='hidden' name='issuer_stock_code' value=''><input type='hidden' name='bond_kind' value=''><input type='hidden' name='bond_yrn' value=''><input type='hidden' name='bond_id' value=''><input type='hidden' name='qbond_kind' value=''> <input type='hidden' name='bond_subn' value=''> <input type='hidden' name='monyr_reg' value=''> <input type='hidden' name='data_index' value=''> <input type='hidden' name='nh' value=''> <input type='hidden' name='mtypek' value=''><input type='hidden' name='bond_id_1' value=''><input type='hidden' name='bond_id_2' value=''><input type='hidden' name='issuer_stock_code_1' value=''><input type='hidden' name='issuer_stock_code_2' value=''><input type='hidden' name='issuer' value=''><input type='hidden' name='coupon_kind' value=''><input type='hidden' name='coupon_rate_1' value=''><input type='hidden' name='coupon_rate_2' value=''><input type='hidden' name='spec_issue' value=''><input type='hidden' name='guaranteed_0' value=''><input type='hidden' name='guaranteed_1' value=''><input type='hidden' name='eva_kind' value=''><input type='hidden' name='eva_unit' value=''><input type='hidden' name='evarank' value=''><input type='hidden' name='ontime' value=''><input type='hidden' name='listornot' value=''><input type='hidden' name='maturity_hmyear_1' value=''><input type='hidden' name='maturity_hmyear_2' value=''><input type='hidden' name='raiseway' value=''><input type='hidden' name='overtime' value=''><input type='hidden' name='green_bond' value=''><input type='hidden' name='issue_date_1' value=''><input type='hidden' name='issue_date_2' value=''><input type='hidden' name='mature_date_1' value=''><input type='hidden' name='mature_date_2' value=''><input type='hidden' name='underwriter' value=''><input type='hidden' name='bd_currency' value=''><input type='hidden' name='issueFlag' value=''><table class='noBorder'> <tr align='left'><td><b>一、</b></td></tr> <tr align='left'><td> <input type='radio' name='kind' value='0' checked='checked'><b>當日公告事項</b></td></tr> <tr align='left'><td> <input type='radio' name='kind' value='1'><b>依申報日期查詢：</b>民國 <input type='text' name='idate_yy_1' size='3' maxlength='3'> 年 <input type='text' name='idate_mm_1' size='2' maxlength='2'> 月 <input type='text' name='idate_dd_1' size='2' maxlength='2'> 日~民國 <input type='text' name='idate_yy_2' size='3' maxlength='3'> 年 <input type='text' name='idate_mm_2' size='2' maxlength='2'> 月 <input type='text' name='idate_dd_2' size='2' maxlength='2'> 日</td></tr> <tr align='left'><td><b>二、</b>(可複選)</td></tr> <tr align='left'><td> <input type='checkbox' name='c1' value='1'><b>依事實發生日查詢：</b>民國 <input type='text' name='occ_date_yy_1' size='3' maxlength='3'> 年 <input type='text' name='occ_date_mm_1' size='2' maxlength='2'> 月 <input type='text' name='occ_date_dd_1' size='2' maxlength='2'> 日~民國 <input type='text' name='occ_date_yy_2' size='3' maxlength='3'> 年 <input type='text' name='occ_date_mm_2' size='2' maxlength='2'> 月 <input type='text' name='occ_date_dd_2' size='2' maxlength='2'> 日</td></tr> <tr align='left'><td> <input type='checkbox' name='c2' value='2'><b>依公司代號查詢：</b><input type='text' name='issuer_stock_code_1' size='10' maxlength='10'>&nbsp;~&nbsp;<input type='text' name='issuer_stock_code_2' size='10' maxlength='10'></td></tr> <tr al"
- ],
- "選單 t120sg03": [
-  [
-   "#",
-   "普通公司債"
-  ],
-  [
-   "#",
-   "轉(交)換公司債與附 認股權公司債"
-  ],
-  [
-   "http://web2.twsa.org.tw/bond",
-   "普通公司債承銷 公告(僅限銷售予 專業投資人)"
-  ],
-  [
-   "t108sb08",
-   "轉換(附認股權)公司 債公告(94.5.5起適 用)"
-  ],
-  [
-   "t108sb08_1_q2",
-   "轉換(附認股權)公司 債公告彙總表"
-  ],
-  [
-   "t120sb02_q1",
-   "最近三個月現況查 詢"
-  ],
-  [
-   "t120sb02_q10",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q13",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q14",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q2",
-   "歷史資料查詢（未 含最近三個月資料 ）"
-  ],
-  [
-   "t120sb02_q3",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q4",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q5",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q6",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q7",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q8",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q9",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_w1",
-   "各銀行金融債未發行 餘額狀況"
-  ],
-  [
-   "t120sb04_w001",
-   "全部相關法規"
-  ],
-  [
-   "t120sb04_w002",
-   "政府債券"
-  ],
-  [
-   "t120sb04_w003",
-   "普通公司債及金融債"
-  ],
-  [
-   "t120sb04_w004",
-   "外國債券/國際債券"
-  ],
-  [
-   "t120sb04_w005",
-   "證券法令規章"
-  ],
-  [
-   "t120sb04_w56",
-   "代碼一覽表"
-  ],
-  [
-   "t120sb04_w57",
-   "資料表"
-  ],
-  [
-   "t120sb04_w58",
-   "債利息分攤基礎表"
-  ],
-  [
-   "t120sg03",
-   "債券訊息市場公告"
-  ],
-  [
-   "t120sg08_w1",
-   "新發行債券狀況一 覽表"
-  ],
-  [
-   "t120sg08_w2",
-   "債券上櫃掛牌及到 期下櫃明細彙總表"
-  ],
-  [
-   "t59sb08",
-   "股票或公司債核准上 市(櫃)或終止上市( 櫃)之公告"
-  ],
-  [
-   "t59sb09",
-   "發行新股、公司債暨有 價證券交付或發放股利 前辦理之公告(公司法第252及273條)"
-  ],
-  [
-   "t59sb12",
-   "因轉換公司債、 附認股權公司債 轉換而發行新股 公告"
-  ]
- ],
- "觀測站 t05st01": {
-  "狀態": 200,
-  "長度": 21697,
-  "網址": "https://mopsov.twse.com.tw/mops/web/t05st01",
-  "文字": "公開資訊觀測站 --> --> 全站搜尋 營收 除權息 電子書 法說會 庫藏股 董監持股 獨立董事 董監酬金 ETF TDR $(document).ready(function() { $('#list').clickMenu(); document.getElementById('list').style.display='block'; }); --> 常用報表 基本資料 彙總報表 股東會及股利 公司治理 財務報表 重大訊息與公告 營運概況 投資專區 認購（售）權證 債券 資產證券化 西元日期+版次+程式設計師) 2026040810thomas:(T88J)修改反詐騙連結 202408"
- },
- "表單 t05st01": [
-  "<form name='fh' style='margin:0;' action='/mops/web/ajax_autoComplete' method='post' onsubmit='return false;'><input type='hidden' name='firstin' id='firstin' value = '1'><input type='hidden' name='TYPEK' id='TYPEK' value = 'all'><input type='hidden' name='step' id='step' value = '1'><input type='hidden' name='co_id' value = ''><input type='hidden' name = 'funcName' value = 't05st01'><input type='hidden' name='searchtype' id='searchtype' value = ''><input type='hidden' name='inpuType' id='inpuType' value = 'keyword'><input type='hidden' name='auto-more' id='auto-more' value = ''><input type = 'hidden' name = 'keycon' value = ''><div id='head'><div id='head_02'><a href='/mops/web/index' alt='回首頁'><img src='images/blank.gif' width='232' height='52' border='0'></a></div><div id='head_03'><div id='search_bar'><div id='nav'><a style='color:yellow;text-decoration:none;'>全站搜尋</a></div><div id='search_b1' align='left'><table><tr><td align='left'><input name='keyword' type='text' class='textbox' id='keyword' size='45' oninput=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onkeydown='chkKeyDown(this.form , this , \"auto-complete-data\" , event);' onkeyUp=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" placeholder='請輸入公司代號、簡稱，或報表關鍵字' autocomplete='off'></td><td><input type='button' name='rulesubmit' id='rulesubmit' value=' 搜尋 ' onclick=\"document.fh.action='/mops/web/autoAction';document.fh.submit();\"></td></tr></table></div><div id='search_txt' class='search_b2' style='z-index:1;'><table border='0'><tr><td><div style='background-image: url(images/map01.jpg) ; height: 19px; width:32px;background-position:-161px 0px;'></div></td><td><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"營收\";goaction(\"營收\" , \"0\");'>營收</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"除權息\";goaction(\"除權息\" , \"0\");'>除權息</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"電子書\";goaction(\"電子書\" , \"0\");'>電子書</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"法說會\";goaction(\"法說會\" , \"0\");'>法說會</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"庫藏股\";goaction(\"庫藏股\" , \"0\");'>庫藏股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監持股\";goaction(\"董監持股\" , \"0\");'>董監持股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"獨立董事\";goaction(\"獨立董事\" , \"0\");'>獨立董事</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監酬金\";goaction(\"董監酬金\" , \"0\");'>董監酬金</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"ETF\";goaction(\"ETF\" , \"0\");'>ETF</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"TDR\";goaction(\"TDR\" , \"0\");'>TDR</a></td></tr></table></div></div></div><div id='head_04'><a href='http://emops.twse.com.tw/emops_all.htm'><img src='images/blank.gif' width='89' height='32' border='0' /></a><p style='margin-left:11px;'><a href='/mops/web/ezsearch'><img src='images/blank.png' border='0'></a></p></div></div></form>",
-  "<form id=\"form1\" name=\"form1\" action=\"/mops/web/ajax_t05st01\" onsubmit=\"return false;\" method=\"post\"> <input type=\"hidden\" id=\"subMenuID\" value=\"[6,6001]\"> <table width=\"775\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" > <tr> <td class=\"bar01a\" valign=\"top\" width=\"6px\"><div style=\"background: url(images/map2.gif) no-repeat scroll 0% 0%; -moz-background-clip: border; -moz-background-origin: padding; -moz-background-inline-policy: continuous; height: 52px; width:6px;background-position:1px 0px;\"></div></td> <td class=\"bar01b\" valign=\"top\"><!-- 程式設計師:不明 程式名稱:query-26.htm 修改紀錄:(格式=>西元日期+版次+程式設計師) 2016121211oliver:(T88K)修正Safari自動完成Bug 2016030610edward:(T88K)移除公司代號搜尋 --> <!-- 公司代號, 年度, 月份、日期區間 --> <input type=\"hidden\" name=\"step\" value=\"1\"> <input type=\"hidden\" name=\"firstin\" value=\"ture\"> <input type=\"hidden\" name=\"off\" value=\"1\"> <input type=\"hidden\" name=\"keyword4\"> <input type=\"hidden\" name=\"code1\"> <input type=\"hidden\" name=\"TYPEK2\"> <input type=\"hidden\" name=\"checkbtn\"> <input type=\"hidden\" name=\"queryName\" value=\"co_id\"> <input type=\"hidden\" name=\"inpuType\" value=\"co_id\"> <table border=\"0\" cellspacing=\"0\" cellpadding=\"2\"> <tr> <input type=\"hidden\" name=\"TYPEK\" value=\"all\"> <td><div id=\"div4\" style=\"background: url(images/map2.gif) no-repeat scroll 0% 0%; -moz-background-clip: border; -moz-background-origin: padding; -moz-background-inline-policy: continuous; height: 11px; width:11px;background-position:-345px 0px;\"></div></td><td>公司代號<span style='color:red;'>或簡稱</span></td> <td><div id=\"search_bar1\"> <div class=\"search\"> <input name=\"co_id\" type=\"text\" class=\"textbox\" id=\"co_id\" value=\"\" size=\"10\" oninput=\"autoComplete(this.form , 'co_id' , 'auto-complete-data' , event);\" onkeydown=\"{if(event.keyCode==13){document.getElementById('year').focus(); hideDiv2(this); return false;}else{chkKeyDown(document.form1 , this , 'auto-complete-data' , event);}}\" onkeyUp=\"autoComplete(this.form , 'co_id' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" autocomplete=\"off\"/> </div> </div></td> <!-- <td><div id=\"search_bar1\"> <div class=\"search\"> <input type=\"button\" value=\"代號查詢\" onclick=\"showsh2('quicksearch9','showTable9');document.form1.step.value='4';action='/mops/web/ajax_quickpgm';ajax1(this.form,'quicksearch9');\"> </div> </div></td> --> <td><div id=\"div4\" style=\"background: url(images/map2.gif) no-repeat scroll 0% 0%; -moz-background-clip: border; -moz-background-origin: padding; -moz-background-inline-policy: continuous; height: 11px; width:11px;background-position:-345px 0px;\"></div></td><td>年度</td> <td><div id=\"search_bar1\"> <div class=\"search\"> <input name=\"year\" type=\"text\" class=\"textbox\" id=\"year\" value=\"\" size=\"3\" maxlength=\"3\"> </div> </div></td> <td><div id=\"div4\" style=\"background: url(images/map2.gif) no-repeat scroll 0% 0%; -moz-background-clip: border; -moz-background-origin: padding; -moz-background-inline-policy: continuous; height: 11px; width:11px;background-position:-345px 0px;\"></div></td><td>月份</td> <td><div id=\"search_bar1\"> <div class=\"search\"> <select name=\"month\" id=\"month\"> <option value=\"\">全年度</option> <option value=\"01\">1</option> <option value=\"02\">2</option> <option value=\"03\">3</option> <option value=\"04\">4</option> <option value=\"05\">5</option> <option value=\"06\">6</option> <option value=\"07\">7</option> <option value=\"08\">8</option> <option value=\"09\">9</option"
- ],
- "選單 t05st01": [],
- "觀測站 t146sb10": {
-  "狀態": 200,
-  "長度": 31395,
-  "網址": "https://mopsov.twse.com.tw/mops/web/t146sb10",
-  "文字": "公開資訊觀測站 --> --> 全站搜尋 營收 除權息 電子書 法說會 庫藏股 董監持股 獨立董事 董監酬金 ETF TDR $(document).ready(function() { $('#list').clickMenu(); document.getElementById('list').style.display='block'; }); --> 常用報表 基本資料 彙總報表 股東會及股利 公司治理 財務報表 重大訊息與公告 營運概況 投資專區 認購（售）權證 債券 資產證券化 西元日期+版次+程式設計師) 2026040810thomas:(T88J)修改反詐騙連結 202408"
- },
- "表單 t146sb10": [
-  "<form name='fh' style='margin:0;' action='/mops/web/ajax_autoComplete' method='post' onsubmit='return false;'><input type='hidden' name='firstin' id='firstin' value = '1'><input type='hidden' name='TYPEK' id='TYPEK' value = 'all'><input type='hidden' name='step' id='step' value = '1'><input type='hidden' name='co_id' value = ''><input type='hidden' name = 'funcName' value = 't146sb10'><input type='hidden' name='searchtype' id='searchtype' value = ''><input type='hidden' name='inpuType' id='inpuType' value = 'keyword'><input type='hidden' name='auto-more' id='auto-more' value = ''><input type = 'hidden' name = 'keycon' value = ''><div id='head'><div id='head_02'><a href='/mops/web/index' alt='回首頁'><img src='images/blank.gif' width='232' height='52' border='0'></a></div><div id='head_03'><div id='search_bar'><div id='nav'><a style='color:yellow;text-decoration:none;'>全站搜尋</a></div><div id='search_b1' align='left'><table><tr><td align='left'><input name='keyword' type='text' class='textbox' id='keyword' size='45' oninput=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onkeydown='chkKeyDown(this.form , this , \"auto-complete-data\" , event);' onkeyUp=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" placeholder='請輸入公司代號、簡稱，或報表關鍵字' autocomplete='off'></td><td><input type='button' name='rulesubmit' id='rulesubmit' value=' 搜尋 ' onclick=\"document.fh.action='/mops/web/autoAction';document.fh.submit();\"></td></tr></table></div><div id='search_txt' class='search_b2' style='z-index:1;'><table border='0'><tr><td><div style='background-image: url(images/map01.jpg) ; height: 19px; width:32px;background-position:-161px 0px;'></div></td><td><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"營收\";goaction(\"營收\" , \"0\");'>營收</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"除權息\";goaction(\"除權息\" , \"0\");'>除權息</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"電子書\";goaction(\"電子書\" , \"0\");'>電子書</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"法說會\";goaction(\"法說會\" , \"0\");'>法說會</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"庫藏股\";goaction(\"庫藏股\" , \"0\");'>庫藏股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監持股\";goaction(\"董監持股\" , \"0\");'>董監持股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"獨立董事\";goaction(\"獨立董事\" , \"0\");'>獨立董事</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監酬金\";goaction(\"董監酬金\" , \"0\");'>董監酬金</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"ETF\";goaction(\"ETF\" , \"0\");'>ETF</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"TDR\";goaction(\"TDR\" , \"0\");'>TDR</a></td></tr></table></div></div></div><div id='head_04'><a href='http://emops.twse.com.tw/emops_all.htm'><img src='images/blank.gif' width='89' height='32' border='0' /></a><p style='margin-left:11px;'><a href='/mops/web/ezsearch'><img src='images/blank.png' border='0'></a></p></div></div></form>",
-  "<form id=\"form1\" name=\"form1\" action=\"/mops/web/ajax_t146sb10\" onsubmit=\"return false;\" method=\"post\"> <input type=\"hidden\" id=\"subMenuID\" value=\"\"> <table width=\"775\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" > <tr> <td class=\"bar01a_5\" valign=\"top\" borde=\"0\" width=\"6\"><div style=\"background: url(images/map2.gif) no-repeat scroll 0% 0%; -moz-background-clip: border; -moz-background-origin: padding; -moz-background-inline-policy: continuous; height: 133px; width:6px;background-position:-24px 0px;\"></div></td> <td class=\"bar01b_5\" valign=\"top\"><!-- 程式設計師:??? 程式名稱:query-90.htm 程式功能:query-90.htm 傳入參數:step0 修改紀錄:(格式=>西元日期+版次+程式設計師) 2020021016thomas:(T88K)調整下拉選項 2020021018thomas:(T88G)調整下拉選項 2020021016thomas:(T88G)調整下拉選項 2016030613edward:(T88K)移除公司代號搜尋 2013010413leo:(T88K)新增會計變動公告 2012053112tobey:(T88K)修改 加上 依發行辦法約定收回(買)已發行之限制員工權利新股之公告 2011091611tobey:(T88G)修改radio勾選 項目順序調換 2011091410tobey:(T88G)修改查詢範圍畫面排列 --> <!-- 公司代號<span style='color:red;'>或簡稱</span>、公告日期、公告種類 --> <input type=\"hidden\" name=\"step\" value=\"1\"> <input type=\"hidden\" name=\"firstin\" value=\"ture\"> <input type=\"hidden\" name=\"off\" value=\"1\"> <input type=\"hidden\" name=\"keyword4\"> <input type=\"hidden\" name=\"code1\"> <input type=\"hidden\" name=\"TYPEK2\"> <input type=\"hidden\" name=\"checkbtn\"> <input type=\"hidden\" name=\"queryName\" value=\"co_id_1\"> <input type=\"hidden\" name=\"inpuType\" value=\"co_id\"> <table border=\"0\" cellspacing=\"0\" cellpadding=\"2\"> <tr> <td><div id=\"div4\"><img src=\"images/icon_nav.gif\" hspace=\"3\">查詢範圍： <input type='radio' name='scope' value=\"1\" checked> 公司代號<span style='color:red;'>或簡稱</span>： <!--20110916:tobey:begin:若輸入公司代號，自動勾選前方--> <!-- <input name=\"co_id_1\" type=\"text\" id=\"co_id_1\" value=\"\" size=\"10\" onkeydown=\"{if(event.keyCode==13){document.getElementById('noticeDate').focus(); return false;}}\"/><input type=\"button\" value=\"代號查詢\" onclick=\"showsh2('quicksearch9','showTable9');document.form1.step.value='4';action='/mops/web/ajax_quickpgm';ajax1(this.form,'quicksearch9');\">--> <input name=\"co_id_1\" type=\"text\" id=\"co_id_1\" value=\"\" size=\"10\" oninput=\"autoComplete(this.form , 'co_id_1' , 'auto-complete-data' , event);\" onkeydown=\"{if(event.keyCode==13){document.getElementById('noticeDate').focus(); hideDiv2(this); return false;}else{chkKeyDown(document.form1 , this , 'auto-complete-data' , event);}}\" onfocus=\"scope[0].checked=true;\" onkeyUp=\"autoComplete(this.form , 'co_id_1' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" autocomplete=\"off\"/> <!-- <input type=\"button\" value=\"代號查詢\" onclick=\"showsh2('quicksearch9','showTable9');document.form1.step.value='4';action='/mops/web/ajax_quickpgm';ajax1(this.form,'quicksearch9');\" onfocus=\"scope[0].checked=true;\"> --> <!--20110916:tobey:end:若輸入公司代號，自動勾選前方--> <input type='radio' name='scope' value=\"2\"> <!--20110916:tobey:begin:若變更市埸別，自動設定勾選後方--> <!-- 市場別<select name=\"TYPEK\" id=\"TYPEK\" onkeydown=\"{if(event.keyCode==13){document.getElementById('date').focus(); return false;}}\">--> 市場別<select name=\"typek\" id=\"typek\" onChange='chkSelect();' onkeydown=\"{if(event.keyCode==13){document.getElementById('date').focus(); return false;}}\" onfocus=\"scope[1].checked=true;\"> <!--20110916:tobey:end:若變更市埸別，自動設定勾選後方--> <option value=\"sii\" selected>上市</option> <option value=\"otc\">上櫃</option> <option value=\"rotc\">興櫃</option> <option value=\"pub\">公開發行</option> </select> </div></td> </tr> <!--20"
- ],
- "選單 t146sb10": [],
- "觀測站 t120sb02_q1": {
-  "狀態": 200,
-  "長度": 24999,
-  "網址": "https://mopsov.twse.com.tw/mops/web/t120sb02_q1",
-  "文字": "公開資訊觀測站 --> --> 全站搜尋 營收 除權息 電子書 法說會 庫藏股 董監持股 獨立董事 董監酬金 ETF TDR $(document).ready(function() { $('#list').clickMenu(); document.getElementById('list').style.display='block'; }); --> 常用報表 基本資料 彙總報表 股東會及股利 公司治理 財務報表 重大訊息與公告 營運概況 投資專區 認購（售）權證 債券 資產證券化 西元日期+版次+程式設計師) 2024080224bristol:(T88K)修改連結 國際債券 交易資"
- },
- "表單 t120sb02_q1": [
-  "<form name='fh' style='margin:0;' action='/mops/web/ajax_autoComplete' method='post' onsubmit='return false;'><input type='hidden' name='firstin' id='firstin' value = '1'><input type='hidden' name='TYPEK' id='TYPEK' value = 'all'><input type='hidden' name='step' id='step' value = '1'><input type='hidden' name='co_id' value = ''><input type='hidden' name = 'funcName' value = 't120sb02_q1'><input type='hidden' name='searchtype' id='searchtype' value = ''><input type='hidden' name='inpuType' id='inpuType' value = 'keyword'><input type='hidden' name='auto-more' id='auto-more' value = ''><input type = 'hidden' name = 'keycon' value = ''><div id='head'><div id='head_02'><a href='/mops/web/index' alt='回首頁'><img src='images/blank.gif' width='232' height='52' border='0'></a></div><div id='head_03'><div id='search_bar'><div id='nav'><a style='color:yellow;text-decoration:none;'>全站搜尋</a></div><div id='search_b1' align='left'><table><tr><td align='left'><input name='keyword' type='text' class='textbox' id='keyword' size='45' oninput=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onkeydown='chkKeyDown(this.form , this , \"auto-complete-data\" , event);' onkeyUp=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" placeholder='請輸入公司代號、簡稱，或報表關鍵字' autocomplete='off'></td><td><input type='button' name='rulesubmit' id='rulesubmit' value=' 搜尋 ' onclick=\"document.fh.action='/mops/web/autoAction';document.fh.submit();\"></td></tr></table></div><div id='search_txt' class='search_b2' style='z-index:1;'><table border='0'><tr><td><div style='background-image: url(images/map01.jpg) ; height: 19px; width:32px;background-position:-161px 0px;'></div></td><td><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"營收\";goaction(\"營收\" , \"0\");'>營收</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"除權息\";goaction(\"除權息\" , \"0\");'>除權息</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"電子書\";goaction(\"電子書\" , \"0\");'>電子書</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"法說會\";goaction(\"法說會\" , \"0\");'>法說會</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"庫藏股\";goaction(\"庫藏股\" , \"0\");'>庫藏股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監持股\";goaction(\"董監持股\" , \"0\");'>董監持股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"獨立董事\";goaction(\"獨立董事\" , \"0\");'>獨立董事</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監酬金\";goaction(\"董監酬金\" , \"0\");'>董監酬金</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"ETF\";goaction(\"ETF\" , \"0\");'>ETF</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"TDR\";goaction(\"TDR\" , \"0\");'>TDR</a></td></tr></table></div></div></div><div id='head_04'><a href='http://emops.twse.com.tw/emops_all.htm'><img src='images/blank.gif' width='89' height='32' border='0' /></a><p style='margin-left:11px;'><a href='/mops/web/ezsearch'><img src='images/blank.png' border='0'></a></p></div></div></form>",
-  "<form name='autoForm' action='/mops/web/ajax_t120sb02' method='post' onsubmit='return false;'> <input type='hidden' name='run' value=''> <input type='hidden' name='step' value='1'> <input type='hidden' name='nh' value='n' /> <input type='hidden' name='firstin' value='true' /> </form>"
- ],
- "選單 t120sb02_q1": [
-  [
-   "#",
-   "普通公司債"
-  ],
-  [
-   "#",
-   "轉(交)換公司債與附 認股權公司債"
-  ],
-  [
-   "http://web2.twsa.org.tw/bond",
-   "普通公司債承銷 公告(僅限銷售予 專業投資人)"
-  ],
-  [
-   "t108sb08",
-   "轉換(附認股權)公司 債公告(94.5.5起適 用)"
-  ],
-  [
-   "t108sb08_1_q2",
-   "轉換(附認股權)公司 債公告彙總表"
-  ],
-  [
-   "t120sb02_q1",
-   "最近三個月現況查 詢"
-  ],
-  [
-   "t120sb02_q10",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q13",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q14",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q2",
-   "歷史資料查詢（未 含最近三個月資料 ）"
-  ],
-  [
-   "t120sb02_q3",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q4",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q5",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q6",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q7",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_q8",
-   "最近三個月現況查詢"
-  ],
-  [
-   "t120sb02_q9",
-   "歷史資料查詢（未 含最近三個月資料）"
-  ],
-  [
-   "t120sb02_w1",
-   "各銀行金融債未發行 餘額狀況"
-  ],
-  [
-   "t120sb04_w001",
-   "全部相關法規"
-  ],
-  [
-   "t120sb04_w002",
-   "政府債券"
-  ],
-  [
-   "t120sb04_w003",
-   "普通公司債及金融債"
-  ],
-  [
-   "t120sb04_w004",
-   "外國債券/國際債券"
-  ],
-  [
-   "t120sb04_w005",
-   "證券法令規章"
-  ],
-  [
-   "t120sb04_w56",
-   "代碼一覽表"
-  ],
-  [
-   "t120sb04_w57",
-   "資料表"
-  ],
-  [
-   "t120sb04_w58",
-   "債利息分攤基礎表"
-  ],
-  [
-   "t120sg03",
-   "債券訊息市場公告"
-  ],
-  [
-   "t120sg08_w1",
-   "新發行債券狀況一 覽表"
-  ],
-  [
-   "t120sg08_w2",
-   "債券上櫃掛牌及到 期下櫃明細彙總表"
-  ],
-  [
-   "t59sb08",
-   "股票或公司債核准上 市(櫃)或終止上市( 櫃)之公告"
-  ],
-  [
-   "t59sb09",
-   "發行新股、公司債暨有 價證券交付或發放股利 前辦理之公告(公司法第252及273條)"
-  ],
-  [
-   "t59sb12",
-   "因轉換公司債、 附認股權公司債 轉換而發行新股 公告"
-  ]
- ],
- "觀測站 index": {
-  "狀態": 200,
-  "長度": 26950,
-  "網址": "https://mopsov.twse.com.tw/mops/web/index",
-  "文字": "公開資訊觀測站 --> --> 全站搜尋 營收 除權息 電子書 法說會 庫藏股 董監持股 獨立董事 董監酬金 ETF TDR $(document).ready(function() { $('#list').clickMenu(); document.getElementById('list').style.display='block'; }); --> 常用報表 基本資料 彙總報表 股東會及股利 公司治理 財務報表 重大訊息與公告 營運概況 投資專區 認購（售）權證 債券 資產證券化 公 告 即時重大訊息 最新資訊 TDR即時重大訊息 本網站資料均由各公司輸入後由本系統對外公佈，資料如有"
- },
- "表單 index": [
-  "<form name='fh' style='margin:0;' action='/mops/web/ajax_autoComplete' method='post' onsubmit='return false;'><input type='hidden' name='firstin' id='firstin' value = '1'><input type='hidden' name='TYPEK' id='TYPEK' value = 'all'><input type='hidden' name='step' id='step' value = '1'><input type='hidden' name='co_id' value = ''><input type='hidden' name = 'funcName' value = 'index'><input type='hidden' name='searchtype' id='searchtype' value = ''><input type='hidden' name='inpuType' id='inpuType' value = 'keyword'><input type='hidden' name='auto-more' id='auto-more' value = ''><input type = 'hidden' name = 'keycon' value = ''><div id='head'><div id='head_02'><a href='/mops/web/index' alt='回首頁'><img src='images/blank.gif' width='232' height='52' border='0'></a></div><div id='head_03'><div id='search_bar'><div id='nav'><a style='color:yellow;text-decoration:none;'>全站搜尋</a></div><div id='search_b1' align='left'><table><tr><td align='left'><input name='keyword' type='text' class='textbox' id='keyword' size='45' oninput=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onkeydown='chkKeyDown(this.form , this , \"auto-complete-data\" , event);' onkeyUp=\"document.getElementById('auto-more').value='';autoComplete(this.form , 'keyword' , 'auto-complete-data' , event);\" onblur=\"setTimeout(function(){hideDiv('auto-complete-data');} , 200);\" onClick=\"this.value='';document.getElementById('oldKeyWord').value='';hideDiv('auto-complete-data');\" placeholder='請輸入公司代號、簡稱，或報表關鍵字' autocomplete='off'></td><td><input type='button' name='rulesubmit' id='rulesubmit' value=' 搜尋 ' onclick=\"document.fh.action='/mops/web/autoAction';document.fh.submit();\"></td></tr></table></div><div id='search_txt' class='search_b2' style='z-index:1;'><table border='0'><tr><td><div style='background-image: url(images/map01.jpg) ; height: 19px; width:32px;background-position:-161px 0px;'></div></td><td><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"營收\";goaction(\"營收\" , \"0\");'>營收</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"除權息\";goaction(\"除權息\" , \"0\");'>除權息</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"電子書\";goaction(\"電子書\" , \"0\");'>電子書</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"法說會\";goaction(\"法說會\" , \"0\");'>法說會</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"庫藏股\";goaction(\"庫藏股\" , \"0\");'>庫藏股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監持股\";goaction(\"董監持股\" , \"0\");'>董監持股</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"獨立董事\";goaction(\"獨立董事\" , \"0\");'>獨立董事</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"董監酬金\";goaction(\"董監酬金\" , \"0\");'>董監酬金</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"ETF\";goaction(\"ETF\" , \"0\");'>ETF</a><a href='javascript:void(0);' onClick='document.fh.keyword.value=\"TDR\";goaction(\"TDR\" , \"0\");'>TDR</a></td></tr></table></div></div></div><div id='head_04'><a href='http://emops.twse.com.tw/emops_all.htm'><img src='images/blank.gif' width='89' height='32' border='0' /></a><p style='margin-left:11px;'><a href='/mops/web/ezsearch'><img src='images/blank.png' border='0'></a></p></div></div></form>"
- ],
- "選單 index": [],
- "重訊 勤凱": {
-  "狀態": 200,
-  "長度": 27350,
-  "網址": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01",
-  "文字": "公開資訊觀測站 本資料由 (上櫃公司) 4760 勤凱科技 公司提供 請至財務及交易資訊重點專區參考公司相關 財務資訊 及 交易資訊 公司代號 公司名稱 發言日期 發言時間 主旨 4760 勤凱科技 115/02/24 17:29:11 公告本公司114年度財務報告董事會召開日期 4760 勤凱科技 115/03/02 16:49:42 公告本公司董事會通過114年第四季財務報告 4760 勤凱科技 115/03/02 16:57:16 董事會決議股利分派 4760 勤凱科技 115/03/02 16:58:07 公告本公司董事會決議資本公積轉增資發行新股 4760 勤凱科技 115/03/02 16:58:56 公告本公司訂定114年度盈餘分配除息基準日及發放基準日事宜。 4760 勤凱科技 115/03/02 16:59:57 本公司董事會決議通過變更 國內第二次無擔保轉換公司債資金用途及發行條件 4760 勤凱科技 115/03/02 17:14:30 公告本公司董事會決議召開115年股東常會事宜 4760 勤凱科技 115/04/27 17:43:04 公告本公司115年第一季度財務報告董事會預計 召開日期為115年5月5日 4760 勤凱科技 115/05/05 16:19:55 公告本公司董事會通過115年第一季財務報告 4760 勤凱科技 115/05/05 17:35:46 公告本公司副總經理異動 4760 勤凱科技 115/05/05 17:36:13 公告本公司董事會決議解除經理人競業禁止限制案 4760 勤凱科技 115/05/07 15:31:47 公告本公司國內第二次無擔保轉換公司債之 委託代收價款及存儲專戶行庫 4760 勤凱科技 115/05/20 14:31:39 公告本公司國內第二次無擔保轉換公司債收足股款 4760 勤凱科技 115/05/21 15:03:16 公告修正本公司114年年報部份內容 4760 勤凱科技 115/05/27 15:20:34 本公司受邀參加富邦證券舉辦之「2026 Q2 富邦投資論壇」 4760 勤凱科技 115/06/01 15:20:38 本公司有價證券近期多次達公佈注意交易資訊標準，故公告 相關訊息，以利投資人區別暸解 4760 勤凱科技 115/06/01 15:34:40 本公司可轉換公司債勤凱二(代號:47602)近期達公布注意 交易資訊標準，故公告相關訊息，以利投資人區別了解 4760 勤凱科技 115/06/05 16:51:36 115年度股東常會重要決議事項公告 4760 勤凱科技 115/06/09 17:00:35 公告更正本公司114年度年報部分內容 4760 勤凱科技 115/07/02 23:10:04 公告本公司內部稽核主管異動 4760 勤凱科技 115/07/27 17:38:18 公告本公司115年第二季度財務報告董事會預計 召開日期為115年8月4日 4760 勤凱科技 115/08/04 14:57:36 公告本公司董事會通過115年第二季財務報告 4760 勤凱科技 115/08/04 16:10:35 公告本公司董事會決議註銷限制員工權利新股之減資基準日 4760 勤凱科技 115/08/04 18:08:21 公告本公司董事會決議除權基準日 4760 勤凱科技 115/08/13 14:02:43 公告本公司限制員工權利新股註銷完成變更登記事宜 4760 勤凱科技 115/08/13 14:47:05 公告本公司調整配股率 4760 勤凱科技 115/10/08 14:50:59 本公司有價證券近期多次達公佈注意交易資訊標準，故公告 相關訊息，以利投資人區別暸解 4760 勤凱科技 115/11/10 15:12:41 公告本公司董事會通過115年第三季財務報告 4760 勤凱科技 115/11/10 16:49:11 公告本公司董事會通過內部稽核主管任命案 4760 勤凱科技 115/11/11 18:03:58 本公司受邀參加黑石財經舉辦之「第三屆戰略臺灣投資論壇」，向投資人說明本公司產業狀況及發展趨勢。 4760 勤凱科技 115/11/18 16:39:41 本公司受邀參加華南永昌綜合證券舉辦之法人說明會「產業趨勢暨企業論壇」，說明本公司產業狀況及發展趨勢。"
- },
- "新站 API": {
-  "狀態": 200,
-  "長度": 77,
-  "網址": "https://mops.twse.com.tw/mops/api/t05st01",
-  "文字": "{\"code\":406,\"message\":\"查無相符資料\",\"result\":null,\"datetime\":\"116/01/02 06:37:02\"}"
+  "長度": 3123,
+  "標題": [],
+  "列": 0,
+  "調整": 0,
+  "調整樣本": [],
+  "其他樣本": [],
+  "開頭": "公開資訊觀測站"
  }
 }
