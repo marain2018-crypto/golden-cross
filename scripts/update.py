@@ -12,6 +12,8 @@ import pandas as pd
 import requests
 
 import chip
+import chipsx
+import flow
 import inst
 import margin
 import opt
@@ -213,14 +215,56 @@ def warrants(vault, is_demo, names, data, day):
             vault.write(OUT / "wrhist.json", hist)
         page, each = warrant.page(hist, names, data, err)
         vault.write(OUT / "wr.json", page)
-        return each, page["date"]
+        return each, page["date"], page
     except Exception as e:
         import traceback
         at = traceback.extract_tb(e.__traceback__)[-1]
         why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
         warrant.note("error", why)
         vault.write(OUT / "wr.json", {"fail": f"{day:%Y-%m-%d} 的權證追蹤沒有算成功。為避免誤用，不顯示前一天的名單，請等下一次更新。原因：{why[:300]}"})
-        return {}, None
+        return {}, None, None
+
+
+def big_flow(vault, is_demo, day):
+    """策略八的大盤部分。抓不到就沿用上一份（網頁會標資料日期）。回傳資料日期。"""
+    try:
+        page = flow.demo(day) if is_demo else flow.run()
+    except Exception as e:
+        flow.note("error", f"大盤 {type(e).__name__} {e}")
+        old = {} if is_demo else load_old(vault, "flow.json")
+        page = old if old.get("rows") else {"fail": f"法人期貨與選擇權資料這次沒有抓到，請等下一次更新。原因：{type(e).__name__} {str(e)[:200]}"}
+    vault.write(OUT / "flow.json", page)
+    return page.get("date")
+
+
+def chips(vault, is_demo, names, data, days):
+    """策略八的個股歷史（借券、當沖、集保）。失敗時用已存的歷史。"""
+    if is_demo:
+        return chipsx.demo(names, data, days), []
+    old = load_old(vault, "cxhist.json")
+    vault.write(OUT / "cxhist.json", old)                 # 先原樣寫回，後面就算失敗也不會遺失
+    try:
+        hist, errs = chipsx.update(old, days)
+    except Exception as e:
+        hist, errs = {k: {m: (old.get(k) or {}).get(m) or {} for m in chipsx.MK} for k in ("sbl", "dt")} | {"td": old.get("td") or {}}, [f"{type(e).__name__} {e}"]
+    vault.write(OUT / "cxhist.json", hist)
+    return hist, errs
+
+
+def chip_page(vault, hist, errs, stocks, days, flows, credit, wr):
+    """策略八的個股頁。單一來源缺資料時那一格留空，不影響其他。回傳資料日期。"""
+    try:
+        page = chipsx.page(hist, stocks, days, flows, credit, wr)
+        n = {k: min(len(hist[k][m]) for m in chipsx.MK) for k in ("sbl", "dt")}
+        chipsx.note("warning" if errs else "notice", f"個股 {page['date']} 共 {len(page['code'])} 檔，借券 {n['sbl']} 天、當沖 {n['dt']} 天、集保 {len(hist['td'])} 週（最新 {max(hist['td'], default='無')}）" + (f"，沒抓到 {errs}" if errs else ""))
+    except Exception as e:
+        import traceback
+        at = traceback.extract_tb(e.__traceback__)[-1]
+        why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
+        chipsx.note("error", "個股 " + why)
+        page = {"fail": f"個股籌碼這次沒有算成功，請等下一次更新。原因：{why[:300]}"}
+    vault.write(OUT / "cx.json", page)
+    return page.get("date")
 
 
 def worlds(vault, is_demo, day):
@@ -308,7 +352,9 @@ def main():
             print("融資融券更新失敗，沿用上一份:", e)
             credit = {m: old.get(m) or {} for m in ("上市", "上櫃")}
         vault.write(OUT / "mgn.json", credit)
+    extra, errs = chips(vault, is_demo, names, data, days)
     study = margin.Study()
+    picks = []
     rows, everything, scanned, sig, vps = [], [], 0, {}, {}
     for t, df in data.items():
         df = df[df.index <= day]
@@ -324,6 +370,8 @@ def main():
         hit[1]["inst"] = detail
         mg, hit[1]["mg"] = margin.for_stock(credit[market], days, code)
         study.add(df, hit[1]["mg"])
+        hit[1]["cx"] = chipsx.detail(extra, market, code)
+        picks.append((code, market, hit[0]["lots"], df))
         row = {"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]}
         everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ab", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")} | {"ins": summary, "mg": mg})
         if hit[0]["ago"] is not None:
@@ -332,15 +380,17 @@ def main():
     rows.sort(key=lambda x: (x["ago"], -x["lots"]))
     everything.sort(key=lambda x: x["code"])
     each, chip_date = strong(vault, is_demo, names, data, flows, day, sig, vps)
-    wr, wr_date = warrants(vault, is_demo, names, data, day)
+    wr, wr_date, wr_page = warrants(vault, is_demo, names, data, day)
     for x in everything:
         x["cs"], x["wa"] = each.get(x["code"]), wr.get(x["code"])
     vault.write(OUT / "all.json", everything)
+    chip_page(vault, extra, errs, sorted(picks, key=lambda x: x[0]), days, flows, credit, wr_page)
     world_date = worlds(vault, is_demo, day)
+    flow_date = big_flow(vault, is_demo, day)
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
-                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date, "全球股市": world_date}}
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date, "全球股市": world_date, "法人動向": flow_date}}
     vault.write(OUT / "latest.json", meta)
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 
