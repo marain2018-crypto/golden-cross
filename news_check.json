@@ -1,266 +1,429 @@
 {
- "BLS 行事曆": {
-  "http": 403,
-  "kb": 1,
-  "秒": 0.3,
-  "型別": "text/html",
-  "開頭": "<!DOCTYPE HTML> <html lang=\"en-us\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <title>Access Denied</title> </head> <style typ"
- },
- "BEA 行事曆": {
+ "BLS API CPI": {
   "http": 200,
-  "kb": 42,
+  "kb": 3,
   "秒": 0.2,
-  "型別": "text/plain; charset=utf-8",
-  "事件": 170,
-  "2027": [
-   " SUMMARY:U.S. International Trade in Goods and Services\\, November 2026 DTSTART:20270107T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:60c2963e-adbe-4467-b7b3-c55dd",
-   " SUMMARY:GDP (Advance Estimate)\\, 4th Quarter and Year 2026 DTSTART:20270128T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:20dea777-8e6b-48a2-93a7-d92e7215956d SEQU",
-   " SUMMARY:Personal Income and Outlays\\, December 2026 DTSTART:20270128T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:e3a6de0c-0553-47aa-a115-727090032aea SEQUENCE:0 ",
-   " SUMMARY:U.S. International Trade in Goods and Services\\, December and Annu al 2026 DTSTART:20270204T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:0a6d54c6-da4d-402",
-   " SUMMARY:GDP (Second Estimate)\\, 4th Quarter and Year 2026 DTSTART:20270225T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:6eb95591-6442-4506-9491-2e80266bad4c SEQUE",
-   " SUMMARY:Personal Income and Outlays\\, January 2027 DTSTART:20270225T133000Z DURATION:PT30M DTSTAMP:20260924T195847Z UID:bff6f863-4cbc-43e7-a895-80d020f4ea6e SEQUENCE:0 D"
+  "頭": "{\"status\":\"REQUEST_SUCCEEDED\",\"responseTime\":15,\"message\":[],\"Results\":{ \"series\": [{\"seriesID\":\"CUUR0000SA0\",\"data\":[{\"year\":\"2026\",\"period\":\"M11\",\"periodName\":\"November\",\"latest\":\"true\",\"value\":\"336.040\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M10\",\"perio",
+  "尾": "ootnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"310.326\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"308.417\",\"footnotes\":[{}]}]}] }}"
+ },
+ "BLS API 非農": {
+  "http": 200,
+  "kb": 3,
+  "秒": 0.2,
+  "頭": "{\"status\":\"REQUEST_SUCCEEDED\",\"responseTime\":20,\"message\":[],\"Results\":{ \"series\": [{\"seriesID\":\"CES0000000001\",\"data\":[{\"year\":\"2026\",\"period\":\"M11\",\"periodName\":\"November\",\"latest\":\"true\",\"value\":\"159209\",\"footnotes\":[{\"code\":\"P\",\"text\":\"preliminary\"}]},{\"ye",
+  "尾": "\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"157238\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"157032\",\"footnotes\":[{}]}]}] }}"
+ },
+ "BLS API 失業率": {
+  "http": 200,
+  "kb": 3,
+  "秒": 0.2,
+  "頭": "{\"status\":\"REQUEST_SUCCEEDED\",\"responseTime\":42,\"message\":[],\"Results\":{ \"series\": [{\"seriesID\":\"LNS14000000\",\"data\":[{\"year\":\"2026\",\"period\":\"M11\",\"periodName\":\"November\",\"latest\":\"true\",\"value\":\"4.0\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M10\",\"periodNam",
+  "尾": "\"3.9\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"3.7\",\"footnotes\":[{}]}]}] }}"
+ },
+ "BLS API PPI": {
+  "http": 200,
+  "kb": 3,
+  "秒": 0.1,
+  "頭": "{\"status\":\"REQUEST_SUCCEEDED\",\"responseTime\":24,\"message\":[],\"Results\":{ \"series\": [{\"seriesID\":\"WPUFD4\",\"data\":[{\"year\":\"2026\",\"period\":\"M11\",\"periodName\":\"November\",\"latest\":\"true\",\"value\":\"159.184\",\"footnotes\":[{\"code\":\"P\",\"text\":\"Preliminary. All indexes a",
+  "尾": "ootnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"143.260\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"142.186\",\"footnotes\":[{}]}]}] }}"
+ },
+ "FRED PCE": {
+  "err": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read"
+ },
+ "FRED 零售": {
+  "err": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read"
+ },
+ "FRED 利率": {
+  "err": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read"
+ },
+ "FRED 非農歷史": {
+  "err": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read"
+ },
+ "聯準會行事曆": {
+  "http": 200,
+  "kb": 163,
+  "秒": 0.0,
+  "2027": "2027 FOMC Meetings January 26-27 March 16-17* April 27-28 June 8-9* July 27-28 September 14-15* October 26-27 Monetary Policy Strategy Meeting November 16-17* * The March, June, September, and November meetings are associated with a Summary of Economic Projections unless otherwise decided by the Committee. Note: A two-day meeting is scheduled for January 25-26, 2028. Each meeting date is tentative until confirmed at the meeting immediately preceding it. Back to Top Last Upda"
+ },
+ "聯準會 json": {
+  "http": 200,
+  "kb": 560,
+  "秒": 0.1,
+  "頭": "﻿{\"events\":[{\"description\":\"How Bank Lending Practices Inform Monetary Policymaking\",\"live\":\"https://www.youtube.com/federalreserve\",\"location\":\"At the Senior Loan Officer Opinion Survey (SLOOS) 60th Anniversary Conference, Washington, D.C.\",\"title\":\"Speech - ",
+  "尾": "018-12\",\"day\":\"5\",\"type\":\"other\"},{\"title\":\"The H.10 release was on today&#39;s calendar as a duplicate entry. The correct date is Monday, November 5.\",\"month\":\"2018-11\",\"day\":\"1\",\"type\":\"other\"},{}]}"
+ },
+ "FinMind 景氣": {
+  "http": 400,
+  "kb": 0,
+  "秒": 0.4,
+  "頭": "{\"msg\":\"Your level is free. Please update your user level. Detail information:https://finmindtrade.com/analysis/#/Sponsor/sponsor\",\"status\":400,\"token_tail\":\"\"}",
+  "尾": "{\"msg\":\"Your level is free. Please update your user level. Detail information:https://finmindtrade.com/analysis/#/Sponsor/sponsor\",\"status\":400,\"token_tail\":\"\"}"
+ },
+ "FinMind 利率": {
+  "http": 200,
+  "kb": 0,
+  "秒": 0.4,
+  "頭": "{\"msg\":\"success\",\"status\":200,\"data\":[{\"country\":\"FED\",\"date\":\"2026-01-28\",\"full_country_name\":\"Federal Reserve\",\"interest_rate\":3.75},{\"country\":\"FED\",\"date\":\"2026-03-18\",\"full_country_name\":\"Federal Reserve\",\"interest_rate\":3.75},{\"country\":\"FED\",\"date\":\"202",
+  "尾": "3.75},{\"country\":\"FED\",\"date\":\"2026-09-17\",\"full_country_name\":\"Federal Reserve\",\"interest_rate\":4.0},{\"country\":\"FED\",\"date\":\"2026-12-10\",\"full_country_name\":\"Federal Reserve\",\"interest_rate\":4.25}]}"
+ },
+ "FinMind 美債": {
+  "http": 200,
+  "kb": 0,
+  "秒": 0.4,
+  "頭": "{\"msg\":\"success\",\"status\":200,\"data\":[{\"date\":\"2026-12-15\",\"name\":\"United States 10-Year\",\"value\":4.84},{\"date\":\"2026-12-16\",\"name\":\"United States 10-Year\",\"value\":4.9},{\"date\":\"2026-12-17\",\"name\":\"United States 10-Year\",\"value\":4.99},{\"date\":\"2026-12-18\",\"nam",
+  "尾": ",{\"date\":\"2026-12-28\",\"name\":\"United States 10-Year\",\"value\":5.04},{\"date\":\"2026-12-29\",\"name\":\"United States 10-Year\",\"value\":5.07},{\"date\":\"2026-12-30\",\"name\":\"United States 10-Year\",\"value\":5.06}]}"
+ },
+ "FinMind 油價": {
+  "http": 200,
+  "kb": 0,
+  "秒": 0.4,
+  "頭": "{\"msg\":\"success\",\"status\":200,\"data\":[{\"date\":\"2026-12-15\",\"name\":\"WTI\",\"price\":77.73},{\"date\":\"2026-12-16\",\"name\":\"WTI\",\"price\":80.1},{\"date\":\"2026-12-17\",\"name\":\"WTI\",\"price\":83.67},{\"date\":\"2026-12-18\",\"name\":\"WTI\",\"price\":83.67},{\"date\":\"2026-12-21\",\"name\"",
+  "尾": "64},{\"date\":\"2026-12-23\",\"name\":\"WTI\",\"price\":84.02},{\"date\":\"2026-12-24\",\"name\":\"WTI\",\"price\":83.18},{\"date\":\"2026-12-28\",\"name\":\"WTI\",\"price\":82.42},{\"date\":\"2026-12-29\",\"name\":\"WTI\",\"price\":80.9}]}"
+ },
+ "FinMind 匯率": {
+  "http": 200,
+  "kb": 1,
+  "秒": 0.4,
+  "頭": "{\"msg\":\"success\",\"status\":200,\"data\":[{\"date\":\"2026-12-15\",\"currency\":\"USD\",\"cash_buy\":32.715,\"cash_sell\":33.385,\"spot_buy\":33.065,\"spot_sell\":33.165},{\"date\":\"2026-12-16\",\"currency\":\"USD\",\"cash_buy\":32.7,\"cash_sell\":33.37,\"spot_buy\":33.05,\"spot_sell\":33.15},{",
+  "尾": "\",\"currency\":\"USD\",\"cash_buy\":32.66,\"cash_sell\":33.33,\"spot_buy\":33.01,\"spot_sell\":33.11},{\"date\":\"2026-12-31\",\"currency\":\"USD\",\"cash_buy\":32.69,\"cash_sell\":33.36,\"spot_buy\":33.04,\"spot_sell\":33.14}]}"
+ },
+ "證交所 API 清單": {
+  "http": 200,
+  "kb": 302,
+  "秒": 1.0,
+  "找到": [
+   [
+    "/opendata/t187ap04_L",
+    "上市公司每日重大訊息"
+   ],
+   [
+    "/opendata/t187ap23_L",
+    "上市公司違反資訊申報、重大訊息及說明記者會規定專區"
+   ],
+   [
+    "/opendata/t187ap31_L",
+    "上市公司財務報告經監察人承認情形"
+   ],
+   [
+    "/opendata/t187ap38_L",
+    "上市公司股東會公告-召集股東常(臨時)會公告資料彙總表(95年度起適用)"
+   ],
+   [
+    "/exchangeReport/TWT48U_ALL",
+    "上市股票除權除息預告表"
+   ]
   ]
  },
- "BEA json": {
+ "櫃買 API 清單": {
+  "http": 522,
+  "kb": 7,
+  "秒": 20.0,
+  "頭": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--[if gt IE 8]><!--> <h",
+  "尾": "f-footer-ip\").classList.remove(\"hidden\")}))}var a=document;document.addEventListener&&a.addEventListener(\"DOMContentLoaded\",d)})();</script> </div><!-- /.error-footer --> </div> </div> </body> </html>"
+ },
+ "主計總處新聞": {
   "http": 200,
-  "kb": 11,
-  "秒": 0.1,
-  "型別": "application/json",
-  "筆": 0,
-  "欄": [
-   "U.S. International Trade in Goods and Services",
-   "Gross Domestic Product",
-   "Personal Income and Outlays",
-   "Travel and Tourism Satellite Account",
-   "U.S. International Transactions",
-   "U.S. International Investment Position",
-   "Gross Domestic Product by State and Personal Income by State",
-   "Space Economy Statellite Account"
+  "kb": 106,
+  "秒": 0.9,
+  "頭": "﻿ <!DOCTYPE html> <html id=\"FormHtml\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"zh-Hant-tw\"> <head id=\"Head1\"> <style> .for_accessibility a { position: absolute; top: 10px; left: 10px; z-index: 99; width: 1px; height: 1px; white-space: nowrap; overflow: hidde",
+  "尾": "rc='https://www.dgbas.gov.tw/js/require.js'></script> <script> requirejs.config({ baseUrl:'https://www.dgbas.gov.tw/js' }); requirejs(['main'], function (func) { func(); }); </script> </body> </html> "
+ },
+ "財政部新聞RSS": {
+  "http": 200,
+  "kb": 1147,
+  "秒": 2.1,
+  "標題": [
+   "財政部修正發布「遺產及贈與稅法施行細則」部分條文及「稅務違章案件減免處罰標準」第13條、第14條，維護民眾權益",
+   "小心！LINE木馬程式詐騙新手法，請提高警覺！",
+   "臺北關加強邊境查驗，防堵非洲豬瘟入侵",
+   "為接軌國際租稅透明標準，依據OECD相關準則修正金融機構執行共同申報及盡職審查作業辦法部分條文",
+   "臺新租稅協定新約將自116年1月1日起適用，請納稅義務人留意新舊約差異及過渡期間適用規定",
+   "總統今（30）日修正公布「證券交易稅條例」第2條之1條文，活絡債券市場",
+   "高雄關舉辦115年度第2次通關服務宣導座談會圓滿成功",
+   "高雄關新造百噸級巡緝艇「海誠艇」交船 強化海上查緝量能",
+   "發現偽冒普發現金網站 財政部：已啟動必要防護措施以防詐騙",
+   "財政部發行「116甲2期」2年期公債",
+   "執行業務者應以實際收入申報個人綜合所得稅",
+   "藥局接受民眾持處方箋自費領藥，無須開立統一發票",
+   "扣繳申報即將開始！",
+   "臺北關增添14名生力軍 有助提升服務效能",
+   "元旦連續假期，臺北關通關服務不打烊",
+   "消費者以不合常規之交易或付款方式，無正當理由取得大量小額統一發票，不予給獎",
+   "毛孩也能當國門英雄！海關緝毒犬寄養家庭熱烈招募中",
+   "財政部發行「財116-2期」國庫券",
+   "財政部發行「116甲1期」5年期公債",
+   "外國營利事業認列境外發生成本及費用證明文件，免經駐外館處驗證",
+   "遺產及贈與稅法第17條之1修正！合理計算生存配偶剩餘財產差額分配請求權扣除額",
+   "營利事業115年度經查獲短漏開統一發票之銷售額，記得併入該年度營利事業所得稅結算申報，以免漏報遭罰",
+   "產後護理機構與一般坐月子中心課徵營業稅規定大不同",
+   "115年度各類所得憑單截止日為116年2月1日，請多利用網路申報，省時又便利！",
+   "進口海運快遞貨物涉及「輸入規定」者，應以「一般進口報單」申報通關，以免受罰"
   ],
-  "例": null
+  "時間": [
+   "Thu, 31 Dec 2026 08:20:00 GMT",
+   "Thu, 31 Dec 2026 06:00:00 GMT",
+   "Wed, 30 Dec 2026 16:00:00 GMT"
+  ]
  },
- "聯準會": {
-  "http": 404,
-  "kb": 80,
-  "秒": 0.1,
-  "型別": "text/html",
-  "開頭": "﻿<!doctype html> <html lang=\"en\" class=\"no-js\"> <head> <meta charset=\"utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta name=\"viewport\" co"
- },
- "聯準會新聞RSS": {
+ "央行新聞": {
   "http": 200,
-  "kb": 14,
-  "秒": 0.0,
-  "型別": "text/xml",
-  "則": 20,
-  "例": "<item> <title>Minutes of the Federal Open Market Committee, December 8-9, 2026</title> <link><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm]]></link> <guid><![CDATA[https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm]]></guid> <description><![CDATA[Minutes of the "
- },
- "Census": {
-  "http": 200,
-  "kb": 82,
-  "秒": 0.1,
-  "型別": "text/html;charset=UTF-8",
-  "開頭": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xh"
+  "kb": 2961,
+  "秒": 3.2,
+  "標題": [
+   "115年11月銀行衍生性金融商品交易量統計",
+   "116年1月364天期定期存單開標結果",
+   "115年11月存款不足退票概況",
+   "115年11月全體金融機構流動準備計提情形",
+   "115年9月底本國銀行國家風險統計",
+   "自115年12月28日起調整金融機構存放本行準備金乙戶存款之利率",
+   "115年11月消費者貸款及建築貸款餘額統計表",
+   "中央銀行重要人事異動",
+   "116年第1季中央銀行定期存單標售發行資訊",
+   "115年11月金融情況",
+   "發售「丁未羊年生肖紀念套幣」",
+   "媒體報導學者對央行匯率政策及政府成立主權基金相關議題之看法，與事實不符",
+   "115年11月份台北外匯市場概況",
+   "115年11月五大銀行新承做放款平均利率",
+   "115年12月2年期定期存單開標結果",
+   "115年12月17日央行理監事會後記者會簡報及外界關心之議題",
+   "116年中央銀行理監事聯席會議預定日期",
+   "115年12月17日央行理監事會後記者會參考資料",
+   "中央銀行理監事聯席會議決議新聞稿",
+   "財115-7期（364天期）國庫券開標結果",
+   "115年11月銀行辦理人民幣業務概況",
+   "115年11月份許可之外匯業務",
+   "115年11月準備貨幣",
+   "楊金龍總裁115年12月10日出席財金公司115年度金融資訊系統年會專題演講—代幣化金融與央行貨幣的角色",
+   "115年11月金融業拆款市場及商業本票市場統計"
+  ],
+  "時間": [
+   "Thu, 31 Dec 2026 08:20:00 GMT",
+   "Thu, 31 Dec 2026 08:20:00 GMT",
+   "Thu, 31 Dec 2026 04:32:00 GMT"
+  ]
  },
  "ForexFactory 本週": {
   "http": 200,
   "kb": 4,
   "秒": 0.1,
-  "型別": "application/json",
-  "筆": 38,
-  "欄": [
-   "title",
-   "country",
-   "date",
-   "impact",
-   "forecast",
-   "previous"
-  ],
-  "例": "{'title': 'Bank Holiday', 'country': 'NZD', 'date': '2026-12-27T15:00:00-05:00', 'impact': 'Holiday', 'forecast': '', 'previous': ''}"
- },
- "ForexFactory 下週": {
-  "http": 404,
-  "kb": 0,
-  "秒": 0.1,
-  "型別": "text/html",
-  "開頭": "<html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> "
- },
- "上市重大訊息": {
-  "http": 200,
-  "kb": 248,
-  "秒": 1.7,
-  "型別": "application/json",
-  "筆": 142,
-  "欄": [
-   "出表日期",
-   "發言日期",
-   "發言時間",
-   "公司代號",
-   "公司名稱",
-   "主旨 ",
-   "符合條款",
-   "事實發生日",
-   "說明"
-  ],
-  "例": "{'出表日期': '1160101', '發言日期': '1151231', '發言時間': '91443', '公司代號': '1527', '公司名稱': '鑽全', '主旨 ': '公告本公司資安主管異動', '符合條款': '第8款', '事實發生日': '1151231', '說明': '1.人員變動別（請輸入發言人、代理發言人、重要營運主管(如:執行長、營運長、\\n行銷長及策略長等)、財務主管、會計主管、公司治理主管、資訊安全長、研發主管、\\n內部稽核主管或訴訟及非訟代理人）:資安主管\\n2.發生變動日期:115/12/31\\n3.舊任者姓名、級職及簡歷:徐美玲、本公司資管部經理\\n4.新任者姓名、級職及簡歷:林玉潔、本公司資管部組長\\n5"
- },
- "上櫃重大訊息": {
-  "http": 200,
-  "kb": 108,
-  "秒": 0.4,
-  "型別": "application/json",
-  "筆": 75,
-  "欄": [
-   "Date",
-   "發言日期",
-   "發言時間",
-   "SecuritiesCompanyCode",
-   "CompanyName",
-   "主旨",
-   "符合條款",
-   "事實發生日",
-   "說明"
-  ],
-  "例": "{'Date': '1160101', '發言日期': '1151231', '發言時間': '63837', 'SecuritiesCompanyCode': '6945', 'CompanyName': '圓祥生技', '主旨': '本公司接獲授權合作公司天士力生物醫藥股份有限公司通知，\\r\\n其就B1962(AP505)注射液聯合化療用於膽管癌治療之二期臨床試驗\\r\\n，已獲中國國家藥品監督管理局(NMPA)核准', '符合條款': '第10款', '事實發生日': '1151230', '說明': '1.事實發生日:115/12/30\\n2.研發新藥名稱或代號:B1962(AP505)\\n3.用途:B1962(AP505)注射液聯合mFOLFO"
+  "美國": [
+   [
+    "2026-12-28T08:30:00-05:00",
+    "Goods Trade Balance",
+    "Low",
+    "-145.7B",
+    "-149.5B"
+   ],
+   [
+    "2026-12-28T08:30:00-05:00",
+    "Prelim Wholesale Inventories m/m",
+    "Low",
+    "0.5%",
+    "0.9%"
+   ],
+   [
+    "2026-12-28T09:30:00-05:00",
+    "President Trump Speaks",
+    "Medium",
+    "",
+    ""
+   ],
+   [
+    "2026-12-29T09:00:00-05:00",
+    "HPI m/m",
+    "Low",
+    "0.1%",
+    "0.0%"
+   ],
+   [
+    "2026-12-29T09:00:00-05:00",
+    "S&P/CS Composite-20 HPI y/y",
+    "Low",
+    "2.4%",
+    "2.6%"
+   ],
+   [
+    "2026-12-29T16:30:00-05:00",
+    "API Weekly Statistical Bulletin",
+    "Low",
+    "",
+    ""
+   ],
+   [
+    "2026-12-30T09:45:00-05:00",
+    "Chicago PMI",
+    "Low",
+    "56.2",
+    "57.4"
+   ],
+   [
+    "2026-12-30T10:30:00-05:00",
+    "Crude Oil Inventories",
+    "Low",
+    "0.5M",
+    "0.8M"
+   ],
+   [
+    "2026-12-30T14:00:00-05:00",
+    "FOMC Meeting Minutes",
+    "High",
+    "",
+    ""
+   ],
+   [
+    "2026-12-31T08:30:00-05:00",
+    "Unemployment Claims",
+    "Low",
+    "188K",
+    "181K"
+   ],
+   [
+    "2026-12-31T10:30:00-05:00",
+    "Natural Gas Storage",
+    "Low",
+    "-92B",
+    "-101B"
+   ],
+   [
+    "2027-01-01T08:00:00-05:00",
+    "Bank Holiday",
+    "Holiday",
+    "",
+    ""
+   ]
+  ]
  },
  "中央社財經RSS": {
   "http": 200,
-  "kb": 13,
-  "秒": 0.2,
-  "型別": "text/xml; charset=utf-8",
-  "則": 20,
-  "例": "<item> <title>川普海湖俱樂部跨年冠蓋雲集 韓媒：台灣金寶董事長出席</title> <link>https://www.cna.com.tw/news/aopl/202701010203.aspx</link> <guid isPermaLink=\"false\">CNA/2027-01-01/202701010203</guid> <pubDate>Fri, 01 Jan 2027 19:30:42 +0800</pubDate> <description><![CDATA[（中央社邁阿密1日綜合外電報導）美國總統川普（Donald Trump）私人宅邸海湖俱樂部（Mar-a-Lago）跨年慶祝活動連續舉辦多年，昨晚的派對冠蓋雲集，韓國媒"
- },
- "中央社RSS2": {
-  "http": 404,
-  "kb": 5,
-  "秒": 1.1,
-  "型別": "text/html; charset=utf-8",
-  "開頭": "<!DOCTYPE html><html><head><title> 404 | 中央社 CNA </title><meta name=\"description\" /> <meta name=\"robots\" content=\"noindex\" /> <meta charset=\"utf-8\" /> <meta nam"
+  "kb": 9,
+  "秒": 0.1,
+  "標題": [
+   "川普海湖俱樂部跨年冠蓋雲集 韓媒：台灣金寶董事長出席",
+   "開雲執行長言論趕跑Gucci富裕熟客及一般買家 精品業更艱困",
+   "跨年夜全台行動上網流量倍增 追劇影音觀看時長增長",
+   "總統指示遷移水庫光電 經部：正研議移至更合適場域",
+   "探針卡廠Technoprobe入股景美科技 取10%股權",
+   "中油1月桶裝瓦斯價格不調整 去年累計吸收逾184億元",
+   "金融時報：2027不至爆AI失業潮 估值修正方為隱憂",
+   "全球主權基金縮減對美投資 轉向中國及其他亞洲市場",
+   "輝達股價創4年最差表現 華爾街仍看好2027翻身",
+   "總統新年談話 工商團體肯定轉型方向籲細分產業需求",
+   "台積電傳調漲先進製程價格 手機晶片廠壓力恐加劇",
+   "普發現金1萬 莊翠雲：領有國民年金等約458萬人1/26直接入帳",
+   "台積電法說會1/14登場 聚焦營運展望與資本支出",
+   "台中精機攜手台廠攻半導體關鍵轉子 新興客戶占比近6成",
+   "美股2026漲幅不如歐股 AI熱潮與地緣風險成市場焦點",
+   "白宮：對加拿大汽車及零組件關稅將提高至35%",
+   "美股封關日收黑 標普500全年漲幅收斂至6%",
+   "美伊戰爭推升油價 全年漲幅逾40%創2021年以來最大",
+   "歐股收盤漲跌互見 告別2026震盪年",
+   "台北101跨年煙火迎2027 五大章節點亮夜空"
+  ],
+  "時間": [
+   "Fri, 01 Jan 2027 19:30:42 +0800",
+   "Fri, 01 Jan 2027 18:54:27 +0800",
+   "Fri, 01 Jan 2027 18:29:18 +0800"
+  ]
  },
  "經濟日報RSS": {
   "http": 200,
-  "kb": 13,
+  "kb": 9,
   "秒": 0.1,
-  "型別": "text/xml;charset=UTF-8",
-  "則": 20,
-  "例": "<item> <title><![CDATA[工商團體肯定總統元旦談話方向 籲支持產業均衡發展、減輕企業負擔]]></title> <link>https://money.udn.com/money/story/5612/9975300</link> <pubDate>Fri, 01 Jan 2027 19:24:51 +0800</pubDate> <description><![CDATA[賴清德總統1日發表2027年新年談話，提出新年六大方向，其中包含未來每年投入250億元協助中小微企業導入AI、提出獎勵政府以鼓勵民間企業為員工加薪等具體措施。工商團體對談話方向整體表達肯定，也提醒政策如何落實仍是關鍵，呼籲政府細分產業需求，兼顧產業均衡發展，並減"
+  "標題": [
+   "工商團體肯定總統元旦談話方向 籲支持產業均衡發展、減輕企業負擔",
+   "跨年夜全台行動上網流量倍增 追劇影音觀看時長增長",
+   "總統指示遷移水庫光電 經部：正研議移至更合適場域",
+   "志超旗下宇環法人董事代表人胡秀杏辭職",
+   "探針卡廠Technoprobe入股景美科技 取10%股權",
+   "跨年追劇成熱潮 遠傳 friDay 影音跨年夜收視時長年增近2成",
+   "中油1月桶裝瓦斯價格不調整 去年累計吸收逾184億元",
+   "賴總統新年談話 商總籲政府助企業拓市場、穩能源供應、檢討勞保分擔",
+   "維持亞鄰最低價！ 中油宣布：1月液化石油氣價格凍漲",
+   "中油：1月桶裝瓦斯價格不調漲 去年共吸收逾184億元、售價仍低於成本",
+   "賀新年推升「上傳量」 遠傳跨年影音上傳成長11倍",
+   "安謀提出2027十大 AI 與技術趨勢預測",
+   "宅配貨運漲價！ 三業者齊漲 中華郵政：暫不跟進",
+   "台商 PCB 載板投資2027年將創新高",
+   "探針卡大廠Technoprobe參與私募成為景美科技策略性股東 持股10%",
+   "總統新年談話 工商團體肯定轉型方向籲細分產業需求",
+   "電子特氣廠兆捷元月創新板掛牌 現增382.2萬股 每股暫定115元",
+   "午夜黃金祝福時段！台灣大：跨年熱區5G流量成長12倍 創新高",
+   "愛買搶攻新春採購商機 百元刮刮卡抽iPhone、元旦會員滿額享九折",
+   "日勝化法說會／審慎看2027年營運 臨界發泡技術拚開拓鞋材市場"
+  ],
+  "時間": [
+   "Fri, 01 Jan 2027 20:52:51 +0800",
+   "Fri, 01 Jan 2027 19:24:51 +0800",
+   "Fri, 01 Jan 2027 18:36:41 +0800"
+  ]
  },
  "Yahoo股市RSS": {
   "http": 200,
-  "kb": 37,
-  "秒": 0.2,
-  "型別": "text/xml; charset=utf-8",
-  "則": 50,
-  "例": "<item><title><![CDATA[外資當台股ATM提款513億！轉身敲進「3金控股」176萬張、再掃貨長榮航、南亞]]></title><link>https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%95%B6%E5%8F%B0%E8%82%A1atm%E6%8F%90%E6%AC%BE513%E5%84%84-%E8%BD%89%E8%BA%AB%E6%95%B2%E9%80%B2-3%E9%87%91%E6%8E%A7%E8%82%A1-176%E8%90%AC%E5%BC%B5-%E5%86%8D%E6%8E%83%E8%B2%A8%E9%95%B7%E6%A6%AE%E8%88%"
- },
- "Yahoo國際RSS": {
-  "http": 200,
-  "kb": 36,
+  "kb": 27,
   "秒": 0.4,
-  "型別": "text/xml; charset=utf-8",
-  "則": 50,
-  "例": "<item><title><![CDATA[輝達投資的Starcloud太空資料中心獲FCC批准！最多可部署8.8萬顆運算衛星]]></title><link>https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E6%8A%95%E8%B3%87%E7%9A%84starcloud%E5%A4%AA%E7%A9%BA%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E7%8D%B2fcc%E6%89%B9%E5%87%86-%E6%9C%80%E5%A4%9A%E5%8F%AF%E9%83%A8%E7%BD%B28-8%E8%90%AC%E9%A1%86%E9%81%8B%E7%"
- },
- "鉅亨": {
-  "http": 200,
-  "kb": 32,
-  "秒": 0.4,
-  "型別": "application/json",
-  "筆": 0,
-  "欄": [
-   "items",
-   "message",
-   "statusCode"
+  "標題": [
+   "2026台股「平均每人大賺222萬」？專家吐槽算法：也可以說每人蒸發249萬",
+   "外資當台股ATM提款513億！轉身敲進「3金控股」176萬張、再掃貨長榮航、南亞",
+   "台股2027年衝6萬點？郭哲榮拋代表字「六」點名看好這2檔",
+   "台股2026年大漲卻「白忙一場」？盤點全年熱門題材 股民自嘲：成功抓住每個高點",
+   "台股市值暴增33兆！外資卻狂賣3.5兆 封關3大驚人數字曝",
+   "帳面狂賺222萬卻像套牢249萬？台股兩套算法 誰的錢包最痛",
+   "2026台股每戶帳面賺222萬？葉育碩從高點試算揭驚人數據：全民大賺變全民套牢",
+   "台積電稱霸晶圓代工市場！研調估2026年Q4全球每增10美元營收 就有9美元進帳台積電",
+   "影／李珠珢空降台積電尾牙！亮片裝大跳「32撞」工程師嗨翻",
+   "台積電勁敵現身？AI大廠拋震撼彈：不排除自建晶圓廠",
+   "台股去年狂飆34%！阮慕驊點出「股民沒賺錢」3大教訓 2027年5件事必做",
+   "逢低加碼不管用？元股先生：台股恐整理到明Q3 資金轉向這「3族群」",
+   "台股2026大漲34％他卻慘虧！跟風買華邦電、群創越套越深 年底全砍「只留這檔ETF」",
+   "每月4萬全買0056、00878！他見台股漲萬點動搖想轉0050 內行建議：買5年以上滿可觀",
+   "好猛！吳嘉隆喊台股15萬點天花板 達人反問狂飆142兆錢從哪來",
+   "台積電傳調漲先進製程價格 手機晶片廠壓力恐加劇",
+   "川普稱「幾乎所有晶片都是中國（台灣！）製造」！賴清德舉台積電赴美投資正面反駁",
+   "台股2026全年大漲近萬點、龔明鑫估今年GDP保6衝7、景氣燈號連12紅 本周大事回顧",
+   "反擊川普「晶片中國製」！賴清德點出「1關鍵」：中國不可能讓台積電去美國投資",
+   "台股2027開盤不妙？台指期夜盤封關閃崩 台積電ADR殺低",
+   "反駁川普「非事實」！賴清德揭台積電赴美與《豪豬法案》真相",
+   "台積電法說會1/14登場 聚焦營運展望與資本支出",
+   "反擊川普！賴清德喊「台灣就是台灣」：中國不可能讓台積電去美國投資",
+   "專訪》彭金隆談亞資效益：年輕人以後選職業，不會只有台積電",
+   "回應川普言論 賴清德：台灣就是台灣、因為中國不可能讓台積電赴美投資"
   ],
-  "例": null
+  "時間": [
+   "Fri, 01 Jan 2027 12:53:32 GMT",
+   "Fri, 01 Jan 2027 11:50:00 GMT",
+   "Fri, 01 Jan 2027 11:47:00 GMT"
+  ]
  },
- "Google新聞": {
+ "聯準會新聞RSS": {
   "http": 200,
-  "kb": 178,
-  "秒": 0.5,
-  "型別": "application/xml; charset=utf-8",
-  "則": 102,
-  "例": "<item><title>美轟古巴，台股狂飆千點暗藏危機？下波黑馬曝光! - 鉅亨網</title><link>https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ENlBiSU12MlZONnNnR1JneVB5bFl3ek83eWhZZ21ZX1ZFT0diUl9pVWozRkVMVU83SGxHNlFaR3drZFhqSVFqVGhDTQ?oc=5</link><guid isPermaLink=\"false\">CBMiS0FVX3lxTE1ENlBiSU12MlZONnNnR1JneVB5bFl3ek83eWhZZ21ZX1ZFT0diUl9pVWozRkVMVU83SGxHNlFaR3drZ"
- },
- "主計總處": {
-  "http": 200,
-  "kb": 132,
-  "秒": 1.9,
-  "型別": "text/html; charset=utf-8",
-  "開頭": " <!DOCTYPE html> <html id=\"FormHtml\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"zh-Hant-tw\"> <head id=\"Head1\"> <style> .for_accessibility a { position: absolute"
- },
- "財政部統計": {
-  "http": 200,
-  "kb": 167,
-  "秒": 1.7,
-  "型別": "text/html;charset=UTF-8",
-  "開頭": " <!doctype html> <html lang=\"zh-Hant-TW\"> <head> <meta charset=\"UTF-8\" name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title> 財政部全球資訊網 </title> "
- },
- "央行新聞RSS": {
-  "http": 200,
-  "kb": 66,
-  "秒": 1.8,
-  "型別": "text/html; charset=utf-8",
-  "開頭": "<!DOCTYPE html><html lang=\"zh-Hant-TW\" class=\"no-js\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <meta http-equiv=\"X-UA-Compatib"
- },
- "國發會景氣": {
-  "http": 403,
-  "kb": 4,
-  "秒": 0.5,
-  "型別": "text/html; charset=UTF-8",
-  "開頭": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-"
- },
- "除權息預告": {
-  "http": 200,
-  "kb": 5,
-  "秒": 0.5,
-  "型別": "application/json",
-  "筆": 22,
-  "欄": [
-   "Date",
-   "Code",
-   "Name",
-   "Exdividend",
-   "StockDividendRatio",
-   "SubscriptionRatio",
-   "SubscriptionPricePerShare",
-   "CashDividend",
-   "SharesOffered",
-   "SharesEmpOwner",
-   "SharesholderOwner",
-   "StockHoldingRatio"
+  "kb": 14,
+  "秒": 0.0,
+  "標題": [
+   "Minutes of the Federal Open Market Committee, December 8-9, ",
+   "Agencies release annual asset-size thresholds under Communit",
+   "Federal Reserve Board announces that its additional capital ",
+   "Federal Reserve Board invites comment on proposal to update ",
+   "Federal Reserve Board issues enforcement action with former ",
+   "Federal Reserve Board announces termination of enforcement a",
+   "Federal Reserve Board issues enforcement actions with former",
+   "Agencies issue final rules to modernize the regulatory capit",
+   "Federal Reserve issues FOMC statement",
+   "Federal Reserve Board and Federal Open Market Committee rele",
+   "Federal Reserve Board announces approval of application by F",
+   "Federal Reserve Board finalizes rule that will allow U.S. ba",
+   "Agencies announce dollar thresholds for smaller loan exempti",
+   "Agencies announce dollar thresholds for applicability of tru",
+   "Minutes of the Board&#39;s discount rate meetings on October",
+   "Federal Reserve announces College Fed Challenge winners",
+   "Federal Reserve Board releases results from survey of senior",
+   "Federal Reserve Board issues enforcement action with former ",
+   "Minutes of the Federal Open Market Committee, October 27-28,",
+   "Agencies extend comment period for proposed third-party risk"
   ],
-  "例": "{'Date': '1160107', 'Code': '00400A', 'Name': '主動國泰動能高息', 'Exdividend': '息', 'StockDividendRatio': '', 'SubscriptionRatio': '', 'SubscriptionPricePerShare': '', 'CashDividend': '', 'SharesOffered': '', 'SharesEmpOwner': '', 'SharesholderOwner': '', 'StockHoldingRatio': ''}"
- },
- "法說會": {
-  "http": 200,
-  "kb": 0,
-  "秒": 1.4,
-  "型別": "text/html; charset=utf-8",
-  "開頭": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xh"
- },
- "月營收": {
-  "http": 200,
-  "kb": 597,
-  "秒": 1.3,
-  "型別": "application/json",
-  "筆": 1090,
-  "欄": [
-   "出表日期",
-   "資料年月",
-   "公司代號",
-   "公司名稱",
-   "產業別",
-   "營業收入-當月營收",
-   "營業收入-上月營收",
-   "營業收入-去年當月營收",
-   "營業收入-上月比較增減(%)",
-   "營業收入-去年同月增減(%)",
-   "累計營業收入-當月累計營收",
-   "累計營業收入-去年累計營收",
-   "累計營業收入-前期比較增減(%)",
-   "備註"
-  ],
-  "例": "{'出表日期': '1151217', '資料年月': '11511', '公司代號': '1101', '公司名稱': '台泥', '產業別': '水泥工業', '營業收入-當月營收': '13955298', '營業收入-上月營收': '16357176', '營業收入-去年當月營收': '13121753', '營業收入-上月比較增減(%)': '-14.683940553063684', '營業收入-去年同月增減(%)': '6.352390568546748', '累計營業收入-當月累計營收': '143360999', '累計營業收入-去年累計營收': '136442298', '累計營業收入-前期比較增減(%)': '5.07078897"
+  "時間": [
+   "<![CDATA[Wed, 30 Dec 2026 19:00:00 GMT]]>",
+   "<![CDATA[Tue, 29 Dec 2026 19:00:00 GMT]]>",
+   "<![CDATA[Mon, 21 Dec 2026 21:00:00 GMT]]>"
+  ]
  }
 }
