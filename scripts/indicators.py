@@ -112,6 +112,7 @@ def analyse(df):
     fs_d, fs_s = surge.chart_and_summary(df, n)
     out["d"].update(fs_d)
     out["six"] = fs_s.pop("table")
+    out["sig"] = fs_s.pop("sig")          # 每天「兩欄都亮」是否成立，只給策略五用，不寫進檔案
     out["vp"] = {str(w): volume_profile(df.iloc[-w:]) for w in VP_WINDOWS}
     c = df.c
     summary = {

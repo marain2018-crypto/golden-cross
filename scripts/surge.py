@@ -94,4 +94,4 @@ def chart_and_summary(df, n):
              ("④ 日 RSI60", "rsiD", "> 57"), ("⑤ 週 VR2", "vrW", "≥ 150"), ("⑥ 月 VR2", "vrM", "≥ 150")]
     table = [[t, last(z["vals"][k]), cond, bool(ok.iloc[-1])] for (t, k, cond), ok in zip(names, z["six"])]
     return d, {"sa": streak(z["a"]), "sb": streak(z["b"]), "sd": streak(z["d"]), "sf": streak(z["f"]), "bits": d["bits"][-1], "cnt": d["cnt"][-1],
-               "wr": last(z["w"], 1), "adx": last(z["adx"]), "table": table}
+               "wr": last(z["w"], 1), "adx": last(z["adx"]), "table": table, "sig": z["d"].to_numpy()}

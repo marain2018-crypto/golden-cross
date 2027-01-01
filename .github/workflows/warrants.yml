@@ -1,0 +1,68 @@
+name: 權證歷史（背景抓資料，不影響網站）
+on:
+  push:
+    branches: [s5-backtest]
+    paths: [scripts/warrant_hist.py]
+permissions:
+  contents: write
+concurrency:
+  group: warrants-hist
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: python scripts/warrant_check.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add check.json && git commit -m "權證資料檢查 [skip ci]" && git pull --rebase -q origin s5-backtest && git push origin HEAD:s5-backtest
+  part1:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with: {path: hist, key: "warrants-none", restore-keys: "warrants-"}
+      - run: python -u scripts/warrant_hist.py 5.4 2024-01-01
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: hist, key: "warrants-${{ github.run_id }}-1-${{ github.run_attempt }}"}
+  part2:
+    needs: part1
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with: {path: hist, key: "warrants-none", restore-keys: "warrants-"}
+      - run: python -u scripts/warrant_hist.py 5.4 2024-01-01
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: hist, key: "warrants-${{ github.run_id }}-2-${{ github.run_attempt }}"}
+  part3:
+    needs: part2
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with: {path: hist, key: "warrants-none", restore-keys: "warrants-"}
+      - run: python -u scripts/warrant_hist.py 5.4 2024-01-01
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: hist, key: "warrants-${{ github.run_id }}-3-${{ github.run_attempt }}"}

@@ -115,6 +115,32 @@ def options(vault, is_demo):
     return res.get("date")
 
 
+def strong(vault, is_demo, names, data, flows, day, sig, vps):
+    """策略五。失敗時頁面顯示原因，不沿用前一天的名單；已存的紀錄不會遺失。回傳 (每檔摘要, 資料日期)。"""
+    try:
+        if is_demo:
+            page, _, each = chip.demo(names, data, flows, day, sig, vps)
+        else:
+            old, hist = load_old(vault, "chiplog.json"), load_old(vault, "chiphist.json")
+            vault.write(OUT / "chiplog.json", old)
+            vault.write(OUT / "chiphist.json", hist)          # 先原樣寫回，後面就算失敗也不會遺失
+            hist = chip.keep(hist, flows)
+            vault.write(OUT / "chiphist.json", hist)
+            old["prof"] = chip.profile(old.get("prof"), names)
+            vault.write(OUT / "chiplog.json", old)
+            page, state, each = chip.run(names, data, flows, day, old, chip.indexes(day), hist, sig, vps, chip.disposal(day))
+            vault.write(OUT / "chiplog.json", state)
+        vault.write(OUT / "chip.json", page)
+        return each, page["date"]
+    except Exception as e:
+        import traceback
+        at = traceback.extract_tb(e.__traceback__)[-1]
+        why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
+        chip.note("error", why)
+        vault.write(OUT / "chip.json", {"fail": f"{day:%Y-%m-%d} 的強勢族群沒有算成功。為避免誤用，不顯示前一天的名單，請等下一次更新。原因：{why[:300]}"})
+        return {}, None
+
+
 def stock_list():
     res = {}
     for market, suffix, url, ck, nk in LISTS:
@@ -238,29 +264,7 @@ def main():
             credit = {m: old.get(m) or {} for m in ("上市", "上櫃")}
         vault.write(OUT / "mgn.json", credit)
     study = margin.Study()
-    each, chip_date, idx, hist = {}, None, None, {}
-    try:
-        if is_demo:
-            page, _, each = chip.demo(names, data, flows, credit, day)
-        else:
-            old, hist = load_old(vault, "chiplog.json"), load_old(vault, "chiphist.json")
-            vault.write(OUT / "chiplog.json", old)
-            vault.write(OUT / "chiphist.json", hist)          # 先原樣寫回，後面就算失敗也不會遺失
-            old["prof"] = chip.profile(old.get("prof"), names)
-            vault.write(OUT / "chiplog.json", old)
-            idx = chip.indexes(day)
-            page, state, each = chip.run(names, data, flows, credit, day, old, idx, hist)
-            vault.write(OUT / "chiplog.json", state)
-        chip_date = page["date"]
-        print("籌碼選股", chip_date, page["state"], page["funnel"])
-    except Exception as e:
-        import traceback
-        at = traceback.extract_tb(e.__traceback__)[-1]
-        why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
-        chip.note("error", why)
-        page = {"fail": f"{day:%Y-%m-%d} 的籌碼選股沒有算成功。為避免誤用，不顯示前一天的名單，請等下一次更新。原因：{why[:300]}"}
-    vault.write(OUT / "chip.json", page)
-    rows, everything, scanned = [], [], 0
+    rows, everything, scanned, sig, vps = [], [], 0, {}, {}
     for t, df in data.items():
         df = df[df.index <= day]
         if df.empty or df.index[-1] != day:
@@ -270,28 +274,27 @@ def main():
         if not hit:
             continue
         code, name, market = names[t]
+        sig[t], vps[code] = hit[1].pop("sig"), hit[1]["vp"]
         summary, detail = inst.for_stock(flows[market], days, code)
         hit[1]["inst"] = detail
         mg, hit[1]["mg"] = margin.for_stock(credit[market], days, code)
         study.add(df, hit[1]["mg"])
         row = {"code": code, "name": name, "market": market, "file": vault.name(code), **hit[0]}
-        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ab", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")} | {"ins": summary, "mg": mg, "cs": each.get(code)})
+        everything.append({k: row[k] for k in ("code", "name", "market", "file", "close", "chg", "ab", "ago", "cross", "lots", "vp", "sa", "sb", "sd", "sf", "bits", "cnt", "wr", "adx")} | {"ins": summary, "mg": mg})
         if hit[0]["ago"] is not None:
             rows.append(row)
         vault.write(OUT / "stocks" / f"{vault.name(code)}.json", hit[1])
     rows.sort(key=lambda x: (x["ago"], -x["lots"]))
     everything.sort(key=lambda x: x["code"])
+    each, chip_date = strong(vault, is_demo, names, data, flows, day, sig, vps)
+    for x in everything:
+        x["cs"] = each.get(x["code"])
     vault.write(OUT / "all.json", everything)
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
-                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "籌碼選股": chip_date}}
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date}}
     vault.write(OUT / "latest.json", meta)
-    if idx and not is_demo:      # 全部寫完才往前補回測用的歷史，來源就算拒絕也不影響今天的結果
-        try:
-            vault.write(OUT / "chiphist.json", chip.backfill(hist, flows, [d.strftime("%Y-%m-%d") for d in idx["上市"].index if d <= day]))
-        except Exception as e:
-            chip.note("warning", f"補歷史失敗：{type(e).__name__} {e}")
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 
 

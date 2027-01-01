@@ -487,7 +487,7 @@ def payload(P, vps):
     top = np.nanmax(a, 0)
     close = np.where(np.isnan(a), 0, np.maximum(1, np.round(a / top * 65535))).astype("<u2")
     money = np.round(np.log1p(np.nan_to_num(P.amt[-(H + 26):]) * 1e4) * 4000).clip(0, 65535).astype("<u2")      # 萬元取對數
-    f1 = sum((P.pos[w][-H:] + 1).astype(np.uint8) << (2 * k) for k, w in enumerate(VP_WINDOWS)) | (P.up[-H:].astype(np.uint8) << 6) | (P.sig[-H:].astype(np.uint8) << 7)
+    f1 = sum((P.pos[w][-H:] + 1).astype(np.uint8) << (2 * k) for k, w in enumerate(VP_WINDOWS)) | (P.up[-H:].astype(np.uint8) << 6) | ((roll(P.sig.astype(float), 5, "max")[-H:] > 0).astype(np.uint8) << 7)
     known = ~np.isnan(P.ma_s[-H:])
     f2 = np.where(P.since[-H:] < RECENT, P.since[-H:] + 1, 0).astype(np.uint8) | ((P.ins[-H:] % 3).astype(np.uint8) << 5) | (known.astype(np.uint8) << 7)
     with np.errstate(all="ignore"):
@@ -569,7 +569,11 @@ def run(names, data, flows, day, cache, idx, hist, sig, vps, bad=None):
 def demo(names, data, flows, day, sig, vps):
     g = np.random.default_rng(3)
     gs = ["半導體", "通信網路", "電腦及週邊", "光電", "電子零組件", "資訊服務", "生技醫療", "航運", "鋼鐵", "金融保險", "電機機械", "食品"]
-    prof = {c: [gs[int(g.integers(0, len(gs)))], 0] for c, _, _ in names.values()}
+    # 把近期走勢接近的排在同一族群，版圖才會有強有弱
+    last = pd.Series({names[t][0]: x.c.iloc[-1] / x.c.iloc[-21] + x.c.iloc[-1] / x.c.iloc[-61] + g.normal(0, .12) for t, x in data.items()}).sort_values().index
+    size = np.sort(g.choice(np.arange(3, len(last) - 3), len(gs) - 1, replace=False))
+    order = g.permutation(len(gs))
+    prof = {c: [gs[order[int(np.searchsorted(size, i, side="right"))]], 0] for i, c in enumerate(last)}
     r = pd.DataFrame({t: x.c for t, x in data.items()}).pct_change().fillna(0)
     idx = {}
     for m, b in (("上市", 38000), ("上櫃", 300)):
