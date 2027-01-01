@@ -135,6 +135,8 @@ def mops(text=None):
         q.raise_for_status()
         text = q.content.decode("utf-8", "replace")
     if "發言日期" not in text:
+        if "查無需求資料" in text:              # 半夜過後或假日，當天還沒有任何公告
+            return []
         raise ValueError("格式改變")
     out, tag = [], lambda s: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s))).strip()
     for r in re.findall(r"<tr class='(?:even|odd)'>(.*?)</tr>", text, re.S):
