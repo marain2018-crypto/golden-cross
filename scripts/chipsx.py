@@ -34,6 +34,8 @@ def parse_sbl(j, market, day):
     if market == "上市":
         if j.get("stat") != "OK" or j.get("date") != day.replace("-", ""):
             return None
+        if not j.get("data"):
+            return None
         F, data = j["fields"], j["data"]
     else:
         t = (j.get("tables") or [{}])[0]

@@ -32,7 +32,7 @@ def note(kind, text):
 
 # ---------- 判斷規則 ----------
 # 和股市有關才收；先看「不要」再看「要」
-DROP = re.compile(r"樂透|威力彩|發票(對獎|中獎|開獎)|煙火|跨年|演唱會|星座|食譜|颱風假|命案|車禍|性侵|偷拍|毒品|詐騙|離婚|婚外|球員|金曲|電影|影集|韓星|女星|男星|尾牙|健身|減肥|寵物|貓|天氣|地震(?!.*(台積電|廠))|選舉|立委|議員|黨主席|罷免|總統府|升旗|祈福|廟|大胃王|網紅|開箱|抽獎|滿額|折扣|優惠|特賣|刮刮卡|廚餘|鳥叫|幸福感|屋主|房客|兇宅|退休族|存股族|小資|他見|網友|網嗨|曝光.?「|達人|老師|算命|風水|運勢|計程車|特報》|[一二三四五六七八九十百\d]+檔.{0,4}(受矚|基金|台股|$)|這.{0,3}檔|點名.{0,10}檔")
+DROP = re.compile(r"樂透|威力彩|發票(對獎|中獎|開獎)|煙火|跨年|演唱會|星座|食譜|颱風假|命案|車禍|性侵|偷拍|毒品|詐騙|離婚|婚外|球員|金曲|電影|影集|韓星|女星|男星|尾牙|健身|減肥|寵物|貓|天氣|地震(?!.*(台積電|廠))|選舉|立委|議員|黨主席|罷免|總統府|升旗|祈福|廟|大胃王|網紅|開箱|抽獎|滿額|折扣|優惠|特賣|刮刮卡|廚餘|鳥叫|幸福感|屋主|房客|兇宅|退休族|存股族|小資|他見|網友|網嗨|曝光.?「|達人|老師|算命|風水|運勢|計程車|特報》|[一二三四五六七八九十百\d]+檔.{0,4}(受矚|基金|台股|$)|這.{0,3}檔|點名.{0,10}檔|卜卦|朝聖|芭樂|神卡|套牢|體感|白忙|超萌|大神|苦笑|搞懂|眉角|夯|快上車|股民|自嘲|輸家|誰的錢包|別再買|宅配|貨運基本|注意股名單|悟出|萌|羊咩|網看|造謠|謠言")
 NEED = re.compile(r"股|指數|聯準會|Fed\b|央行|利率|升息|降息|通膨|物價|CPI|PPI|PCE|非農|就業|失業|GDP|景氣|經濟成長|關稅|貿易|出口|進口|制裁|管制|晶片|半導體|晶圓|台積電|聯發科|鴻海|輝達|NVIDIA|超微|AMD|英特爾|蘋果|微軟|Google|Meta|亞馬遜|特斯拉|OpenAI|SpaceX|AI|伺服器|記憶體|DRAM|HBM|載板|PCB|面板|電動車|機器人|低軌|衛星|油價|原油|黃金|銅價|美元|日圓|台幣|匯率|美債|殖利率|公債|外資|投信|法人|營收|獲利|財報|EPS|法說|展望|訂單|擴產|漲價|調漲|併購|收購|合併|入股|IPO|上市|掛牌|ETF|配息|股利|庫藏股|減資|增資|違約|破產|裁員|罷工|停工|停電|火災|伊朗|以色列|烏克蘭|俄羅斯|中東|台海|軍演|停火|戰爭|空襲|飛彈|川普|白宮|財政部|金管會|房市|房價|運價|航運|貨櫃|生技|新藥|FDA|資安|核電|電價|碳|光罩|主權基金|經濟架構|自由貿易|CPTPP|協定", re.I)
 # (規則, 方向, 力道)：由上往下，第一個符合的就採用
 TODAY = [(re.compile(a), d, 2) for a, d in [(r"(美股|費半|道瓊|四大指數|台股|大盤).{0,10}(收黑|收跌|收低|連 ?\d?黑|連.黑)", -1), (r"(美股|費半|道瓊|四大指數|台股|大盤).{0,10}(收紅|收高|收漲|連.紅)(?!元)", 1)]]
@@ -40,7 +40,7 @@ RULE = [(re.compile(a, re.I), d, p) for a, d, p in [
     (r"(最差|最慘|蒸發|重挫).{0,24}(看好|翻身|反彈|喊)", 0, 2),
     (r"(違反|破壞|拒絕|中止|破局).{0,4}(停火|和談|協議)|(停火|和談|談判).{0,6}(破局|破裂|失敗|觸礁|中止)", -1, 1),
     (r"停火|和談.{0,4}(進展|登場)|(達成|簽署).{0,8}(協議|協定|共識)|解除.{0,4}(制裁|禁令|管制)|關稅.{0,10}(豁免|調降|下調|取消|降至|暫緩|延後)|(豁免|調降|取消|暫緩).{0,8}關稅", 1, 2),
-    (r"關稅.{0,14}(提高|加徵|上調|課徵|調升|升至|開徵|暴增|翻倍)|(提高|加徵|上調|課徵|調升|祭出|開徵).{0,10}關稅|(擴大|加強|新增|祭出).{0,8}(出口)?(管制|制裁|禁令)|列入.{0,4}(黑名單|實體清單)", -1, 2),
+    (r"關稅.{0,14}(提高|加徵|上調|課徵|調升|升至|開徵|暴增|翻倍)|(提高|加徵|上調|課徵|調升|祭出|開徵|升高|拉高).{0,10}關稅|貿易戰.{0,6}(升溫|開打|擴大|再起)|(擴大|加強|新增|祭出).{0,8}(出口)?(管制|制裁|禁令)|列入.{0,4}(黑名單|實體清單)", -1, 2),
     (r"(空襲|開戰|宣戰|軍演|封鎖|飛彈|轟炸|打擊).{0,14}(伊朗|台海|台灣|中東|荷莫茲|沙烏地)|(伊朗|中東|台海|荷莫茲).{0,14}(空襲|開戰|封鎖|飛彈|轟炸|升溫|緊張|衝突|攻擊)", -1, 2),
     (r"(空襲|開戰|攻擊|飛彈|轟炸).{0,14}(以色列|加薩|烏克蘭|俄|古巴)|(以色列|烏克蘭|俄羅斯|俄軍).{0,14}(空襲|攻擊|飛彈|轟炸)", -1, 1),
     (r"升息.{0,8}(降溫|落空|機率(下降|降|減)|暫緩|暫停|結束|告終)|(暫停|不再|停止|無須).{0,3}升息|(降息|寬鬆).{0,8}(在即|預期升|機率升|啟動|重啟|宣布)|宣布降息|通膨.{0,6}(降溫|放緩|回落|低於)", 1, 3),
@@ -49,7 +49,7 @@ RULE = [(re.compile(a, re.I), d, p) for a, d, p in [
     (r"(美股|道瓊|標普|那斯達克|那指|費半|四大指數|華爾街).{0,16}(收黑|收低|收跌|下跌|走低|下挫|翻黑|連.黑|跌)", -1, 2),
     (r"(美股|道瓊|標普|那斯達克|那指|費半|四大指數|華爾街).{0,16}(大漲|飆|狂漲)", 1, 3),
     (r"(美股|道瓊|標普|那斯達克|那指|費半|四大指數|華爾街).{0,16}(收紅|收高|上漲|走高|反彈|翻紅|連.紅|創.{0,3}高)", 1, 2),
-    (r"(台指期|夜盤).{0,14}(跌|挫|崩|殺)", -1, 2), (r"(台指期|夜盤).{0,14}(漲|彈|飆|紅)", 1, 2),
+    (r"(台指期|夜盤).{0,14}(跌|挫|崩|殺|摔)", -1, 2), (r"(台指期|夜盤).{0,14}(漲|彈|飆|紅)", 1, 2),
     (r"(台股|加權|大盤).{0,14}(重挫|大跌|暴跌|崩|跌破|失守|殺低|閃崩)", -1, 2), (r"(台股|加權|大盤).{0,14}(大漲|飆|創.{0,3}高|站上|收復|反彈)", 1, 2),
     (r"外資.{0,12}(賣超|大賣|狂賣|提款|撤|調節|倒貨|減碼)", -1, 2), (r"外資.{0,12}(買超|大買|回補|回流|加碼|敲進)", 1, 2),
     (r"(台積電|輝達|NVIDIA|超微|博通|美光|聯發科|鴻海).{0,16}(上修|優於|創.{0,3}高|大漲|漲價|調漲|擴產|大單|追單|加碼|超預期|報喜)", 1, 2),
@@ -58,11 +58,11 @@ RULE = [(re.compile(a, re.I), d, p) for a, d, p in [
     (r"(美債|公債|殖利率).{0,10}(升|飆|衝|破|創.{0,3}高|警訊)", -1, 2), (r"殖利率.{0,10}(降|回落|走低|下滑)", 1, 2),
     (r"(出口|外銷訂單|工業生產|製造業|PMI|景氣|GDP|經濟成長).{0,12}(創.{0,3}高|優於|上修|成長|年增|擴張|強勁|連.紅)", 1, 2),
     (r"(出口|外銷訂單|工業生產|製造業|PMI|景氣|GDP|經濟成長).{0,12}(衰退|低於|下修|萎縮|負成長|年減|疲|放緩|降溫)", -1, 2),
-    (r"裁員|倒閉|破產|違約|停工|停產|火災|爆炸|遭罰|重罰|起訴|搜索|掏空|造假|召回|駭|勒索|下市|虧損|由盈轉虧|砍單|庫存過高|跌停", -1, 1),
+    (r"裁員|倒閉|破產|違約|停工|停產|火災|爆炸|遭罰|重罰|起訴|搜索|掏空|(財報|帳目|數據|檢測)造假|召回|駭|勒索|下市|虧損|由盈轉虧|砍單|庫存過高|跌停", -1, 1),
     (r"下修|低於預期|不如預期|看淡|衰退|年減|月減|下滑|疲弱|跌價|降價|重挫|大跌|警告|示警|隱憂|疑慮|泡沫|賣壓", -1, 1),
     (r"上修|優於預期|超預期|創.{0,3}高|年增|月增|成長|大單|追單|訂單(滿|湧|旺|增)|訂單.{0,4}(滿載|看到)|供不應求|缺貨|漲價|調漲|擴產|擴廠|建廠|受惠|看好|看旺|報喜|翻倍|倍增|漲停|庫藏股|核准|通過.{0,4}(認證|審查)|取得.{0,6}(訂單|認證|許可)|轉盈|獲利.{0,4}(增|升|佳)|回溫|復甦|反彈|利多", 1, 1),
 ]]
-PAST = re.compile(r"全年|去年|20\d\d年?(大漲|大跌|台股大|漲幅|績效|回顧|成績)|回顧|盤點|一次看|懶人包|搶先看|總整理|教訓|必做|排行|富豪|身家|怎麼(選|買|存)|該(買|賣)|能買|還能追|可以買|目標價|喊.{0,4}(萬點|元)|名嘴|葉育碩|吳嘉隆|郭哲榮|朱成志")
+PAST = re.compile(r"全年|去年|20\d\d年?(大漲|大跌|台股大|漲幅|績效|回顧|成績)|回顧|盤點|一次看|懶人包|搶先看|總整理|教訓|必做|排行|富豪|身家|怎麼(選|買|存)|該(買|賣)|能買|還能追|可以買|目標價|喊.{0,4}(萬點|元)|名嘴|葉育碩|吳嘉隆|郭哲榮|朱成志|阮慕驊|杜金龍|近 ?\d+ ?年|\d+年(來)?(飆|漲|成長)|封關.{0,4}大|大紀錄|紀錄 量價|20\d\d.{0,3}慘")
 MACRO = re.compile(r"聯準會|Fed\b|FOMC|央行|升息|降息|非農|CPI|PCE|關稅|台積電法說|開戰|台海", re.I)
 SECTOR = [(re.compile(a, re.I), s) for s, a in [
     ("半導體", r"台積電|晶圓|先進製程|半導體|費半|晶片|聯電|力積電|探針卡|矽光子|封裝|日月光|CoWoS"), ("AI 伺服器", r"伺服器|輝達|NVIDIA|鴻海|廣達|緯創|緯穎|\bAI\b|資料中心|GPU"), ("PCB 載板", r"PCB|載板|ABF|欣興|南電|景碩|銅箔|玻纖"),
@@ -80,21 +80,31 @@ CORP = [(re.compile(a), t, d, p) for a, t, d, p in [
 ]]
 
 
+ABR = re.compile(r"美股|川普|聯準會|白宮|華爾街|伊朗|以色列|烏克蘭|俄羅斯|歐盟|歐股|日股|日本|韓國|南韓|中國|大陸|美中|美國|加拿大|印度|越南|泰國|輝達|特斯拉|OpenAI|馬斯克|SpaceX|微軟|蘋果|Google|油價|金價|銅價|美債")
+HOME = re.compile(r"台股|台灣|台積電|台日|台美|台廠|台商|賴清德|總統府?|央行總裁|楊金龍|金管會|經濟部|財政部|投信|外資|法人|上市櫃|國發會|主計|中油|台電|鴻海|聯發科|廣達|ADR")
+
+
 def judge(t):
     """標題 → (方向 1 利多／-1 利空／0 看不出來, 重要 1~3)。回顧、名嘴、選股文一律中性。"""
+    return judge3(t)[:2]
+
+
+def judge3(t):
     for a, d, p in TODAY:
         if a.search(t):
-            return d, p
+            return d, p, "大盤"
     if PAST.search(t):
-        return 0, 1
-    for a, d, p in RULE:
+        return 0, 1, ""
+    for i, (a, d, p) in enumerate(RULE):
         if a.search(t):
-            return d, p
-    return 0, 2 if MACRO.search(t) or re.search(r"台積電|輝達|台股|美股|外資|川普|伊朗|中東", t) else 1
+            return d, p, "大盤" if 6 <= i <= 12 else f"{i}"
+    return 0, 2 if MACRO.search(t) or re.search(r"台積電|輝達|台股|美股|外資|川普|伊朗|中東", t) else 1, ""
 
 
 def sectors(t):
     out = [s for a, s in SECTOR if a.search(t)]
+    if "半導體" in out and not re.search(r"晶圓|製程|半導體|晶片|費半|封裝", t) and re.search(r"台積電.{0,3}(ADR|期貨)", t):
+        out.remove("半導體")                              # 只是順帶提到台積電股價
     return [s for s in out if not (s == "IC 設計" and re.search(r"手機晶片.{0,8}(壓力|衝擊|成本)", t))][:3]
 
 
@@ -152,8 +162,12 @@ def merge(old, new, now):
         if x["k"] not in ("公司", "數據"):
             if DROP.search(x["h"]) or not NEED.search(x["h"]):
                 continue
-            x["d"], x["p"] = judge(x["h"])
+            x["d"], x["p"], x["i"] = judge3(x["h"])
             x["w"] = sectors(x["h"])
+            if ABR.search(x["h"]) and not HOME.search(x["h"]):
+                x["k"] = "國際"
+            elif HOME.search(x["h"]) and x["k"] == "國際" and re.search(r"台股|台積電|外資", x["h"]):
+                x["k"] = "國內"
         seen[x["u"] + x["h"]] = 1
         keep.append(x)
     keep.sort(key=lambda x: (x["r"], x["t"]))
@@ -212,7 +226,7 @@ def forexfactory():
     return [{"c": e["country"], "n": e["title"], "ts": int(datetime.fromisoformat(e["date"]).timestamp()), "f": e.get("forecast") or "", "p": e.get("previous") or ""} for e in q.json() if e["country"] in ("USD", "JPY", "CNY", "EUR")]
 
 
-def schedule(ff, extra, acts):
+def schedule(ff, extra, acts, prev=None, now=None):
     """固定行事曆＋這週的預估值＋每天早上補的項目。"""
     ev = [dict(e) for e in cal.events()]
     for e in ev:
@@ -237,12 +251,23 @@ def schedule(ff, extra, acts):
         o = next((e for e in ev if e["d"] == x["d"] and (e["k"] == x.get("k") or e["n"] == x["n"])), None)
         if o is None and x.get("t"):
             o = {"k": x.get("k") or "add:" + x["n"], "d": x["d"], "t": x["t"], "a": "台", "p": 2, "hi": "", "lo": "", "w": "", "u": "", "pv": "", "fc": "", "ac": ""}
+            if x.get("k") in cal.TYPE:                       # 每月固定的項目：說明沿用既有的
+                _, o["a"], o["p"], _, o["hi"], o["lo"], o["w"], o["u"] = cal.TYPE[x["k"]]
             o["ts"] = int(datetime.fromisoformat(f"{x['d']}T{x['t'] if ':' in x['t'] else '00:00'}:00+08:00").timestamp())
             ev.append(o)
         if o:
             o.update({a: b for a, b in x.items() if a in ("n", "a", "p", "hi", "lo", "w", "u", "pv", "fc", "ac") and b not in ("", None)})
-    for e in ev:
-        e["ac"] = acts.get(f"{e['k']}|{e['d']}") or e["ac"]
+    prev, seen = dict(prev or cal.PREV), set()
+    for e in sorted(ev, key=lambda e: e["ts"]):
+        key = f"{e['k']}|{e['d']}"
+        e["ac"] = acts.get(key) or e["ac"]
+        e["pv"], e["fc"] = acts.get("pv:" + key) or e["pv"], acts.get("fc:" + key) or e["fc"] or cal.GUESS.get(key, "")
+        if not e["pv"] and e["k"] in prev and e["k"] not in seen:      # 只有最近的一次知道「上次」是多少
+            e["pv"] = prev[e["k"]]
+        if e["ac"]:
+            prev[e["k"]] = e["ac"]
+        elif now is None or e["ts"] > now - 3600:
+            seen.add(e["k"])
         e["r"] = verdict(e)
     return sorted(ev, key=lambda e: (e["ts"], -e["p"]))
 
@@ -252,6 +277,11 @@ def verdict(e):
     a, b = number(e["ac"]), number(e["fc"] or e["pv"])
     if a is None or b is None or not e["hi"]:
         return 0
+    if "～" in e["fc"] and e["k"] != "fed":                 # 官方給的是區間：落在裡面就算符合預期
+        lo = number(e["fc"].split("～")[0])
+        if lo is not None and lo <= a <= b:
+            return 0
+        b = lo if lo is not None and a < lo else b
     if e["k"] == "nfp" and a < 0:
         return -1
     if abs(a - b) < 1e-9:
@@ -340,16 +370,20 @@ def gauges():
 
 
 # ---------- 每日分析（規則版） ----------
-def balance(feed, now, hours=24):
-    a = b = 0
+def groups(feed, now, hours=24):
+    """過去 24 小時有方向的消息，同一類（同一條規則、同一族群）合成一組，避免一件事被重複加分。
+    一組的份量＝最重要的那則，3 則以上再加 1。"""
+    G = {}
     for x in feed:
-        if now - hours * 3600 < x["t"] <= now and x.get("d") and x["k"] != "公司":
-            p = x.get("q") or x["p"]
-            if x["d"] > 0:
-                a += p
-            else:
-                b += p
-    return a, b
+        if now - hours * 3600 < x["t"] <= now + 600 and x.get("d") and x["k"] != "公司":
+            w = [] if x.get("i") == "大盤" else x.get("w") or []
+            G.setdefault((x["d"], x.get("i") or x["h"], w[0] if w else ""), []).append(x)
+    return [(k[0], max(x.get("q") or x["p"] for x in v) + (len(v) > 2), v) for k, v in G.items()]
+
+
+def balance(feed, now):
+    g = groups(feed, now)
+    return sum(p for d, p, _ in g if d > 0), sum(p for d, p, _ in g if d < 0)
 
 
 def analyse(feed, ev, g, now):
@@ -357,9 +391,9 @@ def analyse(feed, ev, g, now):
     lean = "偏多" if a > b * 1.25 and a - b >= 2 else "偏空" if b > a * 1.25 and b - a >= 2 else "多空差不多"
     day = [x for x in feed if now - 24 * 3600 < x["t"] <= now and x["k"] != "公司"]
     S = {}
-    for x in day:
-        for s in x.get("w") or []:
-            S[s] = S.get(s, 0) + x.get("d", 0) * (x.get("q") or x["p"])
+    for d, p, v in groups(feed, now):
+        for s in {s for x in v for s in x.get("w") or []}:
+            S[s] = S.get(s, 0) + d * p
     up, dn = [k for k, v in sorted(S.items(), key=lambda i: -i[1]) if v >= 2][:3], [k for k, v in sorted(S.items(), key=lambda i: i[1]) if v <= -2][:3]
     pct = lambda s: (s[-1][1] / s[-2][1] - 1) * 100
     sign = lambda v: ("+" if v >= 0 else "−") + f"{abs(v):.1f}%"
@@ -375,7 +409,7 @@ def analyse(feed, ev, g, now):
     nx = sorted((nx[:1] + [e for e in nx[1:] if e["p"] == 3])[:3], key=lambda e: e["ts"])
     w = lambda e: f"{int(e['d'][5:7])}/{int(e['d'][8:])} {e['t']} {e['n']}"
     top = max((x for x in day if x.get("d") == (1 if a >= b else -1)), key=lambda x: ((x.get("q") or x["p"]), x["t"]), default=None)
-    return {"lean": lean, "a": a, "b": b, "head": f"過去 24 小時消息{lean}", "top": top["h"] if top else "", "one": "，".join(one) + ("。" if one else ""), "two": "".join(two), "three": "；".join(map(w, nx)) + ("。" if nx else "")}
+    return {"lean": lean, "a": a, "b": b, "sec": {k: v for k, v in S.items() if v}, "head": f"過去 24 小時消息{lean}", "top": top["h"] if top else "", "one": "，".join(one) + ("。" if one else ""), "two": "".join(two), "three": "；".join(map(w, nx)) + ("。" if nx else "")}
 
 
 def claude_note(path):
@@ -425,17 +459,35 @@ def build(old, note_path=None, now=None):
         st["g"] = now
     mine, extra = claude_note(note_path) if note_path else (None, [])
     acts = {k: v for k, v in (old.get("act") or {}).items()}
-    ev = schedule(ff, extra, acts)
+    prev = {**cal.PREV, **(old.get("prev") or {})}
+    if hour("pv", 720) or "cpi" not in prev:              # 每半天確認一次美國官方最新數字，當作「上次」
+        try:
+            m = datetime.fromtimestamp(now, TP).strftime("%Y-%m-%d")
+            wait = {e["k"] for e in cal.events() if 0 <= now - e["ts"] < 3 * 86400 and not (old.get("act") or {}).get(f"{e['k']}|{e['d']}")}
+            for k in ("nfp", "ue", "cpi", "ppi"):
+                if k in wait and k in prev:              # 剛公布、還沒記下結果的，先保留原本的「上次」
+                    continue
+                v = next(filter(None, (released({"k": k, "d": month(m, b) + "-28"}) for b in (0, 1, 2))), None)
+                if v:
+                    prev[k] = v
+            st["pv"] = now
+        except Exception as x:
+            bad.append(f"美國官方數字 {type(x).__name__}")
+    ev = schedule(ff, extra, acts, prev, now)
     for e in ev:                          # 公布後才去查官方數字，查到就記住
         key = f"{e['k']}|{e['d']}"
         if e["k"] in ("nfp", "ue", "cpi", "ppi", "fed") and 0 < now - e["ts"] < 3 * 86400 and not acts.get(key):
             try:
                 v = fomc((datetime.fromisoformat(e["d"]) - timedelta(1)).strftime("%Y-%m-%d")) if e["k"] == "fed" else released(e)
                 if v:
-                    acts[key] = e["ac"] = v
-                    e["r"] = verdict(e)
+                    acts.update({key: v, "pv:" + key: e["pv"], "fc:" + key: e["fc"]})      # 連同當時的「上次」和「預估」一起記住
             except Exception as x:
                 bad.append(f"{e['n']}公布值 {type(x).__name__}")
+    for e in ev:                          # 每天早上補的公布值也要記住
+        if e["ac"] and e["ts"] <= now and not acts.get(f"{e['k']}|{e['d']}"):
+            key = f"{e['k']}|{e['d']}"
+            acts.update({key: e["ac"], "pv:" + key: e["pv"], "fc:" + key: e["fc"]})
+    ev = schedule(ff, extra, acts, prev, now)
     fresh = []
     for e in ev:
         if e["ac"] and now - KEEP_H * 3600 < e["ts"] <= now:
@@ -444,9 +496,12 @@ def build(old, note_path=None, now=None):
             cmp_ = "" if x is None or y is None else ("，和" if x == y else "，高於" if x > y else "，低於") + ("預估 " if e["fc"] else "上次 ") + b + ("相同" if x == y else "")
             fresh.append({"t": e["ts"], "k": "數據", "h": f"{e['n']} {e['ac']}{cmp_}", "s": "官方公布", "u": e["u"] or "https://www.stat.gov.tw/", "r": 0, "d": e["r"], "p": e["p"], "w": []})
     feed = merge([x for x in old.get("feed") or [] if x["k"] != "數據"], new + fresh, now)
+    for e in ev:
+        if e["ac"] and e["ts"] <= now:
+            prev[e["k"]] = e["ac"]
     a = now - 3 * 86400
-    return {"now": now, "ev": [{k: v for k, v in e.items()} for e in ev if e["ts"] > a and e["ts"] < now + 75 * 86400], "feed": feed, "g": g, "an": analyse(feed, ev, g, now), "note": mine, "bad": bad, "st": st, "ff": ff,
-            "act": {k: v for k, v in acts.items() if k.split("|")[1] > datetime.fromtimestamp(now - 90 * 86400, TP).strftime("%Y-%m-%d")}}
+    return {"now": now, "ev": [{k: v for k, v in e.items()} for e in ev if e["ts"] > a and e["ts"] < now + 75 * 86400], "feed": feed, "g": g, "an": analyse(feed, ev, g, now), "note": mine, "bad": bad, "st": st, "ff": ff, "prev": prev,
+            "act": {k: v for k, v in acts.items() if v and k.split("|")[1] > datetime.fromtimestamp(now - 90 * 86400, TP).strftime("%Y-%m-%d")}}
 
 
 def main():
