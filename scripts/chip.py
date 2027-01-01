@@ -15,6 +15,7 @@ GROUPS = {"01": "水泥", "02": "食品", "03": "塑膠", "04": "紡織", "05": 
           "23": "油電燃氣", "24": "半導體", "25": "電腦及週邊", "26": "光電", "27": "通信網路", "28": "電子零組件", "29": "電子通路", "30": "資訊服務", "31": "其他電子",
           "32": "文化創意", "33": "農業科技", "34": "電子商務", "35": "綠能環保", "36": "數位雲端", "37": "運動休閒", "38": "居家生活"}
 H = 80                     # 網頁上可以回看的交易日數
+NDAY = 20                  # 預設看幾天內
 LOOK = 60                  # 「看幾天內」的上限
 VIEW = H + LOOK + 1        # 送給網頁的天數
 COST = .1425 * 2 + .3 + .1 * 2      # 手續費兩次＋交易稅＋滑價兩次，單位 %
@@ -22,23 +23,25 @@ HOLDS = (5, 10, 20)
 HOT = .15                  # 高於 20 日均線多少算漲多
 RECENT = 20                # 黃金交叉幾天內算剛發生
 AMTS = [.1, .3, .5, 1, 3, 10]       # 每天平均成交金額門檻，單位億
+FRESH = 5                  # 上榜幾天內算剛上榜
 STREAK = 3                 # 外資或投信連買（賣）幾天
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 LIGHTS = ["族群強", "贏大盤", "量增", "站上大量區", "60MA 在上", "飆股訊號", "法人買"]
 
 
 def base(n):
-    """「看 n 天內」的建議條件。波動大約和天數的平方根成正比，門檻跟著放大。"""
+    """「看 n 天內」的建議條件。漲幅門檻大約和天數的平方根成正比。
+    2020–2026 年回測後的選擇：限定強勢族群、量增都沒有幫助，所以預設不要求；60MA 在上、站上大量區、飆股訊號有幫助；跌破 60 日均線才離開，進出才不會太頻繁。"""
     f = lambda x: int(np.floor(x + .5))
-    return dict(g=max(1, f(.9 * n ** .5)), w=50, s=max(2, f(2.2 * n ** .5)), v=1.2, a=2, up=True, ma=True, po=True, pw=60, mx="60MA 在上")
+    return dict(gr=False, g=max(1, f(.9 * n ** .5)), w=50, s=max(2, f(2.2 * n ** .5)), v=.5, a=2, up=True, ma=True, po=True, pw=60, mx="60MA 在上", su=True, out=60)
 
 
 def preset(name, n):
     c, f = base(n), lambda x: int(np.floor(x + .5))
     if name == "寬鬆":
-        c.update(g=max(0, c["g"] - 1), w=40, s=max(1, f(c["s"] * .6)), v=1, a=1, mx="不限")
+        c.update(s=max(1, f(c["s"] * .6)), a=1, su=False)
     if name == "嚴格":
-        c.update(g=f(c["g"] * 1.3), w=60, s=f(c["s"] * 1.4), v=1.4, a=3)
+        c.update(s=f(c["s"] * 1.5), v=1.2, a=3)
     return c
 
 
@@ -58,6 +61,23 @@ def index_history(code, start):
             err = e
             time.sleep(5 * (i + 1))
     raise RuntimeError(f"指數 {code}: {type(err).__name__} {err}")
+
+
+def total_return(code, start, idx):
+    """含息報酬指數，併進 idx 的 t 欄。抓不到時不加，改用一般指數並留註記。"""
+    try:
+        q = requests.get("https://api.finmindtrade.com/api/v4/data", params=dict(dataset="TaiwanStockTotalReturnIndex", data_id=code, start_date=start), timeout=60)
+        q.raise_for_status()
+        d = pd.DataFrame(q.json()["data"])
+        x = pd.Series(d.price.to_numpy(float), index=pd.DatetimeIndex(d.date))
+        x = x[~x.index.duplicated(keep="last")].sort_index().reindex(idx.index).ffill(limit=3)
+        lag = x / idx.c
+        if x.isna().mean() > .02 or lag.iloc[-1] < lag.dropna().iloc[0] * .99 or (lag.pct_change().abs() > .03).any():
+            raise ValueError(f"含息指數不合理 缺 {x.isna().mean():.1%}")
+        return idx.assign(t=x.ffill().bfill())
+    except Exception as e:
+        note("warning", f"含息指數 {code}：{type(e).__name__} {e}，改用不含息指數")
+        return idx
 
 
 def note(kind, text):
@@ -248,12 +268,18 @@ class Panel:
         self.amt = np.nan_to_num(X["c"] * X["v"]) / 1e8
         self.traded = np.nan_to_num(X["v"]) > 0
         self.MC, self.MO = (np.column_stack([idx[m][k][~idx[m].index.duplicated(keep="last")].reindex(ref).ffill().to_numpy(float) for m in ("上市", "上櫃")]) for k in "co")
+        # 含息指數：股票報酬用還原股價（含息），大盤也要含息才公平；抓不到就用一般指數
+        full = lambda m: idx[m]["t"][~idx[m].index.duplicated(keep="last")].reindex(ref).ffill().to_numpy(float) if "t" in idx[m] else np.full(T, np.nan)
+        t = np.column_stack([full(m) for m in ("上市", "上櫃")])
+        self.tr = not np.isnan(t).any()
+        self.MT = t if self.tr else self.MC
         a20 = roll(self.amt, 20)
         self.amt20 = a20
         v25 = roll(self.amt, 25, "sum") - roll(self.amt, 5, "sum")
         with np.errstate(all="ignore"):
             self.volx = np.where(v25 > 1e-9, (roll(self.amt, 5, "sum") / 5) / (v25 / 20), np.nan)
             self.dist = self.A / roll(self.A, 20) - 1
+            self.d60 = self.A / roll(self.A, FAST) - 1
         up = self.ma_f > self.ma_s
         known = ~np.isnan(self.ma_s)
         cross = up & np.r_[np.zeros((1, n), bool), (~up & known)[:-1]]
@@ -327,23 +353,30 @@ class Panel:
         e = 1e-9
         g = ((gx * 100 >= c["g"] - e) & (br * 100 >= c["w"] - e))[:, self.grp]
         s5 = roll(self.sig.astype(float), 5, "max") > 0
-        return [g, (ex * 100 >= c["s"] - e) & (own > 0), self.volx >= c["v"] - e, self.pos[c["pw"]] == 1, self.up, s5, self.ins == 1]
+        return [g, (ex * 100 >= c["s"] - e) & (own > 0), self.volx >= max(c["v"], 1.2) - e, self.pos[c["pw"]] == 1, self.up, s5, self.ins == 1]
 
-    def listing(self, N, c):
-        """回傳每天在名單上第幾天（0 = 不在）。上榜要全部條件，離開只看四項，避免每天進進出出。"""
+    def listing(self, N, c, start=0):
+        """回傳每天在名單上第幾天（0 = 不在）。start：從哪一天開始算，之前都當作不在名單上。"""
         own, ex, gx, br = self.excess(N)
         e = 1e-9
         L = self.lights(N, c)
-        ent = self.traded & (self.amt20 >= AMTS[c["a"]] - e) & L[0] & (ex * 100 >= c["s"] - e) & L[2]
+        ent = self.traded & (self.amt20 >= AMTS[c["a"]] - e) & (ex * 100 >= c["s"] - e)
+        if c["gr"]: ent &= L[0]
+        if c["v"] > .5: ent &= self.volx >= c["v"] - e
         if c["up"]: ent &= own > 0
         if c["ma"]: ent &= self.dist > 0
         if c["po"]: ent &= L[3]
         if c["mx"] == "60MA 在上": ent &= self.up
         if c["mx"] == "剛黃金交叉": ent &= self.since < RECENT
-        out = ~(self.dist >= 0) | ~(ex > 0) | ~(gx[:, self.grp] > 0)
-        if c["po"]: out |= self.pos[c["pw"]] < 0
+        if c["su"]: ent &= L[5]
+        out = ~(self.d60 >= 0)
+        if c["out"] == 20:                                                    # 快出場：稍微轉弱就離開
+            out = ~(self.dist >= 0) | ~(ex > 0)
+            if c["gr"]: out |= ~(gx[:, self.grp] > 0)
+            if c["po"]: out |= self.pos[c["pw"]] < 0
+        ent &= ~out
         on, res = np.zeros(self.n, int), np.zeros((self.T, self.n), int)
-        for i in range(self.T):
+        for i in range(start, self.T):
             on = np.where(on > 0, np.where(out[i], 0, on + 1), ent[i].astype(int))
             res[i] = on
         return res
@@ -353,7 +386,7 @@ class Panel:
         r = np.full((self.T, self.n), np.nan)
         if self.T > h:
             buy, sell = self.OA[1:self.T - h + 1], self.A[h:]
-            m = self.MC[h:] / self.MO[1:self.T - h + 1] - 1
+            m = self.MT[h:] / self.MT[1:self.T - h + 1] * (self.MC[1:self.T - h + 1] / self.MO[1:self.T - h + 1]) - 1      # 開盤買進，所以第一天用開盤到收盤
             r[:self.T - h] = np.where(self.locked[1:self.T - h + 1], np.nan, sell / buy - 1) - m[:, self.mk]
         return r
 
@@ -365,7 +398,7 @@ def stat(x):
 
 
 def curve(P, on, i0):
-    """名單等權持有：新上榜隔天開盤買、離開名單隔天開盤賣，扣成本。回傳每日淨值（名單、加權指數）。"""
+    """名單等權持有：新上榜隔天開盤買、離開名單隔天開盤賣，扣成本。回傳每日淨值（名單、含息加權指數）。"""
     v, m, a, b = [1.], [1.], 1., 1.
     hold = np.zeros(P.n, bool)
     half = COST / 200
@@ -376,55 +409,72 @@ def curve(P, on, i0):
         with np.errstate(all="ignore"):
             r = np.nansum(np.where(stay, P.A[i] / P.A[i - 1] - 1, 0)) + np.nansum(np.where(new, P.A[i] / P.OA[i] - 1 - half, 0)) + np.nansum(np.where(sell, np.where(np.isnan(P.OA[i]), 0, P.OA[i] / P.A[i - 1] - 1) - half, 0))
         a *= 1 + r / k
-        b *= P.MC[i, 0] / P.MC[i - 1, 0]
+        b *= P.MT[i, 0] / P.MT[i - 1, 0]
         v.append(a), m.append(b)
         hold = stay | new
     return np.array(v), np.array(m)
 
 
+def crowd(P, c, i0):
+    """所有成交夠大的股票每天等權持有的淨值（不扣成本），代表「隨便買」。"""
+    v, liquid = [1.], P.traded & (P.amt20 >= AMTS[c["a"]])
+    for i in range(i0 + 1, P.T):
+        x = P.A[i][liquid[i - 1]] / P.A[i - 1][liquid[i - 1]] - 1
+        v.append(v[-1] * (1 + np.nanmean(x)))
+    return np.array(v)
+
+
+fall = lambda x: round(float((1 - x / np.maximum.accumulate(x)).max()) * 100, 1)
+
+
 def study(P, N, c, split=245):
-    """一組條件的多年成績。split：最近幾天當作「近一年」，另外看，避免只看調整過的那段。"""
+    """一組條件的多年成績。split：最近幾天當作「近一年」另外看，挑規則時沒有用它。"""
     on, i0 = P.listing(N, c), SLOW + 1
     liquid = P.traded & (P.amt20 >= AMTS[c["a"]])
-    days = np.zeros(P.T, bool)
-    days[i0:] = True
-    late = np.zeros(P.T, bool)
-    late[-split:] = True
-    new, res = (on == 1) & days[:, None], {"n": N, "from": P.ds[i0], "cut": P.ds[-split], "h": {}}
-    for h in HOLDS:
+    days, late = np.zeros(P.T, bool), np.zeros(P.T, bool)
+    days[i0:], late[-split:] = True, True
+    new, res = (on == 1) & days[:, None], {"n": N, "from": P.ds[i0], "cut": P.ds[-split], "to": P.ds[-1], "tr": P.tr, "h": {}}
+    for h in HOLDS + (60,):
         f = P.forward(h) - COST / 100
-        res["h"][h] = {k: stat(f[new & z[:, None]]) for k, z in (("前段", ~late), ("近一年", late))}
-        res["h"][h]["全部股票"] = stat(f[liquid & days[:, None]])
-    f = P.forward(10) - COST / 100
+        res["h"][h] = {k: stat(f[new & z[:, None]]) for k, z in (("前段", days & ~late), ("近一年", days & late))}
+        res["h"][h]["一般股票"] = {k: stat(f[liquid & z[:, None]]) for k, z in (("前段", days & ~late), ("近一年", days & late))}
+    f = P.forward(20)
     step = days & (np.arange(P.T) % 5 == 0)
     L = P.lights(N, c)
-    cnt = sum(x.astype(int) for x in L)
+    cnt = sum(x.astype(int) for x in L[:6])                                   # 法人歷史較短，亮燈數的比較先不算它
     pick = liquid & step[:, None]
-    res["count"] = [[t, stat(f[pick & (cnt >= a) & (cnt <= b)])] for t, a, b in (("0–1 盞", 0, 1), ("2 盞", 2, 2), ("3 盞", 3, 3), ("4 盞", 4, 4), ("5 盞", 5, 5), ("6–7 盞", 6, 7))]
+    res["count"] = [[t, stat(f[pick & (cnt >= a) & (cnt <= b)])] for t, a, b in (("0 盞", 0, 0), ("1 盞", 1, 1), ("2 盞", 2, 2), ("3 盞", 3, 3), ("4 盞", 4, 4), ("5–6 盞", 5, 6))]
     res["light"] = []
     for t, x in zip(LIGHTS, L):
-        zone = pick
-        if t == "法人買":
-            zone = pick & P.has.all(1)[:, None]
-        if t == "飆股訊號":
-            zone = pick & P.sig.any()
-        p, q = stat(f[zone & x]), stat(f[zone & ~x])
-        res["light"].append([t, round(p["avg"] - q["avg"], 2) if min(p["n"], q["n"]) >= 30 else None, p["n"]])
-    st = [(on > 0) & (on <= 3) & (P.dist <= HOT), (on > 3) & (P.dist <= HOT), (on > 0) & (P.dist > HOT)]
-    res["stage"] = [[t, stat(f[x & step[:, None]])] for t, x in zip(("剛發動", "正在漲", "漲多小心"), st)]
+        zone = pick & P.has.all(1)[:, None] if t == "法人買" else pick
+        two = []
+        for z in (~late, late):
+            p, q = stat(f[zone & x & z[:, None]]), stat(f[zone & ~x & z[:, None]])
+            two.append(round(p["avg"] - q["avg"], 2) if min(p["n"], q["n"]) >= 100 else None)
+        res["light"].append([t, *two, int((zone & x).sum())])
+    st = [(on > 0) & (on <= FRESH) & (P.dist <= HOT), (on > FRESH) & (P.dist <= HOT), (on > 0) & (P.dist > HOT)]
+    res["stage"] = [[t, stat(f[x & step[:, None]])] for t, x in zip(("剛上榜", "續強", "漲幅已大"), st)]
     v, m = curve(P, on, i0)
-    yr = np.array([x.year for x in P.d[i0:]])
-    res["years"] = []
-    for y in sorted(set(yr)):
-        k = np.flatnonzero(yr == y)
-        a = max(k[0] - 1, 0)
-        res["years"].append([int(y), round((v[k[-1]] / v[a] - 1) * 100, 1), round((m[k[-1]] / m[a] - 1) * 100, 1)])
-    dd = lambda x: round(float((1 - x / np.maximum.accumulate(x)).max()) * 100, 1)
-    res["ret"], res["bench"], res["dd"], res["bdd"] = round((v[-1] - 1) * 100, 1), round((m[-1] - 1) * 100, 1), dd(v), dd(m)
-    res["avg"] = round(float((on[i0:] > 0).sum(1).mean()), 1)
+    w = crowd(P, c, i0)
+    yr, cur = np.array([x.year for x in P.d[i0:]]), (v, m, w)
+    gain = lambda x, k: round((x[k[-1]] / x[max(k[0] - 1, 0)] - 1) * 100, 1)
+    res["years"] = [[int(y), *(gain(x, np.flatnonzero(yr == y)) for x in cur)] for y in sorted(set(yr))]
+    k0 = np.arange(len(v) - split + 1, len(v))
+    res["sum"] = [[round((x[-1] - 1) * 100, 1), gain(x, k0), fall(x)] for x in cur]
+    res["avg"], res["hold"] = round(float((on[i0:] > 0).sum(1).mean()), 1), round(float((on[i0:] > 0).sum() / max(1, new.sum())), 1)
     k = np.unique(np.r_[np.arange(0, len(v), 5), len(v) - 1])
-    res["t"], res["v"], res["m"] = [P.ds[i0 + i] for i in k], [round(float(v[i]), 3) for i in k], [round(float(m[i]), 3) for i in k]
+    res["t"], res["c"] = [P.ds[i0 + i] for i in k], [[round(float(x[i]), 3) for i in k] for x in cur]
     return res
+
+
+def ways(P, N):
+    """同樣的上榜條件，換不同做法的比較：每列 [做法, 總報酬, 近一年, 最大跌幅, 平均抱幾天]。"""
+    c, i0, out = base(N), SLOW + 1, []
+    for t, k in (("建議：跌破 60 日均線才離開", {}), ("稍微轉弱就離開", {"out": 20}), ("限定強勢族群", {"gr": True}), ("要求量增", {"v": 1.2}), ("不看飆股訊號", {"su": False}), ("不看大量區", {"po": False}), ("不看 60／240MA", {"mx": "不限"})):
+        on = P.listing(N, {**c, **k})
+        v, _ = curve(P, on, i0)
+        out.append([t, round((v[-1] - 1) * 100, 1), round((v[-1] / v[-246] - 1) * 100, 1), fall(v), round(float((on[i0:] > 0).sum() / max(1, (on[i0:] == 1).sum())), 1)])
+    return out
 
 
 # ---------- 給網頁的資料 ----------
@@ -454,11 +504,11 @@ def payload(P, vps):
     T = lambda x: x.T.copy()                                            # 一檔股票的資料排在一起
     return {"H": H, "L": VIEW, "days": P.ds[-VIEW:], "code": P.code, "groups": P.groups, "grp": P.grp.tolist(), "mk": P.mk.tolist(),
             "top": [round(float(x), 3) for x in top], "ix": [[round(float(x), 2) for x in P.MC[-VIEW:, m]] for m in (0, 1)], "io": [[round(float(x), 2) for x in P.MO[-H:, m]] for m in (0, 1)],
-            "c": b64(T(close)), "v": b64(T(money)), "f1": b64(T(f1)), "f2": b64(T(f2)), "gap": b64(T(gap)), "vb": b64(half), "vl": b64(lo.astype("<f4")), "vs": b64(step.astype("<f4")), "vm": b64(poc)}
+            "it": [[round(float(x), 2) for x in P.MT[-H:, m]] for m in (0, 1)], "tr": P.tr, "c": b64(T(close)), "v": b64(T(money)), "f1": b64(T(f1)), "f2": b64(T(f2)), "gap": b64(T(gap)), "vb": b64(half), "vl": b64(lo.astype("<f4")), "vs": b64(step.astype("<f4")), "vm": b64(poc)}
 
 
 def record(log, P, on):
-    """真實紀錄：每天把「建議、5 天」的名單存下來，之後不再改。回傳 (紀錄, 成績)。"""
+    """真實紀錄：每天把「建議、20 天」的名單存下來，之後不再改。回傳 (紀錄, 成績)。"""
     real = {d: v for d, v in (log.get("real") or {}).items()}
     real[P.ds[-1]] = [P.code[j] for j in np.flatnonzero(on[-1])]
     real = {d: real[d] for d in sorted(real)[-500:]}
@@ -473,13 +523,13 @@ def record(log, P, on):
 
 def indexes(day, years=7.2):
     start = (day - pd.Timedelta(days=int(365 * years))).strftime("%Y-%m-%d")
-    idx = {"上市": index_history("TAIEX", start), "上櫃": index_history("TPEx", start)}
+    idx = {"上市": total_return("TAIEX", start, index_history("TAIEX", start)), "上櫃": total_return("TPEx", start, index_history("TPEx", start))}
     if idx["上市"].index[-1] < day or idx["上櫃"].index[-1] < day:
         raise RuntimeError(f"指數尚未更新到 {day:%Y-%m-%d}")
     return idx
 
 
-STUDY = [(n, p) for n in (5, 10, 20) for p in ("寬鬆", "建議", "嚴格")]
+STUDY = [(n, p) for n in (5, 10, 20, 60) for p in ("寬鬆", "建議", "嚴格")]
 
 
 def safe(name, f, *a):
@@ -494,7 +544,7 @@ def safe(name, f, *a):
 def studies(names, data, idx, prof, day, sig, hist, flows):
     P = Panel(names, data, idx, prof, day, sig, years=6, windows=(60,))
     P.institutions(hist, flows)
-    return {f"{p}-{n}": study(P, n, preset(p, n)) for n, p in STUDY}
+    return {**{f"{p}-{n}": study(P, n, preset(p, n)) for n, p in STUDY}, "ways": ways(P, 20)}
 
 
 def run(names, data, flows, day, cache, idx, hist, sig, vps, bad=None):
@@ -506,8 +556,8 @@ def run(names, data, flows, day, cache, idx, hist, sig, vps, bad=None):
             raise RuntimeError(f"{m}沒有族群資料")
     P = Panel(names, data, idx, prof, day, sig)
     P.institutions(hist, flows)
-    c = base(5)
-    on, L = P.listing(5, c), P.lights(5, c)
+    c = base(NDAY)
+    on, L = P.listing(NDAY, c, P.T - H), P.lights(NDAY, c)      # 和網頁一樣只從近 H 天開始算
     real, score = record(cache, P, on)
     page = {"date": day.strftime("%Y-%m-%d"), **payload(P, vps), "bad": bad or {}, "cost": round(COST, 3), "real": score,
             "insday": next((P.ds[i] for i in range(P.T - 1, -1, -1) if P.has[i].all()), None), "study": safe("多年回測", studies, names, data, idx, prof, day, sig, hist, flows)}
