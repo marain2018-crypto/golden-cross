@@ -53,33 +53,24 @@ if len(d):
     cp = d.call_put.astype(str); C = cp.str.contains("買") | cp.str.lower().str.contains("call")
     for nm, k in (("外資", w), ("自營", dl)):
         x = d.institutional_investors == k; a = d[x & C].groupby("d").n.sum().reindex(D) - d[x & ~C].groupby("d").n.sum().reindex(D); S[f"{nm}選擇權偏多"] = a; S[f"{nm}選擇權5天轉多"] = a.diff(5)
-for nm in ("OpenInterestOfLargeTradersFutures", "PutCallRatio", "DailyMarketReportFut", "MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate"):
-    try: t0 = time.time(); q = requests.get("https://openapi.taifex.com.tw/v1/" + nm, headers=UA, timeout=25); j = q.json(); out["來源"]["開放資料 " + nm] = [q.status_code, len(j), list(j[0])[:12], round(time.time() - t0, 1)]
-    except Exception as e: out["來源"]["開放資料 " + nm] = repr(e)[:120]
-# 4 期交所網站：賣買權比、大額交易人
-r = []
-for m in pd.period_range("2018-01", "2026-12", freq="M")[::-1]:
-    try:
-        x = tx("pcRatioDown", {"queryStartDate": m.start_time.strftime("%Y/%m/%d"), "queryEndDate": m.end_time.strftime("%Y/%m/%d")}); L = [l.split(",") for l in x.splitlines() if re.match(r"\d{4}/", l)]; r += [(l[0], float(l[6])) for l in L if len(l) > 6]
-    except Exception as e: out["來源"]["賣買權比 " + str(m)] = repr(e)[:80]
-if r: p = pd.Series(dict(r)); p.index = pd.to_datetime(p.index); S["賣買權未平倉比高"] = p.reindex(D); out["來源"]["賣買權比"] = [len(p), str(p.index.min().date())]
-B = []
-for m in pd.period_range("2018-01", "2026-12", freq="M")[::-1]:
-    try:
-        x = tx("largeTraderFutDown", {"queryStartDate": m.start_time.strftime("%Y/%m/%d"), "queryEndDate": m.end_time.strftime("%Y/%m/%d")}); L = [l.strip().rstrip(",").split(",") for l in x.splitlines()]
-        if "大額欄位" not in out: out["大額欄位"] = L[0][:12]; out["大額開頭"] = [x[:60] for x in x.splitlines()[:3]]
-        B += [[*map(str.strip, l[:10])] for l in L[1:] if len(l) >= 10 and re.match(r"\d{4}/", l[0])]
-    except Exception as e: out["來源"]["大額 " + str(m)] = repr(e)[:80]
-if B:
-    b = pd.DataFrame(B, columns=["d", "c", "n", "m", "t", "b5", "s5", "b10", "s10", "oi"]); b["d"] = pd.to_datetime(b.d); num = lambda s: pd.to_numeric(s.str.replace(",", ""), errors="coerce")
-    for k in ("b5", "s5", "b10", "s10", "oi"): b[k] = num(b[k])
-    out["來源"]["大額交易人"] = [len(b), str(b.d.min().date()), str(b.d.max().date()), int(b.c.nunique())]; last = b[b.d == b.d.max()]; out["大額最新一天"] = {"契約數": int(last.c.nunique()), "例": last.n.drop_duplicates().tolist()[:6], "月份別": sorted(last.m.unique())[:6], "類別": sorted(last.t.unique())}
-    a = b[(b.c == "TX") & (b.m.str.strip().isin(["999999", "所有契約", "999999 "]))]
-    for ty, nm in (("0", "前十大交易人台指期偏多"), ("1", "前十大特定法人台指期偏多")):
-        z = a[a.t == ty].drop_duplicates("d").set_index("d"); S[nm] = ((z.b10 - z.s10) / z.oi).reindex(D)
+out["來源"]["期交所網站"] = "擋住 GitHub 的電腦（403），不使用"
+try:
+    info = fm("TaiwanFutOptDailyInfo", "", "2026-01-01", "2026-12-31"); out["來源"]["商品清單"] = [len(info), list(info.columns), info[info.type.astype(str).str.contains("utures")].code.nunique() if "type" in info else None]
+except Exception as e: out["來源"]["商品清單"] = repr(e)[:100]
+for c in ("CDF", "DHF", "CCF"):
+    for ds in ("TaiwanFuturesDaily", "TaiwanFuturesInstitutionalInvestors"):
+        try: q = fm(ds, c, "2026-12-01", "2026-12-31"); out["來源"][f"股票期貨 {c} {ds}"] = [len(q), q[q.trading_session == "position"].groupby("date").open_interest.sum().tail(3).tolist() if "trading_session" in q and len(q) else None]
+        except Exception as e: out["來源"][f"股票期貨 {c} {ds}"] = repr(e)[:80]
 # 評估：收盤後看到，隔天開盤進場；門檻用過去 250 天的百分位，不偷看未來
-O, C = I.open.to_numpy(), I.close.to_numpy(); n = len(D); H = (1, 5, 10, 20)
-fw = {h: np.r_[C[h:] / O[1:n - h + 1] - 1, np.full(h, np.nan)] for h in H}
+n = len(D); H = (1, 5, 10, 20)
+P = t[t.trading_session == "position"].copy(); P = P[P.close > 0]; pc = P.pivot_table(index="d", columns="contract_date", values="close").reindex(D); po = P.pivot_table(index="d", columns="contract_date", values="open").reindex(D); pv = P.pivot_table(index="d", columns="contract_date", values="volume").reindex(D).fillna(0)
+hot = pv.to_numpy().argmax(1); pcn, pon = pc.to_numpy(), po.to_numpy(); cc, oc = np.full(n, np.nan), np.full(n, np.nan)
+for i in range(1, n):
+    k = hot[i]; oc[i] = pcn[i, k] / pon[i, k] - 1; cc[i] = pcn[i, k] / pcn[i - 1, k] - 1      # 換月日用新契約，新契約前一天也有價格
+lg = np.log1p(np.nan_to_num(cc)); cum = np.cumsum(lg); fw = {}
+for h in H:
+    y = np.full(n, np.nan); i = np.arange(n - h); y[i] = np.exp(np.log1p(oc[i + 1]) + cum[i + h] - cum[i + 1]) - 1; fw[h] = y
+out["台指期檢查"] = {"缺": int(np.isnan(cc[1:]).sum()), "和加權日報酬相關": round(float(np.corrcoef(np.nan_to_num(cc[1:]), I.close.pct_change().to_numpy()[1:])[0, 1]), 3), "期間總報酬%": round(float(np.exp(cum[-1]) - 1) * 100), "加權%": round(float(I.close.iloc[-1] / I.close.iloc[0] - 1) * 100)}
 def nw(x, L):
     x = x - x.mean(); g = (x * x).sum() + 2 * sum((1 - k / (L + 1)) * (x[k:] * x[:-k]).sum() for k in range(1, L + 1)); return np.sqrt(max(g, 1e-18)) / len(x)
 def judge(s):
@@ -92,9 +83,25 @@ def judge(s):
         res[f"{h}天"] = {"高": round(y[hi].mean() * 100, 2), "低": round(y[lo].mean() * 100, 2), "平常": round(m * 100, 2), "差": round(df * 100, 2), "t": round(float(df / se), 2), "前半差": hv(e), "後半差": hv(~e)}
     return res
 out["訊號"] = {k: judge(v) for k, v in S.items()}
-# 夜盤：清晨 5 點收盤時已知，看當天開盤跳空與開盤後
-g = pd.DataFrame({"n": ngt.close.reindex(D), "p": day.close.reindex(D).shift(1), "o": I.open, "c": I.close}); g["r"] = g.n / g.p - 1; g["gap"] = g.o / g.c.shift(1) - 1; g["aft"] = g.c / g.o - 1; g = g.dropna(); u = lambda q: {"天": len(q), "開盤跳空": round(q.gap.mean() * 100, 2), "開盤後到收盤": round(q.aft.mean() * 100, 2), "開盤後上漲機率": round((q.aft > 0).mean() * 100, 1)}
-out["夜盤"] = {"相關_夜盤與開盤": round(float(g.r.corr(g.gap)), 3), "相關_夜盤與開盤後": round(float(g.r.corr(g.aft)), 3), "方向猜對開盤": round(float((np.sign(g.r) == np.sign(g.gap)).mean() * 100), 1), **{k: u(g[c]) for k, c in (("夜盤漲1%以上", g.r >= .01), ("夜盤小漲", (g.r > 0) & (g.r < .01)), ("夜盤小跌", (g.r <= 0) & (g.r > -.01)), ("夜盤跌1%以上", g.r <= -.01))}}
+# 組合分數：三個方向合理的訊號，百分位平均；只用過去 250 天排名
+pr = lambda x: x.astype(float).rolling(250, min_periods=200).rank(pct=True)
+score = pd.concat([pr(S["外資選擇權偏多"]), pr(S["外資台指期5天加碼多"]), 1 - pr(S["小台散戶偏多"])], axis=1).mean(axis=1, skipna=False); out["訊號"]["三合一分數"] = judge(score)
+def sw(pos, cost=.0003):
+    """pos[t]：t 日收盤決定、t+1 開盤生效的部位（0~1）。"""
+    v, k, r = 1., 0., []; st = np.flatnonzero(~np.isnan(score.to_numpy()))[0]
+    for i in range(st + 1, n):
+        w0, w1 = k, pos[i - 1]; gap = (1 + cc[i]) / (1 + oc[i]) - 1; v *= (1 + w0 * gap) * (1 + w1 * oc[i]) * (1 - abs(w1 - w0) * cost); k = w1; r.append(v)
+    r = np.array(r); d = D[st + 1:]; yr = {int(y): round(float(r[d.year == y][-1] / (r[d.year < y][-1] if (d.year < y).any() else 1) - 1) * 100, 1) for y in sorted(set(d.year))}
+    return {"總報酬%": round((r[-1] - 1) * 100, 1), "最大跌幅%": round(float((1 - r / np.maximum.accumulate(r)).max()) * 100, 1), "在場%": round(float(np.mean(pos[st:])) * 100), "換手次數": int((np.abs(np.diff(pos[st:])) > .01).sum()), "逐年": yr}
+q = score.to_numpy(); ma = (I.close > I.close.rolling(60).mean()).to_numpy(); q0 = np.nan_to_num(q, nan=.5)
+def hys(up, dn):
+    k, r = 1., []
+    for x in q0: k = 1. if x >= up else 0. if x <= dn else k; r.append(k)
+    return np.array(r)
+out["紅綠燈"] = {"一直抱台指期": sw(np.ones(n)), "分數0.4以上才抱": sw((q0 >= .4).astype(float)), "分數0.5以上才抱": sw((q0 >= .5).astype(float)), "0.6進0.35出": sw(hys(.6, .35)), "0.55進0.4出": sw(hys(.55, .4)), "分數當比例": sw(np.clip(q0 * 2 - .3, 0, 1)), "只看60日線": sw(ma.astype(float)), "60日線或分數高": sw((ma | (q0 >= .6)).astype(float)), "60日線且分數不低": sw((ma & (q0 >= .35)).astype(float))}
+g = pd.DataFrame({"n": ngt.close.reindex(D), "k": ngt.contract_date.reindex(D)}); pk = np.array([pcn[i - 1, list(pc.columns).index(k)] if i and isinstance(k, str) and k in pc.columns else np.nan for i, k in enumerate(g.k)]); g["r"] = g.n / pk - 1; g["gap"] = (1 + cc) / (1 + oc) - 1; g["aft"] = oc; g["nx"] = fw[5]; g["io"] = I.open / I.close.shift(1) - 1; g["ia"] = I.close / I.open - 1; g = g.dropna()
+u = lambda q: {"天": len(q), "期貨開盤跳空": round(q.gap.mean() * 100, 2), "期貨開盤後": round(q.aft.mean() * 100, 2), "期貨開盤後上漲%": round((q.aft > 0).mean() * 100, 1), "加權開盤跳空": round(q.io.mean() * 100, 2), "加權開盤後": round(q.ia.mean() * 100, 2)}
+out["夜盤"] = {"夜盤vs期貨開盤": round(float(g.r.corr(g.gap)), 3), "夜盤vs期貨開盤後": round(float(g.r.corr(g.aft)), 3), "夜盤vs加權全天": round(float(g.r.corr((1 + g.io) * (1 + g.ia) - 1)), 3), "加權開盤方向猜對%": round(float((np.sign(g.r) == np.sign(g.io)).mean() * 100), 1), **{k: u(g[c]) for k, c in (("漲1%以上", g.r >= .01), ("小漲", (g.r > 0) & (g.r < .01)), ("小跌", (g.r <= 0) & (g.r > -.01)), ("跌1%以上", g.r <= -.01))}}
 # 結算日（每月第三個週三）前後、星期
 third = pd.Series([d.weekday() == 2 and 15 <= d.day <= 21 for d in D], D); ret = I.close.pct_change(); k = np.flatnonzero(third.to_numpy()); out["結算"] = {t: [round(float(np.nanmean(ret.to_numpy()[[i + j for i in k if 0 <= i + j < n]])) * 100, 3), round(float(np.mean(ret.to_numpy()[[i + j for i in k if 0 < i + j < n]] > 0)) * 100, 1)] for t, j in (("結算前2天", -2), ("結算前1天", -1), ("結算當天", 0), ("結算後1天", 1), ("結算後2天", 2))}; out["結算"]["平常"] = [round(float(ret.mean()) * 100, 3), round(float((ret > 0).mean()) * 100, 1)]
 json.dump(out, open("taifex_check.json", "w"), ensure_ascii=False, indent=1, default=str); print("ok")
