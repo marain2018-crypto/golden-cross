@@ -52,7 +52,7 @@ def twse(day, get=get):
         b, s, n = num(r[15]), num(r[16]), num(r[17])
         if b - s != n:
             raise ValueError("證交所避險買賣超核對不符")
-        H[r[0].strip()] = (-n, num(r[18]) - n)
+        H[str(r[0]).strip()] = (-n, num(r[18]) - n)
     out = []
     for kind, side, word in (("0999", 1, "認購權證"), ("0999P", -1, "認售權證")):
         j = get(f"{TW}afterTrading/MI_INDEX?date={d8}&type={kind}&response=json")
@@ -62,13 +62,13 @@ def twse(day, get=get):
         if f"{y}年{m}月{d}日" not in ts[0]["title"]:
             raise ValueError("證交所行情日期不符")
         f = ts[0]["fields"]
-        c, n, v, k, a, p, u = (f.index(x) for x in ("證券代號", "證券名稱", "成交股數", "成交筆數", "成交金額", "收盤價", "標的代號"))
+        c, n, v, k, a, p, u, w = (f.index(x) for x in ("證券代號", "證券名稱", "成交股數", "成交筆數", "成交金額", "收盤價", "標的代號", "標的名稱"))
         for r in ts[0]["data"]:
-            code = r[c].strip()
+            code = str(r[c]).strip()
             h = H.get(code, (0.0, 0.0))
             if num(r[v]) or h[0]:
-                out.append([code, r[n].strip(), r[u].strip(), side, h[0], h[1], num(r[v]), num(r[a]), num(r[k]), num(r[p])])
-    return out
+                out.append([code, str(r[n]).strip(), str(r[u] or "").strip() or "?" + str(r[w] or "").strip(), side, h[0], h[1], num(r[v]), num(r[a]), num(r[k]), num(r[p])])
+    return out      # 標的代號空白時記成「?名稱」，彙整時再用名稱找
 
 
 def tpex(day, get=get):

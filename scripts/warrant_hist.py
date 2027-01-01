@@ -1,4 +1,4 @@
-"""抓權證歷史（新到舊），存在 GitHub 的暫存區；中斷後可以接著抓。只輸出筆數，不含股票代號。"""
+"""抓權證歷史（新到舊），存在 GitHub 的暫存區；中斷後可以接著抓。只輸出筆數，不含股票代號。第 2 版"""
 import gzip, json, os, sys, threading, time
 from pathlib import Path
 
