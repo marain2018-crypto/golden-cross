@@ -1,0 +1,830 @@
+{
+ "來源": {
+  "TaiwanStockPrice TAIEX": [
+   2435,
+   "2017-01-03",
+   [
+    "date",
+    "stock_id",
+    "Trading_Volume",
+    "Trading_money",
+    "open",
+    "max",
+    "min",
+    "close",
+    "spread",
+    "Trading_turnover"
+   ]
+  ],
+  "TaiwanFuturesDaily TX": [
+   61856,
+   "2017-01-03",
+   [
+    "date",
+    "futures_id",
+    "contract_date",
+    "open",
+    "max",
+    "min",
+    "close",
+    "spread",
+    "spread_per",
+    "volume",
+    "settlement_price",
+    "open_interest",
+    "trading_session",
+    "best_bid",
+    "best_ask"
+   ]
+  ],
+  "TaiwanFuturesDaily MTX": [
+   75802,
+   "2017-01-03",
+   [
+    "date",
+    "futures_id",
+    "contract_date",
+    "open",
+    "max",
+    "min",
+    "close",
+    "spread",
+    "spread_per",
+    "volume",
+    "settlement_price",
+    "open_interest",
+    "trading_session",
+    "best_bid",
+    "best_ask"
+   ]
+  ],
+  "TaiwanFuturesDaily TMF": [
+   16603,
+   "2024-07-29",
+   [
+    "date",
+    "futures_id",
+    "contract_date",
+    "open",
+    "max",
+    "min",
+    "close",
+    "spread",
+    "spread_per",
+    "volume",
+    "settlement_price",
+    "open_interest",
+    "trading_session",
+    "best_bid",
+    "best_ask"
+   ]
+  ],
+  "TaiwanFuturesInstitutionalInvestors TX": [
+   6567,
+   "2018-01-02",
+   [
+    "futures_id",
+    "date",
+    "institutional_investors",
+    "long_deal_volume",
+    "long_deal_amount",
+    "short_deal_volume",
+    "short_deal_amount",
+    "long_open_interest_balance_volume",
+    "long_open_interest_balance_amount",
+    "short_open_interest_balance_volume",
+    "short_open_interest_balance_amount"
+   ]
+  ],
+  "TaiwanFuturesInstitutionalInvestors MTX": [
+   6567,
+   "2018-01-02",
+   [
+    "futures_id",
+    "date",
+    "institutional_investors",
+    "long_deal_volume",
+    "long_deal_amount",
+    "short_deal_volume",
+    "short_deal_amount",
+    "long_open_interest_balance_volume",
+    "long_open_interest_balance_amount",
+    "short_open_interest_balance_volume",
+    "short_open_interest_balance_amount"
+   ]
+  ],
+  "TaiwanFuturesInstitutionalInvestors TMF": [
+   1773,
+   "2024-07-29",
+   [
+    "futures_id",
+    "date",
+    "institutional_investors",
+    "long_deal_volume",
+    "long_deal_amount",
+    "short_deal_volume",
+    "short_deal_amount",
+    "long_open_interest_balance_volume",
+    "long_open_interest_balance_amount",
+    "short_open_interest_balance_volume",
+    "short_open_interest_balance_amount"
+   ]
+  ],
+  "TaiwanOptionInstitutionalInvestors TXO": [
+   13134,
+   "2018-01-02",
+   [
+    "option_id",
+    "date",
+    "call_put",
+    "institutional_investors",
+    "long_deal_volume",
+    "long_deal_amount",
+    "short_deal_volume",
+    "short_deal_amount",
+    "long_open_interest_balance_volume",
+    "long_open_interest_balance_amount",
+    "short_open_interest_balance_volume",
+    "short_open_interest_balance_amount"
+   ]
+  ],
+  "開放資料 OpenInterestOfLargeTradersFutures": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "開放資料 PutCallRatio": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "開放資料 DailyMarketReportFut": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "開放資料 MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "賣買權比 2026-12": "HTTPError('403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/",
+  "賣買權比 2026-11": "HTTPError('403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/",
+  "賣買權比 2026-10": "HTTPError('403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/",
+  "賣買權比 2026-09": "HTTPError('403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/",
+  "賣買權比 2026-08": "TimeoutError('略過')",
+  "賣買權比 2026-07": "TimeoutError('略過')",
+  "賣買權比 2026-06": "TimeoutError('略過')",
+  "賣買權比 2026-05": "TimeoutError('略過')",
+  "賣買權比 2026-04": "TimeoutError('略過')",
+  "賣買權比 2026-03": "TimeoutError('略過')",
+  "賣買權比 2026-02": "TimeoutError('略過')",
+  "賣買權比 2026-01": "TimeoutError('略過')",
+  "賣買權比 2025-12": "TimeoutError('略過')",
+  "賣買權比 2025-11": "TimeoutError('略過')",
+  "賣買權比 2025-10": "TimeoutError('略過')",
+  "賣買權比 2025-09": "TimeoutError('略過')",
+  "賣買權比 2025-08": "TimeoutError('略過')",
+  "賣買權比 2025-07": "TimeoutError('略過')",
+  "賣買權比 2025-06": "TimeoutError('略過')",
+  "賣買權比 2025-05": "TimeoutError('略過')",
+  "賣買權比 2025-04": "TimeoutError('略過')",
+  "賣買權比 2025-03": "TimeoutError('略過')",
+  "賣買權比 2025-02": "TimeoutError('略過')",
+  "賣買權比 2025-01": "TimeoutError('略過')",
+  "賣買權比 2024-12": "TimeoutError('略過')",
+  "賣買權比 2024-11": "TimeoutError('略過')",
+  "賣買權比 2024-10": "TimeoutError('略過')",
+  "賣買權比 2024-09": "TimeoutError('略過')",
+  "賣買權比 2024-08": "TimeoutError('略過')",
+  "賣買權比 2024-07": "TimeoutError('略過')",
+  "賣買權比 2024-06": "TimeoutError('略過')",
+  "賣買權比 2024-05": "TimeoutError('略過')",
+  "賣買權比 2024-04": "TimeoutError('略過')",
+  "賣買權比 2024-03": "TimeoutError('略過')",
+  "賣買權比 2024-02": "TimeoutError('略過')",
+  "賣買權比 2024-01": "TimeoutError('略過')",
+  "賣買權比 2023-12": "TimeoutError('略過')",
+  "賣買權比 2023-11": "TimeoutError('略過')",
+  "賣買權比 2023-10": "TimeoutError('略過')",
+  "賣買權比 2023-09": "TimeoutError('略過')",
+  "賣買權比 2023-08": "TimeoutError('略過')",
+  "賣買權比 2023-07": "TimeoutError('略過')",
+  "賣買權比 2023-06": "TimeoutError('略過')",
+  "賣買權比 2023-05": "TimeoutError('略過')",
+  "賣買權比 2023-04": "TimeoutError('略過')",
+  "賣買權比 2023-03": "TimeoutError('略過')",
+  "賣買權比 2023-02": "TimeoutError('略過')",
+  "賣買權比 2023-01": "TimeoutError('略過')",
+  "賣買權比 2022-12": "TimeoutError('略過')",
+  "賣買權比 2022-11": "TimeoutError('略過')",
+  "賣買權比 2022-10": "TimeoutError('略過')",
+  "賣買權比 2022-09": "TimeoutError('略過')",
+  "賣買權比 2022-08": "TimeoutError('略過')",
+  "賣買權比 2022-07": "TimeoutError('略過')",
+  "賣買權比 2022-06": "TimeoutError('略過')",
+  "賣買權比 2022-05": "TimeoutError('略過')",
+  "賣買權比 2022-04": "TimeoutError('略過')",
+  "賣買權比 2022-03": "TimeoutError('略過')",
+  "賣買權比 2022-02": "TimeoutError('略過')",
+  "賣買權比 2022-01": "TimeoutError('略過')",
+  "賣買權比 2021-12": "TimeoutError('略過')",
+  "賣買權比 2021-11": "TimeoutError('略過')",
+  "賣買權比 2021-10": "TimeoutError('略過')",
+  "賣買權比 2021-09": "TimeoutError('略過')",
+  "賣買權比 2021-08": "TimeoutError('略過')",
+  "賣買權比 2021-07": "TimeoutError('略過')",
+  "賣買權比 2021-06": "TimeoutError('略過')",
+  "賣買權比 2021-05": "TimeoutError('略過')",
+  "賣買權比 2021-04": "TimeoutError('略過')",
+  "賣買權比 2021-03": "TimeoutError('略過')",
+  "賣買權比 2021-02": "TimeoutError('略過')",
+  "賣買權比 2021-01": "TimeoutError('略過')",
+  "賣買權比 2020-12": "TimeoutError('略過')",
+  "賣買權比 2020-11": "TimeoutError('略過')",
+  "賣買權比 2020-10": "TimeoutError('略過')",
+  "賣買權比 2020-09": "TimeoutError('略過')",
+  "賣買權比 2020-08": "TimeoutError('略過')",
+  "賣買權比 2020-07": "TimeoutError('略過')",
+  "賣買權比 2020-06": "TimeoutError('略過')",
+  "賣買權比 2020-05": "TimeoutError('略過')",
+  "賣買權比 2020-04": "TimeoutError('略過')",
+  "賣買權比 2020-03": "TimeoutError('略過')",
+  "賣買權比 2020-02": "TimeoutError('略過')",
+  "賣買權比 2020-01": "TimeoutError('略過')",
+  "賣買權比 2019-12": "TimeoutError('略過')",
+  "賣買權比 2019-11": "TimeoutError('略過')",
+  "賣買權比 2019-10": "TimeoutError('略過')",
+  "賣買權比 2019-09": "TimeoutError('略過')",
+  "賣買權比 2019-08": "TimeoutError('略過')",
+  "賣買權比 2019-07": "TimeoutError('略過')",
+  "賣買權比 2019-06": "TimeoutError('略過')",
+  "賣買權比 2019-05": "TimeoutError('略過')",
+  "賣買權比 2019-04": "TimeoutError('略過')",
+  "賣買權比 2019-03": "TimeoutError('略過')",
+  "賣買權比 2019-02": "TimeoutError('略過')",
+  "賣買權比 2019-01": "TimeoutError('略過')",
+  "賣買權比 2018-12": "TimeoutError('略過')",
+  "賣買權比 2018-11": "TimeoutError('略過')",
+  "賣買權比 2018-10": "TimeoutError('略過')",
+  "賣買權比 2018-09": "TimeoutError('略過')",
+  "賣買權比 2018-08": "TimeoutError('略過')",
+  "賣買權比 2018-07": "TimeoutError('略過')",
+  "賣買權比 2018-06": "TimeoutError('略過')",
+  "賣買權比 2018-05": "TimeoutError('略過')",
+  "賣買權比 2018-04": "TimeoutError('略過')",
+  "賣買權比 2018-03": "TimeoutError('略過')",
+  "賣買權比 2018-02": "TimeoutError('略過')",
+  "賣買權比 2018-01": "TimeoutError('略過')",
+  "大額 2026-12": "TimeoutError('略過')",
+  "大額 2026-11": "TimeoutError('略過')",
+  "大額 2026-10": "TimeoutError('略過')",
+  "大額 2026-09": "TimeoutError('略過')",
+  "大額 2026-08": "TimeoutError('略過')",
+  "大額 2026-07": "TimeoutError('略過')",
+  "大額 2026-06": "TimeoutError('略過')",
+  "大額 2026-05": "TimeoutError('略過')",
+  "大額 2026-04": "TimeoutError('略過')",
+  "大額 2026-03": "TimeoutError('略過')",
+  "大額 2026-02": "TimeoutError('略過')",
+  "大額 2026-01": "TimeoutError('略過')",
+  "大額 2025-12": "TimeoutError('略過')",
+  "大額 2025-11": "TimeoutError('略過')",
+  "大額 2025-10": "TimeoutError('略過')",
+  "大額 2025-09": "TimeoutError('略過')",
+  "大額 2025-08": "TimeoutError('略過')",
+  "大額 2025-07": "TimeoutError('略過')",
+  "大額 2025-06": "TimeoutError('略過')",
+  "大額 2025-05": "TimeoutError('略過')",
+  "大額 2025-04": "TimeoutError('略過')",
+  "大額 2025-03": "TimeoutError('略過')",
+  "大額 2025-02": "TimeoutError('略過')",
+  "大額 2025-01": "TimeoutError('略過')",
+  "大額 2024-12": "TimeoutError('略過')",
+  "大額 2024-11": "TimeoutError('略過')",
+  "大額 2024-10": "TimeoutError('略過')",
+  "大額 2024-09": "TimeoutError('略過')",
+  "大額 2024-08": "TimeoutError('略過')",
+  "大額 2024-07": "TimeoutError('略過')",
+  "大額 2024-06": "TimeoutError('略過')",
+  "大額 2024-05": "TimeoutError('略過')",
+  "大額 2024-04": "TimeoutError('略過')",
+  "大額 2024-03": "TimeoutError('略過')",
+  "大額 2024-02": "TimeoutError('略過')",
+  "大額 2024-01": "TimeoutError('略過')",
+  "大額 2023-12": "TimeoutError('略過')",
+  "大額 2023-11": "TimeoutError('略過')",
+  "大額 2023-10": "TimeoutError('略過')",
+  "大額 2023-09": "TimeoutError('略過')",
+  "大額 2023-08": "TimeoutError('略過')",
+  "大額 2023-07": "TimeoutError('略過')",
+  "大額 2023-06": "TimeoutError('略過')",
+  "大額 2023-05": "TimeoutError('略過')",
+  "大額 2023-04": "TimeoutError('略過')",
+  "大額 2023-03": "TimeoutError('略過')",
+  "大額 2023-02": "TimeoutError('略過')",
+  "大額 2023-01": "TimeoutError('略過')",
+  "大額 2022-12": "TimeoutError('略過')",
+  "大額 2022-11": "TimeoutError('略過')",
+  "大額 2022-10": "TimeoutError('略過')",
+  "大額 2022-09": "TimeoutError('略過')",
+  "大額 2022-08": "TimeoutError('略過')",
+  "大額 2022-07": "TimeoutError('略過')",
+  "大額 2022-06": "TimeoutError('略過')",
+  "大額 2022-05": "TimeoutError('略過')",
+  "大額 2022-04": "TimeoutError('略過')",
+  "大額 2022-03": "TimeoutError('略過')",
+  "大額 2022-02": "TimeoutError('略過')",
+  "大額 2022-01": "TimeoutError('略過')",
+  "大額 2021-12": "TimeoutError('略過')",
+  "大額 2021-11": "TimeoutError('略過')",
+  "大額 2021-10": "TimeoutError('略過')",
+  "大額 2021-09": "TimeoutError('略過')",
+  "大額 2021-08": "TimeoutError('略過')",
+  "大額 2021-07": "TimeoutError('略過')",
+  "大額 2021-06": "TimeoutError('略過')",
+  "大額 2021-05": "TimeoutError('略過')",
+  "大額 2021-04": "TimeoutError('略過')",
+  "大額 2021-03": "TimeoutError('略過')",
+  "大額 2021-02": "TimeoutError('略過')",
+  "大額 2021-01": "TimeoutError('略過')",
+  "大額 2020-12": "TimeoutError('略過')",
+  "大額 2020-11": "TimeoutError('略過')",
+  "大額 2020-10": "TimeoutError('略過')",
+  "大額 2020-09": "TimeoutError('略過')",
+  "大額 2020-08": "TimeoutError('略過')",
+  "大額 2020-07": "TimeoutError('略過')",
+  "大額 2020-06": "TimeoutError('略過')",
+  "大額 2020-05": "TimeoutError('略過')",
+  "大額 2020-04": "TimeoutError('略過')",
+  "大額 2020-03": "TimeoutError('略過')",
+  "大額 2020-02": "TimeoutError('略過')",
+  "大額 2020-01": "TimeoutError('略過')",
+  "大額 2019-12": "TimeoutError('略過')",
+  "大額 2019-11": "TimeoutError('略過')",
+  "大額 2019-10": "TimeoutError('略過')",
+  "大額 2019-09": "TimeoutError('略過')",
+  "大額 2019-08": "TimeoutError('略過')",
+  "大額 2019-07": "TimeoutError('略過')",
+  "大額 2019-06": "TimeoutError('略過')",
+  "大額 2019-05": "TimeoutError('略過')",
+  "大額 2019-04": "TimeoutError('略過')",
+  "大額 2019-03": "TimeoutError('略過')",
+  "大額 2019-02": "TimeoutError('略過')",
+  "大額 2019-01": "TimeoutError('略過')",
+  "大額 2018-12": "TimeoutError('略過')",
+  "大額 2018-11": "TimeoutError('略過')",
+  "大額 2018-10": "TimeoutError('略過')",
+  "大額 2018-09": "TimeoutError('略過')",
+  "大額 2018-08": "TimeoutError('略過')",
+  "大額 2018-07": "TimeoutError('略過')",
+  "大額 2018-06": "TimeoutError('略過')",
+  "大額 2018-05": "TimeoutError('略過')",
+  "大額 2018-04": "TimeoutError('略過')",
+  "大額 2018-03": "TimeoutError('略過')",
+  "大額 2018-02": "TimeoutError('略過')",
+  "大額 2018-01": "TimeoutError('略過')"
+ },
+ "買賣權標示": [
+  [
+   "買權",
+   "賣權"
+  ],
+  [
+   "外資",
+   "投信",
+   "自營商"
+  ]
+ ],
+ "訊號": {
+  "期現貨價差（正價差大）": {
+   "可用天數": 2236,
+   "1天": {
+    "高": 0.04,
+    "低": -0.09,
+    "平常": -0.01,
+    "差": 0.12,
+    "t": 1.86,
+    "前半差": 0.02,
+    "後半差": 0.21
+   },
+   "5天": {
+    "高": 0.45,
+    "低": 0.33,
+    "平常": 0.26,
+    "差": 0.12,
+    "t": 0.43,
+    "前半差": -0.02,
+    "後半差": 0.22
+   },
+   "10天": {
+    "高": 0.85,
+    "低": 0.75,
+    "平常": 0.58,
+    "差": 0.1,
+    "t": 0.23,
+    "前半差": -0.83,
+    "後半差": 0.88
+   },
+   "20天": {
+    "高": 1.87,
+    "低": 1.16,
+    "平常": 1.25,
+    "差": 0.71,
+    "t": 0.95,
+    "前半差": -1.3,
+    "後半差": 2.39
+   }
+  },
+  "外資台指期淨多單高": {
+   "可用天數": 1990,
+   "1天": {
+    "高": 0.07,
+    "低": -0.07,
+    "平常": 0.0,
+    "差": 0.14,
+    "t": 2.45,
+    "前半差": 0.09,
+    "後半差": 0.22
+   },
+   "5天": {
+    "高": 0.54,
+    "低": 0.13,
+    "平常": 0.32,
+    "差": 0.41,
+    "t": 1.38,
+    "前半差": 0.09,
+    "後半差": 1.01
+   },
+   "10天": {
+    "高": 1.02,
+    "低": 0.43,
+    "平常": 0.71,
+    "差": 0.58,
+    "t": 0.96,
+    "前半差": -0.15,
+    "後半差": 1.83
+   },
+   "20天": {
+    "高": 1.26,
+    "低": 0.74,
+    "平常": 1.5,
+    "差": 0.52,
+    "t": 0.4,
+    "前半差": -1.07,
+    "後半差": 3.18
+   }
+  },
+  "外資台指期5天加碼多": {
+   "可用天數": 1985,
+   "1天": {
+    "高": 0.04,
+    "低": -0.12,
+    "平常": 0.0,
+    "差": 0.16,
+    "t": 1.95,
+    "前半差": 0.25,
+    "後半差": 0.08
+   },
+   "5天": {
+    "高": 0.71,
+    "低": 0.16,
+    "平常": 0.31,
+    "差": 0.55,
+    "t": 1.93,
+    "前半差": 0.89,
+    "後半差": 0.26
+   },
+   "10天": {
+    "高": 1.4,
+    "低": 0.23,
+    "平常": 0.7,
+    "差": 1.17,
+    "t": 2.48,
+    "前半差": 1.54,
+    "後半差": 0.88
+   },
+   "20天": {
+    "高": 2.28,
+    "低": 0.54,
+    "平常": 1.5,
+    "差": 1.74,
+    "t": 2.62,
+    "前半差": 2.26,
+    "後半差": 1.38
+   }
+  },
+  "自營台指期淨多單高": {
+   "可用天數": 1990,
+   "1天": {
+    "高": 0.02,
+    "低": 0.04,
+    "平常": 0.0,
+    "差": -0.02,
+    "t": -0.31,
+    "前半差": 0.08,
+    "後半差": -0.17
+   },
+   "5天": {
+    "高": 0.67,
+    "低": 0.23,
+    "平常": 0.32,
+    "差": 0.43,
+    "t": 1.4,
+    "前半差": 0.68,
+    "後半差": 0.2
+   },
+   "10天": {
+    "高": 1.08,
+    "低": 0.33,
+    "平常": 0.71,
+    "差": 0.75,
+    "t": 1.16,
+    "前半差": 1.54,
+    "後半差": -0.31
+   },
+   "20天": {
+    "高": 2.05,
+    "低": 0.3,
+    "平常": 1.5,
+    "差": 1.75,
+    "t": 1.32,
+    "前半差": 3.46,
+    "後半差": -0.6
+   }
+  },
+  "小台散戶偏多": {
+   "可用天數": 1990,
+   "1天": {
+    "高": -0.07,
+    "低": 0.09,
+    "平常": 0.0,
+    "差": -0.16,
+    "t": -2.3,
+    "前半差": -0.23,
+    "後半差": -0.1
+   },
+   "5天": {
+    "高": 0.13,
+    "低": 0.71,
+    "平常": 0.32,
+    "差": -0.58,
+    "t": -1.76,
+    "前半差": -0.9,
+    "後半差": -0.25
+   },
+   "10天": {
+    "高": 0.26,
+    "低": 1.19,
+    "平常": 0.71,
+    "差": -0.93,
+    "t": -1.72,
+    "前半差": -1.39,
+    "後半差": -0.43
+   },
+   "20天": {
+    "高": 1.28,
+    "低": 2.23,
+    "平常": 1.5,
+    "差": -0.94,
+    "t": -1.03,
+    "前半差": -0.81,
+    "後半差": -1.0
+   }
+  },
+  "微台散戶偏多": {
+   "可用天數": 392,
+   "1天": {
+    "高": -0.03,
+    "低": 0.09,
+    "平常": 0.03,
+    "差": -0.13,
+    "t": -0.63,
+    "前半差": -0.17,
+    "後半差": null
+   },
+   "5天": {
+    "高": 1.23,
+    "低": 0.8,
+    "平常": 0.71,
+    "差": 0.43,
+    "t": 0.58,
+    "前半差": 0.21,
+    "後半差": null
+   },
+   "10天": {
+    "高": 1.77,
+    "低": 1.62,
+    "平常": 1.53,
+    "差": 0.15,
+    "t": 0.12,
+    "前半差": 0.72,
+    "後半差": null
+   },
+   "20天": {
+    "高": 2.68,
+    "低": 3.77,
+    "平常": 3.24,
+    "差": -1.1,
+    "t": -0.5,
+    "前半差": 0.3,
+    "後半差": null
+   }
+  },
+  "外資選擇權偏多": {
+   "可用天數": 1990,
+   "1天": {
+    "高": 0.06,
+    "低": -0.08,
+    "平常": 0.0,
+    "差": 0.14,
+    "t": 1.86,
+    "前半差": 0.13,
+    "後半差": 0.15
+   },
+   "5天": {
+    "高": 0.54,
+    "低": -0.26,
+    "平常": 0.32,
+    "差": 0.8,
+    "t": 2.25,
+    "前半差": 0.81,
+    "後半差": 0.76
+   },
+   "10天": {
+    "高": 1.03,
+    "低": -0.35,
+    "平常": 0.71,
+    "差": 1.38,
+    "t": 2.1,
+    "前半差": 1.54,
+    "後半差": 1.12
+   },
+   "20天": {
+    "高": 2.16,
+    "低": 0.25,
+    "平常": 1.5,
+    "差": 1.92,
+    "t": 1.77,
+    "前半差": 1.48,
+    "後半差": 2.16
+   }
+  },
+  "外資選擇權5天轉多": {
+   "可用天數": 1985,
+   "1天": {
+    "高": 0.02,
+    "低": -0.01,
+    "平常": 0.0,
+    "差": 0.03,
+    "t": 0.44,
+    "前半差": 0.05,
+    "後半差": 0.02
+   },
+   "5天": {
+    "高": 0.57,
+    "低": -0.13,
+    "平常": 0.31,
+    "差": 0.7,
+    "t": 2.19,
+    "前半差": 0.95,
+    "後半差": 0.42
+   },
+   "10天": {
+    "高": 1.15,
+    "低": 0.04,
+    "平常": 0.7,
+    "差": 1.11,
+    "t": 2.32,
+    "前半差": 1.78,
+    "後半差": 0.36
+   },
+   "20天": {
+    "高": 2.14,
+    "低": 0.95,
+    "平常": 1.5,
+    "差": 1.19,
+    "t": 2.06,
+    "前半差": 1.87,
+    "後半差": 0.4
+   }
+  },
+  "自營選擇權偏多": {
+   "可用天數": 1990,
+   "1天": {
+    "高": -0.01,
+    "低": 0.01,
+    "平常": 0.0,
+    "差": -0.02,
+    "t": -0.25,
+    "前半差": -0.01,
+    "後半差": -0.03
+   },
+   "5天": {
+    "高": 0.13,
+    "低": 0.33,
+    "平常": 0.32,
+    "差": -0.2,
+    "t": -0.54,
+    "前半差": -0.37,
+    "後半差": 0.03
+   },
+   "10天": {
+    "高": 0.13,
+    "低": 0.67,
+    "平常": 0.71,
+    "差": -0.54,
+    "t": -0.8,
+    "前半差": -0.81,
+    "後半差": -0.18
+   },
+   "20天": {
+    "高": 0.97,
+    "低": 0.91,
+    "平常": 1.5,
+    "差": 0.06,
+    "t": 0.05,
+    "前半差": -0.39,
+    "後半差": 0.76
+   }
+  },
+  "自營選擇權5天轉多": {
+   "可用天數": 1985,
+   "1天": {
+    "高": -0.03,
+    "低": 0.03,
+    "平常": 0.0,
+    "差": -0.06,
+    "t": -0.78,
+    "前半差": -0.03,
+    "後半差": -0.09
+   },
+   "5天": {
+    "高": 0.07,
+    "低": 0.54,
+    "平常": 0.31,
+    "差": -0.47,
+    "t": -1.47,
+    "前半差": -0.55,
+    "後半差": -0.4
+   },
+   "10天": {
+    "高": 0.1,
+    "低": 1.13,
+    "平常": 0.7,
+    "差": -1.03,
+    "t": -1.84,
+    "前半差": -0.56,
+    "後半差": -1.49
+   },
+   "20天": {
+    "高": 1.02,
+    "低": 1.71,
+    "平常": 1.5,
+    "差": -0.69,
+    "t": -1.0,
+    "前半差": -0.39,
+    "後半差": -1.01
+   }
+  }
+ },
+ "夜盤": {
+  "相關_夜盤與開盤": 0.757,
+  "相關_夜盤與開盤後": 0.35,
+  "方向猜對開盤": 79.5,
+  "夜盤漲1%以上": {
+   "天": 195,
+   "開盤跳空": 0.94,
+   "開盤後到收盤": 0.64,
+   "開盤後上漲機率": 71.3
+  },
+  "夜盤小漲": {
+   "天": 1135,
+   "開盤跳空": 0.22,
+   "開盤後到收盤": 0.12,
+   "開盤後上漲機率": 60.2
+  },
+  "夜盤小跌": {
+   "天": 831,
+   "開盤跳空": -0.15,
+   "開盤後到收盤": -0.14,
+   "開盤後上漲機率": 43.8
+  },
+  "夜盤跌1%以上": {
+   "天": 184,
+   "開盤跳空": -0.8,
+   "開盤後到收盤": -0.77,
+   "開盤後上漲機率": 29.9
+  }
+ },
+ "結算": {
+  "結算前2天": [
+   -0.124,
+   50.8
+  ],
+  "結算前1天": [
+   0.068,
+   55.1
+  ],
+  "結算當天": [
+   0.121,
+   52.5
+  ],
+  "結算後1天": [
+   0.048,
+   48.3
+  ],
+  "結算後2天": [
+   -0.081,
+   50.8
+  ],
+  "平常": [
+   0.067,
+   55.3
+  ]
+ }
+}
