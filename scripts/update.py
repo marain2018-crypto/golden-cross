@@ -352,7 +352,9 @@ def main():
             print("融資融券更新失敗，沿用上一份:", e)
             credit = {m: old.get(m) or {} for m in ("上市", "上櫃")}
         vault.write(OUT / "mgn.json", credit)
-    extra, errs = chips(vault, is_demo, names, data, days)
+    seen = set().union(*flows.values())      # 有法人資料的日子＝真的有開盤；價格來源偶爾多出沒有開盤的日子
+    open_days = [d for d in days if d in seen or d < min(seen) or d == days[-1]] if seen else days
+    extra, errs = chips(vault, is_demo, names, data, open_days)
     study = margin.Study()
     picks = []
     rows, everything, scanned, sig, vps = [], [], 0, {}, {}
