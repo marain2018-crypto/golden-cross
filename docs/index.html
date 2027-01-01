@@ -78,8 +78,6 @@ body[data-src=x] .s2,body[data-src=s] .s1{display:none!important}
 <div id="toast" role="status" hidden></div>
 <p class="step in"><b>2</b>設定條件（不改也可以，直接看下面結果）</p>
 <div id="f">
-<div class="cc"><span class="mute">看什麼</span><span class="seg" data-k="cv"></span></div>
-<div class="cc cl"><span class="mute">顯示</span><span class="seg" data-k="cf"></span></div>
 <div id="gv"><span class="mute">看什麼</span><span class="seg" data-k="mv"></span></div>
 <div class="sm sg"><span class="mute">型態</span><span class="seg" data-k="mt"></span></div>
 <div class="sm sg"><span class="mute">訊號</span><span class="seg" data-k="mf"></span></div>
@@ -172,26 +170,200 @@ body[data-src=m][data-mv=top] main{grid-template-columns:minmax(0,1fr)}body[data
 <li>只列普通股，不含 ETF。官方約 20:30 先公布，22:30 較完整，所以這個策略晚上才更新。</li></ul></details></div>
 <div id="t50" class="sm tp"></div>
 <style>
-body[data-src=c] :is(.s1,.s2){display:none!important}body:not([data-src=c]) :is(.cc,#cp){display:none!important}body[data-src=c]:not([data-cv=list]) :is(main,.cl){display:none!important}
-body[data-src=c] #det{display:flex;flex-direction:column}body[data-src=c] :is(#top,#facts){order:-3}body[data-src=c] #cx{order:-2;margin:0 0 20px}
-#cp{padding:0 clamp(16px,3vw,40px) 16px}#cp h3{font-size:20px;margin-top:26px}#cp>p{max-width:80ch;margin:8px 0}#cp li{max-width:85ch;margin:4px 0}#cp ul{margin:6px 0;padding-left:22px}
-.ct{grid-template-columns:repeat(4,minmax(0,1fr))!important}.big2{font-size:20px;font-weight:600}
-#cfn{display:grid;gap:6px;max-width:820px}#cfn div{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:15px}#cfn i{display:block;height:20px;border-radius:0 4px 4px 0;background:#3987e5}#cfn .z{background:var(--sig)}#cfn b{text-align:right;font-weight:600}
-.tb .yes{color:var(--sig);font-weight:600}.tb .sg1{background:var(--sig);color:#2b2000;font-weight:600}.lk{border:0;background:none;cursor:pointer;font-weight:600;min-height:36px;padding:0}.lk:hover{color:var(--sky)}
-.ctg{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.ctg i{font-style:normal;font-size:13px;line-height:20px;padding:0 6px;border-radius:4px;background:var(--sig);color:#2b2000}.ctg .w{background:var(--poc);color:#240010}
-.gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.gate div{background:var(--deep);border-radius:8px;padding:10px 12px;font-size:15px;display:grid;grid-template-columns:22px 1fr;color:var(--mute)}.gate .on{background:#1d4f7a;color:var(--ink)}.gate small{grid-column:2;font-size:14px}
-.cw{background:#5a1f33;border-radius:8px;padding:8px 12px;margin:6px 0}.cg{background:#4a3d12;border-radius:8px;padding:8px 12px;margin:6px 0}
-.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}.calc label{font-size:14px;color:var(--mute)}.calc input{display:block;width:100%;height:44px;margin-top:4px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 10px;font-size:16px}.cr{font-size:17px}
-@media(max-width:700px){.ct,.calc{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gate{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#cfn div{grid-template-columns:104px minmax(0,1fr) 48px}}
-#tm2{position:relative;height:460px;margin:8px 0}#tm2 .gl{position:absolute;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tm2 button{position:absolute;border:0;border-radius:4px;padding:6px 8px;text-align:left;overflow:hidden;cursor:pointer;color:#fff;font-size:13px;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start}#tm2 button b{flex:none;font-size:16px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}#tm2 button span{white-space:nowrap}#tm2 button:hover{outline:2px solid var(--ink)}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
-.ldr{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(200px,320px);gap:4px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.ldr>span:nth-child(2){display:flex;height:16px}.ldr i{display:block;height:16px}.ldr i:first-child{background:var(--sig)}.ldr i:last-child{background:#3987e5;border-radius:0 4px 4px 0;margin-left:2px}
-.sld{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;margin:10px 0}.sld label{font-size:14px;color:var(--mute);display:block}.sld label b{float:right;color:var(--ink)}.sld input{width:100%;height:32px;accent-color:var(--sig)}.sld select{width:100%;height:44px;margin-top:4px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:0 10px;font-size:16px}
-.fun{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0}.fun div{background:var(--deep);padding:10px 12px;font-size:14px;color:var(--mute)}.fun b{display:block;font-size:26px;font-weight:600;color:var(--ink);line-height:1.2}.fun>:last-child{background:var(--sig);color:#2b2000}.fun>:last-child b{color:#2b2000}
-.tr{display:grid;grid-template-columns:170px 92px minmax(0,1fr) 48px;gap:2px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.tr small{grid-column:3;color:var(--mute);font-size:14px}.tr .bar{height:12px;border-radius:0 4px 4px 0;background:var(--deep)}.tr .bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:#5f84a5}.tr.on .bar i{background:var(--sig)}.tr>b{text-align:right}.tr .lk{justify-self:start;text-align:left}.dt{display:flex;gap:4px}.dt i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#24435f;color:#a9bfd4}.dt .y{background:var(--sig);color:#2b2000}
-@media(max-width:700px){#tm2{height:620px}.ldr{grid-template-columns:90px minmax(0,1fr)}.ldr>:last-child{grid-column:1/-1;font-size:14px;color:var(--mute)}.sld{grid-template-columns:repeat(2,minmax(0,1fr))}.fun div{padding:8px 6px;font-size:12px}.fun b{font-size:20px}.tr{grid-template-columns:minmax(0,1fr) 92px 40px}.tr .bar{grid-column:1/-1;grid-row:2}.tr small{grid-column:1/-1}}
+#s5,#s5-dt{--card:#123a5e}
+:is(#s5,#s5-dt) .z-w{max-width:1280px;margin:auto;padding:0 clamp(16px,3vw,32px)}
+:is(#s5,#s5-dt) .up{color:var(--up)}
+:is(#s5,#s5-dt) .dn{color:var(--dn)}
+:is(#s5,#s5-dt) .mute{color:var(--mute)}
+:is(#s5,#s5-dt) .z-seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+:is(#s5,#s5-dt) .z-seg button,:is(#s5,#s5-dt) .z-bt{border:1px solid var(--line);background:none;min-height:44px;padding:0 14px;border-radius:6px;font-size:15px}
+:is(#s5,#s5-dt) .z-seg button:hover,:is(#s5,#s5-dt) .z-bt:hover{background:var(--line)}
+:is(#s5,#s5-dt) .z-seg button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#06213a;font-weight:600}
+:is(#s5,#s5-dt) .z-row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+:is(#s5,#s5-dt) .z-sp{justify-content:space-between}
+:is(#s5,#s5-dt) #s5-bar{position:sticky;top:0;z-index:4;background:var(--deep);border-block:1px solid var(--line)}
+:is(#s5,#s5-dt) #s5-bar .z-w{padding-block:8px}
+:is(#s5,#s5-dt) #s5-nd{width:76px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+:is(#s5,#s5-dt) #s5-tab{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+:is(#s5,#s5-dt) #s5-tab button{border:0;border-radius:10px;background:var(--card);text-align:left;padding:12px 14px;font-size:18px;font-weight:500;line-height:1.35}
+:is(#s5,#s5-dt) #s5-tab small{display:block;font-size:13px;font-weight:400;opacity:.85}
+:is(#s5,#s5-dt) #s5-tab button:hover{background:#1a4a75}
+:is(#s5,#s5-dt) #s5-tab button[aria-selected=true]{background:#c9a2ff;color:#06213a}
+@media(max-width:800px){:is(#s5,#s5-dt) #s5-tab{grid-template-columns:1fr 1fr}
+:is(#s5,#s5-dt) #s5-bar{position:static}
+}
+:is(#s5,#s5-dt) .z-tip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+:is(#s5,#s5-dt) .z-tip button{text-align:left;border:0;border-radius:10px;background:var(--card);padding:14px 16px}
+:is(#s5,#s5-dt) .z-tip button:hover{background:#1a4a75}
+:is(#s5,#s5-dt) .z-tip b{display:block;font-size:24px;line-height:1.3}
+:is(#s5,#s5-dt) .z-tip small{font-size:14px;color:var(--mute)}
+:is(#s5,#s5-dt) .z-map{position:relative;height:560px;margin-top:12px}
+:is(#s5,#s5-dt) .z-map button{position:absolute;border:0;border-radius:4px;padding:6px 8px;color:#fff;text-align:left;overflow:hidden;line-height:1.25;display:flex;flex-direction:column}
+:is(#s5,#s5-dt) .z-map button:hover{filter:brightness(1.2)}
+:is(#s5,#s5-dt) .z-map b{font-weight:600;white-space:nowrap}
+:is(#s5,#s5-dt) .z-map i{font-style:normal;white-space:nowrap;color:var(--sig);font-size:13px}
+:is(#s5,#s5-dt) .z-lg{display:flex;align-items:center;gap:3px;font-size:14px;color:var(--mute)}
+:is(#s5,#s5-dt) .z-lg span{width:26px;height:14px;border-radius:2px}
+:is(#s5,#s5-dt) .z-lg em{font-style:normal;margin:0 6px}
+:is(#s5,#s5-dt) .z-kp{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}
+:is(#s5,#s5-dt) .z-kp div{background:var(--card);border-radius:10px;padding:12px 14px}
+:is(#s5,#s5-dt) .z-kp b{display:block;font-size:24px;line-height:1.3}
+:is(#s5,#s5-dt) .z-kp span{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){:is(#s5,#s5-dt) .z-kp{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){:is(#s5,#s5-dt) .z-tip{grid-template-columns:1fr}
+:is(#s5,#s5-dt) .z-kp{grid-template-columns:1fr 1fr}
+:is(#s5,#s5-dt) .z-map{height:640px}
+}
+:is(#s5,#s5-dt) table{width:100%;border-collapse:collapse;font-size:15px}
+:is(#s5,#s5-dt) th{font-weight:500;color:var(--mute);font-size:14px}
+:is(#s5,#s5-dt) th,:is(#s5,#s5-dt) td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+:is(#s5,#s5-dt) th:first-child,:is(#s5,#s5-dt) td:first-child,:is(#s5,#s5-dt) .z-l{text-align:left}
+:is(#s5,#s5-dt) .z-scroll{overflow-x:auto}
+:is(#s5,#s5-dt) .z-tg{display:inline-block;font-size:13px;padding:1px 8px;border-radius:5px;background:var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+:is(#s5,#s5-dt) .z-tg.y{background:var(--sig);color:#2b2000}
+:is(#s5,#s5-dt) .z-tg.r{background:#7d3644}
+:is(#s5,#s5-dt) .z-tg.b{background:#1f5fae}
+:is(#s5,#s5-dt) .z-lp{display:inline-flex;gap:3px}
+:is(#s5,#s5-dt) .z-lp i{font-style:normal;font-size:13px;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;background:var(--deep);color:#6f8aa5}
+:is(#s5,#s5-dt) .z-lp i.on{background:var(--sig);color:#2b2000;font-weight:700}
+:is(#s5,#s5-dt) .z-nm{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4f7397}
+:is(#s5,#s5-dt) .z-nm:hover{color:var(--sky)}
+:is(#s5,#s5-dt) .z-bx{display:inline-block;width:110px;height:12px;position:relative;background:var(--deep);border-radius:3px;vertical-align:-1px}
+:is(#s5,#s5-dt) .z-bx i{position:absolute;inset-block:0;border-radius:3px}
+:is(#s5,#s5-dt) #s5-q{height:44px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 12px;font-size:16px;width:200px}
+:is(#s5,#s5-dt) #s5-rs{width:100%;height:600px;display:block;margin-top:12px;touch-action:manipulation}
+:is(#s5,#s5-dt) #s5-rs g{cursor:pointer}
+:is(#s5,#s5-dt) #s5-sc{flex:1;min-width:160px;accent-color:var(--sky);height:44px}
+:is(#s5,#s5-dt) #s5-gr{display:grid;gap:3px 2px;align-items:center;font-size:14px;min-width:760px}
+:is(#s5,#s5-dt) #s5-gr button{border:0;background:none;text-align:left;padding:2px 0;min-height:26px;white-space:nowrap}
+:is(#s5,#s5-dt) #s5-gr button:hover{text-decoration:underline}
+:is(#s5,#s5-dt) #s5-gr span{height:24px;border-radius:3px}
+:is(#s5,#s5-dt) #s5-gr em{font-style:normal;text-align:right;white-space:nowrap}
+:is(#s5,#s5-dt) #s5-inf{background:var(--card);border-radius:10px;padding:12px 16px;margin-top:12px}
+:is(#s5,#s5-dt) #s5-st{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+:is(#s5,#s5-dt) #s5-cd{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:14px;}
+:is(#s5,#s5-dt) #s5-cd label.z-f{display:grid;grid-template-columns:1fr auto;font-size:15px}
+:is(#s5,#s5-dt) #s5-cd input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--sky);height:32px;margin:0}
+:is(#s5,#s5-dt) #s5-cd b{color:var(--sky)}
+:is(#s5,#s5-dt) #s5-cd .z-ck{display:flex;gap:10px;align-items:center;min-height:36px;font-size:15px}
+:is(#s5,#s5-dt) #s5-cd .z-ck input{width:20px;height:20px;accent-color:var(--sky)}
+:is(#s5,#s5-dt) .z-fn{display:grid;grid-template-columns:minmax(110px,auto) 1fr 52px;gap:6px 12px;font-size:15px;align-items:center}
+:is(#s5,#s5-dt) .z-fn i{display:block;height:16px;border-radius:3px;background:var(--sky);min-width:2px}
+:is(#s5,#s5-dt) .z-fn span:nth-child(3n){text-align:right}
+:is(#s5,#s5-dt) .z-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;align-items:start}
+:is(#s5,#s5-dt) .z-ca{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
+:is(#s5,#s5-dt) .z-ca .z-n{display:flex;justify-content:space-between;gap:8px;font-size:17px;font-weight:600}
+:is(#s5,#s5-dt) .z-ca svg{display:block;width:100%;height:84px;margin:8px 0 6px}
+:is(#s5,#s5-dt) .z-ca[data-s]{cursor:pointer}
+:is(#s5,#s5-dt) .z-ca[data-s]:hover{background:#1a4a75}
+:is(#s5,#s5-dt) .z-st{border-radius:8px;padding:8px 12px;font-size:18px;font-weight:600}
+:is(#s5,#s5-dt) .z-st small{display:block;font-size:14px;font-weight:400}
+@media(max-width:1000px){:is(#s5,#s5-dt) #s5-st{grid-template-columns:1fr}
+:is(#s5,#s5-dt) #s5-cd{position:static}
+}
+@media(max-width:800px){:is(#s5,#s5-dt) .z-g3{grid-template-columns:1fr}
+}
+:is(#s5,#s5-dt) .z-hb{display:grid;grid-template-columns:150px 1fr auto;max-width:900px;gap:10px 16px;align-items:center;margin-top:12px}
+:is(#s5,#s5-dt) .z-hb .z-z{position:relative;height:26px}
+:is(#s5,#s5-dt) .z-hb .z-z i{position:absolute;inset-block:3px;border-radius:3px}
+:is(#s5,#s5-dt) .z-hb .z-z::before{content:"";position:absolute;left:50%;inset-block:0;border-left:1px solid var(--mute)}
+:is(#s5,#s5-dt) .z-hb .z-z span{position:absolute;top:1px;white-space:nowrap;font-size:15px}
+:is(#s5,#s5-dt) .z-tw{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:1000px){:is(#s5,#s5-dt) .z-tw{grid-template-columns:1fr}
+}
+:is(#s5,#s5-dt) #s5-rc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 32px}
+:is(#s5,#s5-dt) #s5-rc>div{background:var(--card);border-radius:12px;padding:16px}
+:is(#s5,#s5-dt) #s5-rc b.z-v{display:block;font-size:34px;line-height:1.2}
+@media(max-width:800px){:is(#s5,#s5-dt) #s5-rc{grid-template-columns:1fr}
+:is(#s5,#s5-dt) .z-hb{grid-template-columns:84px 1fr auto}
+}
+:is(#s5,#s5-dt) .z-hd{padding-top:12px;padding-bottom:14px}
+:is(#s5,#s5-dt) h3{display:block;font-size:17px}
+:is(#s5,#s5-dt) .z-h2{font-size:22px;line-height:1.3}
+:is(#s5,#s5-dt) p{margin:0}
+:is(#s5,#s5-dt) .z-pn{padding:24px 0 40px}
+:is(#s5,#s5-dt) .z-in{height:44px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 12px;font-size:16px;width:180px}
+:is(#s5,#s5-dt) #s5-nd{width:76px}
+:is(#s5,#s5-dt) .z-q{font-size:15px;margin-bottom:6px}
+:is(#s5,#s5-dt) .z-say{background:var(--card);border-radius:10px;padding:12px 16px;margin:12px 0;max-width:90ch}
+:is(#s5,#s5-dt) .z-lx{background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:20px;gap:8px 16px;font-size:15px}
+:is(#s5,#s5-dt) #s5-vd{background:var(--card);border-radius:10px;padding:16px 18px;margin:12px 0;font-size:17px;max-width:none}
+:is(#s5,#s5-dt) #s5-vd>b:first-child{display:block;font-size:26px;line-height:1.3;margin-bottom:4px}
+:is(#s5,#s5-dt) #s5-cu{width:100%;height:340px;display:block;margin:16px 0}
+:is(#s5,#s5-dt) #s5-sm td:first-child{font-weight:600}
+:is(#s5,#s5-dt) #s5-c-out button{font-size:14px;padding:0 10px}
+dialog#s5-dt{width:min(1180px,97vw);max-width:none;max-height:95vh;padding:16px 20px;background:var(--bg);border:1px solid var(--line)}
+#s5-db #det{padding:16px 0 20px}
+@media(max-width:800px){dialog#s5-dt{padding:12px}
+:is(#s5,#s5-dt) #s5-cu{height:300px}
+:is(#s5,#s5-dt) .z-in{width:150px}
+}
+body:not([data-src=c]) #s5,body[data-src=c] :is(#f,#mi,#t50,#top0,#key,main,.step.in,#hero){display:none!important}
+body[data-src=c] .s2{display:none!important}
+body[data-src=c] #det{display:flex;flex-direction:column}
+body[data-src=c] :is(#top,#facts){order:-3}
+body[data-src=c] #cx{order:-2;margin:0 0 20px}
+#cx .ll{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0}
+#cx .ll div{border-radius:8px;padding:8px;text-align:center;background:var(--deep);color:#8aa3bc;font-size:14px}
+#cx .ll div.on{background:var(--sig);color:#2b2000;font-weight:600}
+#cx .ll b{display:block;font-size:20px}
+@media(max-width:800px){#cx .ll{grid-template-columns:repeat(4,1fr)}
+}
 </style>
-<div id="cp" hidden></div>
+<div id="s5"><div class="z-w"><p id="s5-wait" class="mute" style="padding:28px 0">載入中</p></div>
+<div id="s5-app" hidden>
+<div class="z-w z-row z-sp z-hd"><div><h2 style="font-size:clamp(26px,3.4vw,38px)">強勢族群</h2><p class="mute">先看錢往哪個族群去，再找條件最齊的股票。</p><p class="mute" id="s5-dd" style="font-size:14px"></p></div><div class="z-row"><input id="s5-find" class="z-in" type="search" placeholder="代號或名稱" aria-label="查詢股票"><button class="z-bt" id="s5-fb" type="button">查股票</button></div></div>
+<div id="s5-bar"><div class="z-w z-row z-sp"><div class="z-row"><span class="mute">看幾天內</span><span class="z-seg" id="s5-per"></span><label class="mute">自訂 <input id="s5-nd" class="z-in" type="number" min="1" max="60" inputmode="numeric"> 天</label></div><span id="s5-mk"></span></div></div>
+<div class="z-w"><div id="s5-tab" role="tablist" aria-label="策略五的畫面"></div>
+<div id="s5-p-map" class="z-pn" role="tabpanel">
+<div id="s5-m1"><div class="z-tip" id="s5-tip"></div>
+<div class="z-row z-sp"><h3 class="z-h2">今天族群強弱版圖</h3><div class="z-lg" id="s5-lg"></div></div>
+<div class="z-row" style="margin-top:8px"><span class="mute">顏色看</span><span class="z-seg" id="s5-cm"></span><span class="mute">格子越大，成交金額越多。金色 ★ 是裡面有幾檔您的自選股。點格子看全部股票。</span></div>
+<div class="z-map" id="s5-map"></div></div>
+<div id="s5-m2" hidden><button class="z-bt" id="s5-bk" type="button">← 回全部族群</button>
+<div class="z-row z-sp" style="margin-top:16px"><h3 class="z-h2" id="s5-gt"></h3><span id="s5-gv" class="z-tg y" style="font-size:15px;padding:4px 12px"></span></div>
+<div class="z-kp" id="s5-kp"></div><p id="s5-ld" style="margin-bottom:12px"></p>
+<div class="z-map" id="s5-smap" style="height:420px"></div>
+<div class="z-row z-sp" style="margin:28px 0 8px"><h3 class="z-h2" id="s5-lt"></h3><div class="z-row"><span class="z-seg" id="s5-so"></span><input id="s5-q" class="z-in" type="search" placeholder="找股票" aria-label="找這個族群的股票"></div></div>
+<div class="z-scroll" tabindex="0"><table><thead><tr><th>股票</th><th class="z-l">比大盤</th><th></th><th>漲跌</th><th>大量區</th><th>60／240MA</th><th class="z-l">亮燈</th><th class="z-l">標籤</th></tr></thead><tbody id="s5-tb"></tbody></table></div></div>
+</div>
+<div id="s5-p-rot" class="z-pn" role="tabpanel" hidden>
+<h3 class="z-h2">族群輪動圖</h3><p class="mute">越右邊越贏大盤，越上面代表最近越多錢進來。泡泡越大，成交金額越多。點泡泡看它走過的路。</p>
+<p class="z-say">回測提醒：2020 年底到 2026 年底，族群現在的位置，對它之後 10 到 20 天的強弱幾乎沒有預測力。這張圖適合看錢現在在哪裡，不適合單獨當買進理由。</p>
+<div class="z-row" style="margin-top:12px"><button class="z-bt" id="s5-pl" type="button" style="min-width:132px">▶︎ 播放 20 天</button><input type="range" id="s5-sc" min="0" max="20" step="1" value="20" aria-label="選擇哪一天"><b id="s5-dy" style="min-width:76px;text-align:right">今天</b></div>
+<svg id="s5-rs" role="group" aria-label="族群輪動圖，橫軸是贏大盤多少，縱軸是資金進出"></svg>
+<div id="s5-inf" class="z-row z-sp" aria-live="polite"></div>
+<div class="z-row z-sp" style="margin:36px 0 4px"><h3 class="z-h2">每天強弱排行</h3><div class="z-lg" id="s5-lg2"></div></div><p class="mute" style="margin-bottom:12px">一格是一天，最右邊是今天。由綠轉紅就是正在轉強。</p>
+<div class="z-scroll" tabindex="0"><div id="s5-gr"></div></div>
+</div>
+<div id="s5-p-stk" class="z-pn" role="tabpanel" hidden><div id="s5-st">
+<div id="s5-cd"><h3>篩選條件</h3><div class="z-seg" id="s5-ps"></div><div id="s5-sl" style="display:grid;gap:10px"></div>
+<div id="s5-ckb"></div><div id="s5-sg" style="display:grid;gap:10px" hidden></div>
+<div><p class="z-q">分價圖看幾天</p><div class="z-seg" id="s5-c-pw"></div></div><div><p class="z-q">60MA 和 240MA</p><div class="z-seg" id="s5-c-mx"></div></div>
+<div><p class="z-q">什麼時候離開名單</p><div class="z-seg" id="s5-c-out"></div><p class="mute" id="s5-oh" style="font-size:14px;margin-top:8px"></p></div></div>
+<div><div id="s5-lx"></div><div class="z-row z-sp"><h3 class="z-h2" id="s5-ct" aria-live="polite"></h3><button class="z-bt" id="s5-ex" type="button">匯出 Excel</button></div><div class="z-fn" id="s5-fn" style="margin:12px 0 20px"></div>
+<div class="z-row"><span class="mute">只看</span><span class="z-seg" id="s5-ft"></span></div><p class="mute" style="margin-top:12px;font-size:14px"><span style="color:var(--sig)">━</span> 股票　<span>┅</span> 大盤　<span style="color:#ff5c8a">■</span> 大量區（右邊橫條是分價圖，越長成交越多）　點卡片看大圖</p><div class="z-g3" id="s5-g3"></div>
+<h3 class="z-h2" style="margin:36px 0 8px">今天離開名單</h3><div class="z-scroll" tabindex="0"><table><thead><tr><th>股票</th><th class="z-l">族群</th><th class="z-l">離開原因</th><th>上榜天數</th><th>這段期間比大盤</th></tr></thead><tbody id="s5-ou"></tbody></table></div></div>
+</div></div>
+<div id="s5-p-rec" class="z-pn" role="tabpanel" hidden>
+<div id="s5-no" class="z-say" hidden></div>
+<div id="s5-yes"><h3 class="z-h2">這套條件過去準不準</h3><p id="s5-vd"></p>
+<svg id="s5-cu" role="img" aria-label="照名單買賣、含息大盤、隨便買的淨值走勢"></svg>
+<div class="z-scroll" tabindex="0"><table><thead id="s5-smh"></thead><tbody id="s5-sm"></tbody></table></div><p class="mute" id="s5-sv" style="font-size:14px;margin-top:8px"></p>
+<h3 class="z-h2" style="margin-top:36px">上榜之後，平均比大盤多漲多少</h3><p class="mute">隔天開盤買進，抱幾個交易日後收盤賣出，已扣手續費、交易稅和滑價。「一般」是同期所有成交夠大的股票。「近一年」沒有拿來挑規則。</p>
+<div class="z-scroll" tabindex="0"><table><thead><tr><th>抱多久</th><th>之前</th><th>一般</th><th>近一年</th><th>一般</th><th>次數</th></tr></thead><tbody id="s5-hh"></tbody></table></div>
+<div class="z-tw" style="margin-top:36px"><div><h3 class="z-h2">燈亮越多，之後越強嗎</h3><p class="mute">20 天後比大盤多漲多少，未扣成本。不含「法人買」。</p><div class="z-hb" id="s5-h1"></div></div><div><h3 class="z-h2">哪一盞燈真的有用</h3><p class="mute">亮燈的股票，20 天後比沒亮的多漲多少</p><div class="z-hb" id="s5-h2"></div></div></div>
+<h3 class="z-h2" style="margin-top:36px">哪個階段比較好</h3><p class="mute">名單上的股票，20 天後比大盤多漲多少，未扣成本</p><div class="z-hb" id="s5-hb"></div></div>
+<div id="s5-wy"><h3 class="z-h2" style="margin-top:36px">換個做法會比較好嗎</h3><p class="mute">都是看 20 天、從同一天開始，扣成本。</p><div class="z-scroll" tabindex="0"><table><thead><tr><th>做法</th><th>全期</th><th>近一年</th><th>最大跌幅</th><th>平均抱</th></tr></thead><tbody id="s5-wt"></tbody></table></div></div>
+<h3 class="z-h2" style="margin-top:36px">近 80 天，用您現在的條件重算</h3><p class="mute">改條件會跟著變。隔天開盤買進，扣成本，和含息大盤比。期間短，只當參考。</p><div id="s5-rc"></div><p id="s5-rr" class="z-say"></p>
+<h3 class="z-h2" style="margin:28px 0 8px">最近的上榜紀錄</h3><div class="z-scroll" tabindex="0"><table><thead><tr><th>上榜日</th><th class="z-l">股票</th><th class="z-l">族群</th><th>5 天後</th><th>10 天後</th><th>20 天後</th><th class="z-l">現況</th></tr></thead><tbody id="s5-rl"></tbody></table></div>
+<p class="mute" style="font-size:14px;margin-top:16px">回測的限制：只含現在還在交易的股票，沒有已下市的；族群用現在的分類；鎖漲停買不到的有排除，但沒有考慮大量買進會推高價格。實際結果通常會比回測差。</p>
+</div>
+</div></div>
+</div>
+<dialog id="s5-dt" aria-label="個股圖表"><div class="z-row z-sp"><div class="z-row"><span class="mute">分價圖看幾天</span><span class="z-seg" id="s5-dw"></span></div><button class="z-bt" id="s5-dx" type="button">關閉</button></div><div id="s5-db"></div></dialog>
+
 <style>
 body:not([data-src=o]) #op,body[data-src=o] :is(#f,#mi,#t50,#cp,#top0,#key,main,.step.in,#hero){display:none!important}
 #op{padding:4px clamp(16px,3vw,40px) 40px}
@@ -263,7 +435,7 @@ body:not([data-src=o]) #op,body[data-src=o] :is(#f,#mi,#t50,#cp,#top0,#key,main,
 <footer><p>黃金交叉：前一日 60MA ≤ 240MA，當日 60MA > 240MA，且至今仍在上方。KD 為 (9,3,3)，MACD 為 (12,26,9)，柱狀體為 DIF − MACD。週、月 KD 含尚未結束的當期。</p>
 <p>分價圖是把每日成交量平均攤在當天高低價之間的估算，最大量區會和看盤軟體的逐筆分價略有差異。「站上」指收盤價高於最大量區上緣。</p>
 <p>飆股六：六跡象成立 3 項以上。統合：長期 DIF 向上、防爆指標向上、威廉指標 > −20、飆股六，4 項都成立為全滿，3 項為半高。兩欄都亮：飆股六成立，而且統合半高或全滿。三條件：長期 DIF 向上、防爆指標向上、威廉指標 > −20。四指標：MACD 四箭頭向上、防爆指標向上、威廉指標 > −20、六跡象成立 3 項以上。自選股只存在這台裝置的瀏覽器裡。</p>
-<p>策略五的大盤指數來自 FinMind，族群與股本來自證交所與櫃買中心，報酬用還原股價計算。</p>
+<p>策略五的大盤指數來自 FinMind，族群、處置股與注意股來自證交所與櫃買中心，報酬用還原股價計算。回測只含現在還在交易的股票，沒有已下市股票，結果會偏樂觀。</p>
 <p>融資融券資料來自證交所與櫃買中心，單位為張。券資比為融券餘額除以融資餘額。</p>
 <p>三大法人資料來自證交所與櫃買中心，單位為張。外資含外資自營商，自營商含自行買賣與避險。</p>
 <p>策略三的選擇權、期貨與法人期貨資料來自期交所盤後公布，經 FinMind 整理；加權指數來自 Yahoo Finance。</p><p id="adj"></p><p>資料可能有誤或延遲。本頁只列出符合技術條件的股票，不是買賣建議。</p></footer>
@@ -277,10 +449,10 @@ const dec=async(b,k)=>b.enc?JSON.parse(new TextDecoder().decode(await crypto.sub
 const NS='http://www.w3.org/2000/svg';
 const css=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
 const C=Object.fromEntries(['up','dn','fast','slow','poc','sig','line','ink','mute','sky'].map(k=>[k,css(k)]));
-const OPT={cv:[['list','今日名單'],['map','資金熱度'],['grp','族群輪動'],['tune','調門檻'],['trk','追蹤與失效'],['chk','有效性驗證']],cf:[['in','今日名單'],['all','全部過關']],mv:[['sig','異常攀升'],['top','前 50 名排行']],mt:[['0','全部異常'],['1','突然跳升'],['2','連續攀升']],mf:[['all','全部持續中'],['1','最新日新出現'],['3','3 日內'],['5','5 日內']],mx:[['0','不限'],['2','2 倍'],['3','3 倍'],['5','5 倍']],ms:[['50','50 張'],['200','200 張'],['500','500 張']],mo:[['1','排除（融券未滿 50 張）'],['0','全部列入']],src:[['x','策略一　均線交叉','60MA 剛穿越 240MA 的股票'],['s','策略二　飆股訊號','DIF、防爆、威廉、六跡象'],['o','策略三　台指選擇權','壓力支撐、法人期貨、策略試算'],['m','策略四　券資比','異常攀升、前 50 名排行'],['c','策略五　籌碼選股','大盤、族群、個股、籌碼四關'],['all','全部股票','查任何一檔的狀態'],['w1','自選股 1'],['w2','自選股 2'],['w3','自選股 3']],mode:[['d','兩欄都亮'],['f','兩欄全滿'],['a','三條件'],['b','四指標']],fresh:[['all','全部持續中'],['1','最新日新出現'],['5','5 日內新出現']],bo:[['all','不限'],['1','同時符合另一策略']],ins:[['all','不限'],['0','外資'],['1','投信'],['2','自營商'],['3','三者都買']],ip:[['1','最新日'],['5','近 5 日合計']],zoom:[[60,'3 月'],[120,'6 月'],[240,'1 年']],ago:[[0,'最新日'],[2,'3 日內'],[4,'5 日內'],[9,'10 日內'],[19,'20 日內']],pos:[['all','不限'],['1','已站上'],['0','在量區內'],['-1','未站上']],win:[['60','60 日'],['120','120 日'],['240','240 日']],mkt:[['all','全部'],['上市','上市'],['上櫃','上櫃']]};
+const OPT={mv:[['sig','異常攀升'],['top','前 50 名排行']],mt:[['0','全部異常'],['1','突然跳升'],['2','連續攀升']],mf:[['all','全部持續中'],['1','最新日新出現'],['3','3 日內'],['5','5 日內']],mx:[['0','不限'],['2','2 倍'],['3','3 倍'],['5','5 倍']],ms:[['50','50 張'],['200','200 張'],['500','500 張']],mo:[['1','排除（融券未滿 50 張）'],['0','全部列入']],src:[['x','策略一　均線交叉','60MA 剛穿越 240MA 的股票'],['s','策略二　飆股訊號','DIF、防爆、威廉、六跡象'],['o','策略三　台指選擇權','壓力支撐、法人期貨、策略試算'],['m','策略四　券資比','異常攀升、前 50 名排行'],['c','策略五　強勢族群','熱力圖、輪動、七盞燈'],['all','全部股票','查任何一檔的狀態'],['w1','自選股 1'],['w2','自選股 2'],['w3','自選股 3']],mode:[['d','兩欄都亮'],['f','兩欄全滿'],['a','三條件'],['b','四指標']],fresh:[['all','全部持續中'],['1','最新日新出現'],['5','5 日內新出現']],bo:[['all','不限'],['1','同時符合另一策略']],ins:[['all','不限'],['0','外資'],['1','投信'],['2','自營商'],['3','三者都買']],ip:[['1','最新日'],['5','近 5 日合計']],zoom:[[60,'3 月'],[120,'6 月'],[240,'1 年']],ago:[[0,'最新日'],[2,'3 日內'],[4,'5 日內'],[9,'10 日內'],[19,'20 日內']],pos:[['all','不限'],['1','已站上'],['0','在量區內'],['-1','未站上']],win:[['60','60 日'],['120','120 日'],['240','240 日']],mkt:[['all','全部'],['上市','上市'],['上櫃','上櫃']]};
 let CUR=[],MP=[],PG=0,ALL=null,W={1:[],2:[],3:[]};
 try{const w=JSON.parse(localStorage.getItem('gc-watch')||'{}');for(const k in W)if(Array.isArray(w[k]))W[k]=w[k].filter(c=>typeof c==='string')}catch(e){}
-let S={cv:'list',cf:'in',mv:'sig',mt:'0',mf:'all',mx:'0',ms:'50',mo:'1',src:'x',bo:'all',ins:'all',ip:'1',mode:'d',fresh:'all',zoom:240,ago:4,pos:'all',win:'120',mkt:'all'},D=null,cur=null,J=null,hov=null,token=0;
+let S={mv:'sig',mt:'0',mf:'all',mx:'0',ms:'50',mo:'1',src:'x',bo:'all',ins:'all',ip:'1',mode:'d',fresh:'all',zoom:240,ago:4,pos:'all',win:'120',mkt:'all'},D=null,cur=null,J=null,hov=null,token=0;
 document.body.dataset.src=S.src;
 try{const s=JSON.parse(localStorage.getItem('gc-filter')||'{}');for(const k in OPT)if(OPT[k].some(o=>o[0]===s[k]))S[k]=s[k]}catch(e){}
 const POS={1:'已站上最大量區',0:'在最大量區內','-1':'未站上最大量區'};
@@ -292,16 +464,16 @@ const agoT=a=>a==null?'近 20 日無交叉':a?`${a} 個交易日前交叉`:'最�
 function segs(){document.querySelectorAll('.seg[data-k]').forEach(g=>{const k=g.dataset.k;g.replaceChildren(...OPT[k].map(([v,t])=>{const b=el('button','',t);b.type='button';b.dataset.v=v;b.setAttribute('aria-pressed',S[k]===v);b.onclick=()=>{S[k]=v;if(k==='src'){$('q').value='';if(v[0]==='w')$('grp').value=v[1]}try{localStorage.setItem('gc-filter',JSON.stringify(S))}catch(e){}[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));list();if(cur){lamps();cDraw()}facts();draw()};return b}))});tabs()}
 function tabs(){document.querySelectorAll('[data-k=src] button').forEach((b,i)=>{const [v,t,d]=OPT.src[i];b.replaceChildren(t,el('small','',v[0]==='w'?W[v[1]].length+' 檔':d))})}
 function list(){
- document.body.dataset.src=S.src;document.body.dataset.mv=S.src==='m'?S.mv:'';document.body.dataset.cv=S.src==='c'?S.cv:'';if(!D)return;if(S.src==='o')return opt();['fi','fp','fv','fm'].forEach(i=>$(i).hidden=S.src[0]==='w'||S.src==='c');$('fb').hidden=S.src!=='x'&&S.src!=='s';$('wbk').hidden=S.src[0]!=='w';$('fa').hidden=S.src!=='x';$('fs').hidden=$('fr').hidden=S.src!=='s';$('gv').hidden=S.src!=='m';$('fw2').hidden=S.src==='m'||S.src==='c'&&S.cv!=='list';$('ttl').textContent={s:'飆股訊號',x:'60MA 剛穿越 240MA',all:'全部股票',c:{list:'籌碼選股名單',map:'資金熱度圖',grp:'族群輪動與排行',tune:'四關篩選，自己調門檻',trk:'追蹤與失效',chk:'有效性驗證'}[S.cv],m:S.mv==='top'?'券資比前 50 名':'券資比異常攀升'}[S.src]||'自選股 '+S.src[1];if(!ALL)return loadAll();if(S.src==='c'&&!CP)return cLoad();const q=$('q').value.trim().toLowerCase();
- const w=S.src[0]==='w'?W[S.src[1]]:null,base=S.src==='c'?cList():S.src==='m'?mgList():S.src==='s'?ALL.filter(s=>{const n=s['s'+S.mode];return n>0&&(S.fresh==='all'||n<=+S.fresh)}):S.src==='x'?ALL.filter(s=>s.ago!=null).sort((a,b)=>a.ago-b.ago||b.lots-a.lots):w?w.map(c=>ALL.find(s=>s.code===c)).filter(Boolean):ALL;
+ document.body.dataset.src=S.src;document.body.dataset.mv=S.src==='m'?S.mv:'';if(!D)return;if(S.src==='o')return opt();if(S.src==='c')return S5.view();['fi','fp','fv','fm'].forEach(i=>$(i).hidden=S.src[0]==='w');$('fb').hidden=S.src!=='x'&&S.src!=='s';$('wbk').hidden=S.src[0]!=='w';$('fa').hidden=S.src!=='x';$('fs').hidden=$('fr').hidden=S.src!=='s';$('gv').hidden=S.src!=='m';$('fw2').hidden=S.src==='m';$('ttl').textContent={s:'飆股訊號',x:'60MA 剛穿越 240MA',all:'全部股票',m:S.mv==='top'?'券資比前 50 名':'券資比異常攀升'}[S.src]||'自選股 '+S.src[1];if(!ALL)return loadAll();const q=$('q').value.trim().toLowerCase();
+ const w=S.src[0]==='w'?W[S.src[1]]:null,base=S.src==='m'?mgList():S.src==='s'?ALL.filter(s=>{const n=s['s'+S.mode];return n>0&&(S.fresh==='all'||n<=+S.fresh)}):S.src==='x'?ALL.filter(s=>s.ago!=null).sort((a,b)=>a.ago-b.ago||b.lots-a.lots):w?w.map(c=>ALL.find(s=>s.code===c)).filter(Boolean):ALL;
  const io=s=>{if(S.ins==='all')return true;const a=s.ins&&(S.ip==='5'?s.ins.s:s.ins.n);return!!a&&(S.ins==='3'?a.every(v=>v>0):a[+S.ins]>0)};
- const L=q?ALL.filter(s=>(s.code+s.name).toLowerCase().includes(q)):w||S.src==='m'||S.src==='c'?base:base.filter(s=>io(s)&&(S.bo==='all'||S.src==='all'||(S.src==='x'?s['s'+S.mode]>0:s.ago!=null&&s.ago<=S.ago))&&(S.src!=='x'||s.ago<=S.ago)&&(S.pos==='all'||String(s.vp[S.win])===S.pos)&&(S.mkt==='all'||s.market===S.mkt)&&(!q||(s.code+s.name).toLowerCase().includes(q)));
- if(!q&&!w&&S.src!=='m'&&S.src!=='c'&&S.ins!=='all'){const v=s=>{const a=S.ip==='5'?s.ins.s:s.ins.n;return S.ins==='3'?a[0]+a[1]+a[2]:a[+S.ins]};L.sort((a,b)=>v(b)-v(a))}
- CUR=L;map();if(S.src==='m')mgHead(L);if(S.src==='c')cHead();$('n').textContent=L.length;$('nu').textContent=q?'檔（搜尋全部股票）':'檔符合';
+ const L=q?ALL.filter(s=>(s.code+s.name).toLowerCase().includes(q)):w||S.src==='m'?base:base.filter(s=>io(s)&&(S.bo==='all'||S.src==='all'||(S.src==='x'?s['s'+S.mode]>0:s.ago!=null&&s.ago<=S.ago))&&(S.src!=='x'||s.ago<=S.ago)&&(S.pos==='all'||String(s.vp[S.win])===S.pos)&&(S.mkt==='all'||s.market===S.mkt)&&(!q||(s.code+s.name).toLowerCase().includes(q)));
+ if(!q&&!w&&S.src!=='m'&&S.ins!=='all'){const v=s=>{const a=S.ip==='5'?s.ins.s:s.ins.n;return S.ins==='3'?a[0]+a[1]+a[2]:a[+S.ins]};L.sort((a,b)=>v(b)-v(a))}
+ CUR=L;map();if(S.src==='m')mgHead(L);$('n').textContent=L.length;$('nu').textContent=q?'檔（搜尋全部股票）':'檔符合';
  $('list').replaceChildren(...L.slice(0,200).map(s=>{const r=el('div','rw'),st=el('button','star');st.type='button';st.dataset.s=s.code;st.onclick=()=>toggle(s);const b=el('button','row');b.type='button';b.dataset.c=s.code;
-  b.append(el('b','',`${s.code} ${s.name}`),el('span',cl(s.chg),`${nf(s.close)} ${sg(s.chg)}`),el('small','',S.src==='c'?cT(s):S.src==='m'?mgT(s):S.src==='x'?agoT(s.ago):sT(s)),S.src==='c'?cRight(s):S.src==='m'?spark(s):S.ins!=='all'&&!w&&s.ins?el('small','',it3(s)):flow(s));
+  b.append(el('b','',`${s.code} ${s.name}`),el('span',cl(s.chg),`${nf(s.close)} ${sg(s.chg)}`),el('small','',S.src==='m'?mgT(s):S.src==='x'?agoT(s.ago):sT(s)),S.src==='m'?spark(s):S.ins!=='all'&&!w&&s.ins?el('small','',it3(s)):flow(s));
   b.onclick=()=>{open(s);if(innerWidth<=900)$('det').scrollIntoView()};r.append(b,st);return r}));stars();
- $('empty').hidden=L.length>0&&L.length<=200;$('empty').textContent=L.length>200?'只顯示前 200 檔，請輸入代號或名稱搜尋。':w&&!w.length&&!q?'這個自選股清單還是空的。在上方搜尋框輸入代號，再按股票旁邊的星號就能加入。':q?'全部股票裡找不到這個代號或名稱。':S.src==='c'?(CE?'目前沒有名單。':CP.fresh?'今天沒有股票通過四關。這代表條件不足，不需要硬找標的。':'法人資料還沒公布，名單先留空。'):S.src==='m'?(ALL.some(s=>s.mg)?'目前沒有符合條件的股票。可以把訊號改成「全部持續中」，或把倍數改成「不限」。':'券資比資料還沒取得，請等晚上的更新完成後再看。'):S.src!=='x'?'沒有符合的股票。':'沒有符合的股票。可以把天數放寬，或把最大量區條件改成「不限」。';
+ $('empty').hidden=L.length>0&&L.length<=200;$('empty').textContent=L.length>200?'只顯示前 200 檔，請輸入代號或名稱搜尋。':w&&!w.length&&!q?'這個自選股清單還是空的。在上方搜尋框輸入代號，再按股票旁邊的星號就能加入。':q?'全部股票裡找不到這個代號或名稱。':S.src==='m'?(ALL.some(s=>s.mg)?'目前沒有符合條件的股票。可以把訊號改成「全部持續中」，或把倍數改成「不限」。':'券資比資料還沒取得，請等晚上的更新完成後再看。'):S.src!=='x'?'沒有符合的股票。':'沒有符合的股票。可以把天數放寬，或把最大量區條件改成「不限」。';
  mark();if(L.length&&!L.includes(cur))open(L[0]);if(!L.length){cur=J=null;token++;$('det').hidden=true}
 }
 function map(){const s=$('map'),W=s.clientWidth,H=240;s.replaceChildren();MP=[];if(!W||!ALL)return;
@@ -319,8 +491,8 @@ function dlg(){const P=40,n=Math.max(1,Math.ceil(CUR.length/P));PG=Math.min(PG,n
  const A=[];if(n>1)for(let i=0;i<n;i++){const b=el('button','',i+1);b.setAttribute('aria-current',i===PG);b.onclick=()=>{PG=i;dlg()};A.push(b)}
  const x=el('button','go','匯出 Excel');x.onclick=csv;const c=el('button','','關閉');c.onclick=()=>$('dlg').close();$('da').replaceChildren(...A,x,c)}
 let DL=null;try{if(self.claude?.use)claude.use('downloads').then(d=>DL=d,()=>{})}catch(e){}
-function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['代號','名稱','市場','收盤','漲跌%','兩欄都亮連續日數','兩欄全滿連續日數','三條件連續日數','四指標連續日數','六跡象','防爆指標','威廉指標','黃金交叉日','20日均量(張)','法人日期','外資買賣超(張)','投信買賣超(張)','自營商買賣超(張)','外資近5日(張)','投信近5日(張)','自營商近5日(張)','券資比日期','券資比%','平常值%','倍數','融券餘額(張)','融資餘額(張)','族群','RS分數','籌碼選股總分'];
- const t='\ufeff'+[H,...CUR.map(s=>[s.code,s.name,s.market,s.close,s.chg,s.sd,s.sf,s.sa,s.sb,s.cnt,s.adx,s.wr,s.cross,s.lots,...(s.ins?[s.ins.d,...s.ins.n,...s.ins.s]:Array(7).fill('')),...(s.mg?[s.mg.d,s.mg.r,s.mg.b,s.mg.x,s.mg.s,s.mg.m]:Array(6).fill('')),...(s.cs?[s.cs.g,s.cs.rs[0],s.cs.sc]:['','',''])])].map(r=>r.map(q).join(',')).join('\r\n');
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',H=['代號','名稱','市場','收盤','漲跌%','兩欄都亮連續日數','兩欄全滿連續日數','三條件連續日數','四指標連續日數','六跡象','防爆指標','威廉指標','黃金交叉日','20日均量(張)','法人日期','外資買賣超(張)','投信買賣超(張)','自營商買賣超(張)','外資近5日(張)','投信近5日(張)','自營商近5日(張)','券資比日期','券資比%','平常值%','倍數','融券餘額(張)','融資餘額(張)','族群','亮燈數','策略五上榜天數'];
+ const t='\ufeff'+[H,...CUR.map(s=>[s.code,s.name,s.market,s.close,s.chg,s.sd,s.sf,s.sa,s.sb,s.cnt,s.adx,s.wr,s.cross,s.lots,...(s.ins?[s.ins.d,...s.ins.n,...s.ins.s]:Array(7).fill('')),...(s.mg?[s.mg.d,s.mg.r,s.mg.b,s.mg.x,s.mg.s,s.mg.m]:Array(6).fill('')),...(s.cs?[s.cs.g,s.cs.l.reduce((a,b)=>a+b,0),s.cs.d||'']:['','',''])])].map(r=>r.map(q).join(',')).join('\r\n');
  const fn=`stock-list-${D.date}.csv`;if(DL){DL.save({filename:fn,data:t}).then(()=>toast('已匯出 '+CUR.length+' 檔'),e=>toast(e&&e.code==='declined'?'已取消匯出':'匯出失敗，請稍後再試'));return}
  const a=el('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=fn;document.body.append(a);a.click();a.remove();toast('已匯出 '+CUR.length+' 檔');setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('open').onclick=()=>{PG=0;dlg();$('dlg').showModal()};
@@ -328,7 +500,7 @@ const MG=b=>[1,2,4,16].filter(m=>b&m).length;
 function lamps(){const b=cur.bits,L=[[b&1,'長期 DIF',b&1?'向上':'未向上'],[b&2,'防爆指標',b&2?'向上':'未向上'],[b&4,'威廉指標',nf(cur.wr,1)],[b&16,'飆股六',cur.cnt+' / 6']];
  const h=cur['s'+S.mode]>0,mg=MG(b);$('lamps').replaceChildren(...[...L,[h,'統合 '+mg+' / 4',h?'符合篩選':'未符合']].map(([o,t,v],i)=>{const d=el('div',i===4&&h?'hit':o?'on':'',t);d.append(el('b','',v));return d}))}
 async function loadAll(){$('list').replaceChildren();$('empty').hidden=false;$('empty').textContent='載入全部股票中';
- try{const r=await fetch('data/all.json',{cache:'no-cache'});if(!r.ok)throw 0;ALL=await dec(await r.json(),KEY);list()}catch(e){$('empty').textContent='全部股票的資料還沒準備好，請等下一次更新完成後再試。'}}
+ try{const r=await fetch('data/all.json',{cache:'no-cache'});if(!r.ok)throw 0;ALL=await dec(await r.json(),KEY);list()}catch(e){if(S.src==='c')S5.fail('全部股票的資料還沒準備好，請等下一次更新完成後再試。');$('empty').textContent='全部股票的資料還沒準備好，請等下一次更新完成後再試。'}}
 const flow=s=>{const f=el('span','fl');if(s.ins)['外','投','自'].forEach((t,k)=>{const v=s.ins.n[k],i=el('i',v>0?'buy':v<0?'sell':'',t);i.title=NM[k]+' '+pm(v)+' 張';f.append(i)});return f};
 const tile=(c,t,v)=>{const d=el('div',c,t);d.append(el('b','',v));return d};
 function tiles(){const v=J.vp[S.win],a=cur.ins;
@@ -355,7 +527,7 @@ function mark(){document.querySelectorAll('.row').forEach(b=>b.setAttribute('ari
 async function open(s){cur=s;J=null;hov=null;const t=++token;mark();map();lamps();$('det').hidden=false;cDraw();$('nm').textContent=`${s.code} ${s.name}`;$('px').textContent=`${nf(s.close)}  ${sg(s.chg)}`;$('px').className=cl(s.chg);draw();facts();addBtn();
  try{const r=await fetch(`data/stocks/${encodeURIComponent(s.file||s.code)}.json`);if(!r.ok)throw 0;const j=await dec(await r.json(),KEY);if(t!==token)return;J=j;facts();draw()}catch(e){if(t===token)$('facts').textContent='這檔的圖表資料載入失敗，請再點一次。'}}
 function facts(){if(!cur||!J){['facts','t1','ti'].forEach(i=>$(i).replaceChildren());return}tiles();const v=J.vp[S.win];
- $('facts').replaceChildren(...[S.src==='c'?cT(cur):S.src==='m'?mgT(cur):sT(cur),cur.cross?`${cur.cross} 黃金交叉`:'近 20 日無黃金交叉',v?`${POS[v.pos]}（${nf(v.a)}～${nf(v.b)}）`:'無分價資料',`20 日均量 ${nf(cur.lots,0)} 張`,cur.ins?`法人 ${cur.ins.d}：`+NM.map((t,k)=>t+' '+pm(cur.ins.n[k])).join('、')+' 張':'尚無法人資料',cur.market].map(x=>el('span','',x)))}
+ $('facts').replaceChildren(...[S.src==='c'?S5.text(cur):S.src==='m'?mgT(cur):sT(cur),cur.cross?`${cur.cross} 黃金交叉`:'近 20 日無黃金交叉',v?`${POS[v.pos]}（${nf(v.a)}～${nf(v.b)}）`:'無分價資料',`20 日均量 ${nf(cur.lots,0)} 張`,cur.ins?`法人 ${cur.ins.d}：`+NM.map((t,k)=>t+' '+pm(cur.ins.n[k])).join('、')+' 張':'尚無法人資料',cur.market].map(x=>el('span','',x)))}
 const mk=(s,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;s.append(e);return e};
 const AX=58;
 function frame(id,lo,hi,ticks,fmt,right=0){const s=$(id),W=s.clientWidth||600,H=+s.getAttribute('height');s.replaceChildren();const y=v=>8+(hi-v)/((hi-lo)||1)*(H-32);
@@ -371,7 +543,8 @@ function hook(f,n,x,cb){const l=mk(f.s,'line',{y1:4,y2:f.H-22,stroke:C.ink,'stro
  return i=>{l.setAttribute('visibility',i==null?'hidden':'visible');if(i!=null){l.setAttribute('x1',x(i));l.setAttribute('x2',x(i))}}}
 function kdChart(id,o,right,cb){const f=frame(id,0,100,[20,50,80],String,right),n=o.t.length,x=i=>(i+.5)*f.w/n;path(f,o.d,x,C.slow);path(f,o.k,x,C.fast);xlab(f,o.t,x);
  const read=i=>{const j=i??n-1;key('r-'+id,o.t[j],[[C.fast,'K '+nf(o.k[j],1)],[C.slow,'D '+nf(o.d[j],1)]])};let mv;const own=i=>{mv(i);read(i)};mv=hook(f,n,x,cb||own);read(null);return own}
-function draw(){
+function draw(){if(!$('det').offsetParent)return;      // 圖表區沒有顯示時不畫
+
  if(!J){['p','v','i0','i1','i2','hs','fd','fx','fw','b6','bm','m','kd','kw','km','mr','mb','mm'].forEach(i=>{$(i).replaceChildren();$('r-'+i).textContent=''});$('six').replaceChildren();$('it').replaceChildren();$('r-in').textContent='';$('mt').replaceChildren();$('t4').replaceChildren();$('mgw').textContent='';return}
  const d=Object.fromEntries(Object.entries(J.d).map(([k,a])=>[k,a.slice(-S.zoom)])),n=d.t.length,vp=J.vp[S.win],W=$('p').clientWidth,R=Math.round(Math.min(170,(W-AX)*.22));
  const all=[...d.h,...d.l,...d.f,...d.s,...(vp?[vp.lo,vp.lo+vp.step*vp.vol.length]:[])].filter(v=>v!=null),lo=Math.min(...all),hi=Math.max(...all);
@@ -551,102 +724,157 @@ function clock(){const t=TW(),day=864e5;$('tnow').textContent=`${t.getUTCFullYea
  $('tmd').textContent='各項資料日期：'+Object.entries(D.dates||{}).map(([k,v])=>k+' '+(v?v.slice(5).replace('-','/'):'尚無')).join('、')}
 (function tick(){clock();setTimeout(tick,1003-Date.now()%1000)})();
 
-// ---------- 策略五 籌碼選股 ----------
-let CP=null,CE='';
-const CT={突破:['強勢突破','股價與 RS 線同創 60 日新高，量達 20 日均量 1.5 倍','收盤跌回突破價之下','5–10 日'],拉回:['拉回承接','20 日與 60 日都贏大盤，量縮回到 20 日線附近，法人未轉賣','跌破 20 日線且法人連賣 3 日','10–20 日'],認養:['法人認養','投信連買 5 日以上，買超占成交量上升，股價尚未大漲','投信連賣 3 日，或 20 日內沒有表現','20–40 日'],補漲:['族群補漲','龍頭已創高、族群過半上漲，RS 上升中的第二、三名','龍頭轉弱，或族群成交占比跌回均值','3–8 日']};
-const pt=(v,d=2)=>v==null?'無':(v>0?'+':'')+nf(v,d);
-async function cLoad(){$('list').replaceChildren();$('empty').hidden=false;$('empty').textContent='載入籌碼選股資料中';$('det').hidden=true;$('cp').hidden=true;$('n').textContent='';$('nu').textContent='';
- try{const r=await fetch('data/chip.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await dec(await r.json(),KEY);CP=j;CE=j.fail||''}catch(e){CP={};CE='籌碼選股資料還沒準備好，請等下一次更新完成後再看。其他策略不受影響。'}if(S.src==='c')list()}
-const cMap=()=>new Map((CP&&CP.cand||[]).map(a=>[a.code,a]));
-const cList=()=>(CP.cand||[]).filter(a=>S.cf==='all'||a.in).map(a=>ALL.find(s=>s.code===a.code)).filter(Boolean);
-const cT=s=>{const a=cMap().get(s.code);return a?`總分 ${nf(a.score,1)}，${a.grp}`+(a.in?'':'（候補）'):s.cs?`RS ${s.cs.rs[0]}，${s.cs.g}`:'沒有族群資料'};
-function cRight(s){const a=cMap().get(s.code),f=el('span','ctg');if(a){a.tags.forEach(t=>f.append(el('i','',CT[t][0])));if(a.warn.length)f.append(el('i','w','⚠ '+a.warn.length))}return f.childNodes.length?f:flow(s)}
-const TB=(h,R)=>{const w=el('div','tb'),t=el('table'),r=el('tr');h.forEach(x=>r.append(el('th','',x)));t.append(r);R.forEach(q=>{const u=el('tr');q.forEach(c=>u.append(c instanceof Node?c:Array.isArray(c)?el('td',c[0],c[1]):el('td','',c)));t.append(u)});w.append(t);w.tabIndex=0;return w};
-const H=(t,p)=>{const d=el('div');d.append(el('h3','',t));if(p)d.append(el('p','hint',p));return d};
-function cHead(){const b=$('cp');b.hidden=false;if(CE){b.replaceChildren(el('p','',CE));return}
- const o=CP,st=o.state,go=c=>()=>{const s=ALL.find(x=>x.code===c);if(s){S.cv='list';sync('cv');list();open(s);$('det').scrollIntoView()}},lk=(c,n)=>{const d=el('td'),k=el('button','lk',c+' '+n);k.type='button';k.dataset.c=c;k.onclick=go(c);d.append(k);return d};
- const old=o.date!==D.date,ti=el('div','tiles ct');ti.append(tile(st==='偏多'?'buy':st==='保守'?'sell':'on','大盤狀態',st),tile(o.above?'on':'',`加權指數 ${nf(o.ix,0)}`,o.above?'在 20 日線之上':'在 20 日線之下'),tile(o.adv>50?'on':'','上漲家數',nf(o.adv,0)+'%'),tile(o.stage==='完整'?'on':'hit','資料階段',o.stage));
- const say=el('p','',{偏多:`大盤偏多，名單最多 ${o.max} 檔，四種策略都可使用。`,中性:`大盤中性，名單最多 ${o.max} 檔，不使用「強勢突破」和「族群補漲」。`,保守:`大盤保守，名單最多 ${o.max} 檔，只觀察，不啟用任何策略。`}[st]+(old?`資料日期是 ${o.date}，和股價日期不同。`:'')+(!o.fresh?'今天的法人資料還沒公布，無法判定族群與籌碼，名單先留空，不沿用前一天。':!o.credit?'今天的融資融券還沒公布，「籌碼轉差」警示要等晚上更新。':''));
- const A=[ti,say];
- if(S.cv==='list'){const m=Math.max(1,o.funnel[0][1]),f=el('div');f.id='cfn';o.funnel.forEach(([t,n],i)=>{const r=el('div');r.append(el('span','',t),(()=>{const q=el('i');q.style.width=Math.max(.6,Math.sqrt(n/m)*100)+'%';if(i===4)q.className='z';return q})(),el('b','',nf(n,0)));f.append(r)});A.push(H('四個關卡過濾結果','依序檢查，任何一關沒過就不列入名單。'),f);
-  if(o.rep.length||o.out.length){const u=el('ul');o.rep.forEach(t=>u.append(el('li','',t)));o.out.forEach(q=>u.append(el('li','',`移出名單：${q.code} ${q.name}（${q.why}）`)));A.push(H('盤後重點','由規則自動整理，不是 AI 撰寫。'),u)}
-  A.push(H('名單和個股檢查','點股票可看四關檢查、評分、失效條件和股數試算。'))}
- if(S.cv==='map')cMapV(A);if(S.cv==='tune')cTune(A);
- if(S.cv==='grp'){A.push(H('族群輪動圖','先找「轉強」，再等它變「領先」。圓點是今天的位置。'),rotBox());A.push(H('族群轉強排行','三項符合兩項才算轉強：成交占比高於 20 日平均、法人合計買超、過半個股上漲。依證交所與櫃買中心的產業別分類。'),TB(['族群','判定','成交占比','20 日平均','法人買超','上漲比例','資金龍頭占比','市值龍頭','資金龍頭','股價龍頭'],o.groups.map(g=>[g.g+`（${g.n}）`,[g.ok?'sg1':'mute',g.single?'單一個股行情':g.ok?'轉強':'未轉強'],[g.c[0]?'yes':'',nf(g.share)+'%'],nf(g.avg)+'%',[g.c[1]?'yes':cl(g.net),g.net==null?'未公布':pt(g.net)+' 億'],[g.c[2]?'yes':'',nf(g.up,0)+'%'],nf(g.top,0)+'%',g.cap||'無',g.amt||'無',g.px||'無'])),el('p','hint','黃字代表該項符合。股價龍頭是當天創 60 日新高或漲停的股票，再比大盤下跌日誰比較抗跌。'))}
- if(S.cv==='trk'){A.push(H('追蹤與失效','入選並符合策略的股票，隔日開盤價起算，追蹤到失效或觀察期滿。同時符合兩種策略時，以先觸發的失效條件為準。'));A.push(o.track.length?TB(['入選日','股票','策略','狀態','原因','報酬%','贏大盤%','截至'],o.track.map(t=>[md(t.d)+(t.src==='回推'?'（回推）':''),lk(t.code,t.name),t.tags.map(x=>CT[x][0]).join('、'),[t.st==='有效'?'yes':t.st==='失效'?'dn':'mute',t.st],t.why||'',[cl(t.ret),pt(t.ret)],[cl(t.ex),pt(t.ex)],t.end?md(t.end):'等隔日開盤'])):el('p','','目前沒有符合策略的追蹤標的。'));
-  A.push(H('四種策略'),TB(['策略','適合大盤','觀察條件','失效條件','觀察期'],Object.entries(CT).map(([k,v])=>[v[0],k==='突破'||k==='補漲'?'偏多':'偏多、中性',v[1],v[2],v[3]])))}
- if(S.cv==='chk'){const L=o.log,T=o.test,c=v=>v&&v.n?[cl(v.avg),pt(v.avg)+'%']:'樣本不足',ok=!T||['5','10','20'].every(h=>{const q=T.h[h];return['前段','近一年'].every(p=>q.high[p].avg!=null&&q.low[p].avg!=null&&q.high[p].avg>q.low[p].avg)});
-  cBt(A,o.bt,c);if(!ok)A.push(el('p','cw','RS 高分股沒有在兩段時間都贏過低分股。依照策略文件，應先修改規則，不要投入資金。'));
-  if(L)A.push(H('每日名單的後續表現',`隔日開盤買進，和所屬大盤指數比較。回推 ${o.days[0]} 天、實際記錄 ${o.days[1]} 天。扣成本是再減 ${nf(o.cost,3)}%（手續費、交易稅、滑價）。`),TB(['持有','來源','檔次','平均贏大盤','扣成本後','贏大盤機率'],['5','10','20'].flatMap(h=>['回推','實際'].map(k=>{const v=L[h][k];return[h+' 日',k,v.n,c(v),v.n?[cl(v.net),pt(v.net)+'%']:'樣本不足',v.n?nf(v.win*100,0)+'%':'']}))));
-  if(T)A.push(H('RS 分數長期驗證',`從 ${T.from} 起，每 5 個交易日取樣一次，只用股價條件，因為法人歷史資料沒有這麼長。${T.cut} 之後沒有拿來調整規則。`),TB(['持有','組別','之前平均','之前勝率','近一年平均','近一年勝率'],['5','10','20'].flatMap(h=>[['high','RS 80 以上'],['low','RS 20 以下'],['gate','通過大盤與個股關卡']].map(([k,t])=>{const a=T.h[h][k]['前段'],b=T.h[h][k]['近一年'],w=v=>v.n?nf(v.win*100,0)+'%':'';return[h+' 日',t,c(a),w(a),c(b),w(b)]}))));
-  const u=el('ul');['主力集中度需要券商分點資料，目前沒有免費來源，所以用「三大法人 5 日買賣超÷5 日成交量」代替，和文件原本的定義不同。','族群用官方產業別，比「網通工控」「資安」這類題材分類粗。','回測只含現在還在交易的股票，沒有已下市股票，結果會偏樂觀。族群分類用現在的分類。','文件沒寫明的細節由我補上：量價分數、股價龍頭的算法、「20 日線附近」為 3% 內、「尚未大漲」為 20 日漲幅未滿 15%。','成交額用收盤價乘成交量估算。漲跌停鎖死時，實際上可能買不到或賣不掉。'].forEach(t=>u.append(el('li','',t)));A.push(H('和策略文件不同的地方'),u)}
- b.replaceChildren(...A);cAfter()}
-function cAfter(){if(S.cv==='chk'&&CP.bt)btDraw(CP.bt);if(S.cv==='map')treeDraw();if(S.cv==='grp')rotDraw()}
-// 面積樹狀圖（squarified）：items=[{v,...}]，回傳 [item,x,y,w,h]
-function squar(items,x,y,w,h){const T=items.reduce((a,i)=>a+i.v,0),out=[];if(!T||w<=0||h<=0)return out;let L=items.slice().sort((a,b)=>b.v-a.v).map(i=>[i,i.v/T*w*h]);
- const worst=(r,s)=>{const m=r.reduce((a,q)=>a+q[1],0);return Math.max(...r.map(q=>Math.max(s*s*q[1]/m/m,m*m/s/s/q[1])))};
- while(L.length){const s=Math.min(w,h),r=[L.shift()];while(L.length&&worst([...r,L[0]],s)<=worst(r,s))r.push(L.shift());const m=r.reduce((a,q)=>a+q[1],0),t=m/s;let p=0;r.forEach(([i,a])=>{const l=a/t;out.push(w>=h?[i,x,y+p,t,l]:[i,x+p,y,l,t]);p+=l});if(w>=h){x+=t;w-=t}else{y+=t;h-=t}}return out}
-const heat=c=>c>=9.8?'#7d0f1c':c>=6?'#a92f3c':c>=3?'#c4505a':c>0?'#8f5a66':c===0?'#4a647c':c>-3?'#3f7566':c>-6?'#1f805c':'#0e5a3e';
-const topAmt=()=>ALL.filter(s=>s.cs&&s.cs.m>0).sort((a,b)=>b.cs.m-a.cs.m).slice(0,40);
-function cMapV(A){const L=topAmt(),sum=L.reduce((a,s)=>a+s.cs.m,0),G={};L.forEach(s=>G[s.cs.g]=(G[s.cs.g]||0)+s.cs.m);const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),t=L[0];if(!t){A.push(el('p','','沒有成交資料。'));return}
- A.push(el('p','big2',`${g[0][0]}成交最多，占前 ${L.length} 檔的 ${nf(g[0][1]/sum*100,0)}%。單檔最熱是${t.name}。`),el('p','',`成交最大的 ${L.length} 檔合計 ${nf(sum,0)} 億。面積代表成交額，點方塊可看該股票。`));
- const m=el('div');m.id='tm2';A.push(m);const l=el('div','lg');[['#7d0f1c','漲 9.8% 以上'],['#a92f3c','漲 6–9.8%'],['#c4505a','漲 3–6%'],['#8f5a66','漲 3% 以下'],['#3f7566','跌 3% 以下'],['#1f805c','跌 3–6%'],['#0e5a3e','跌 6% 以上']].forEach(([c,x])=>{const q=el('span'),i=el('i');i.style.background=c;q.append(i,x);l.append(q)});A.push(l,el('p','hint','成交額大不等於資金淨流入，也可能是有人出貨，要配合法人買賣超一起看。成交額用收盤價乘成交量估算。'));
- A.push(H('各族群的資金龍頭','黃色是族群內成交最大的一檔，藍色是其他股票。黃色越長，族群越依賴單一個股，超過七成視為單一個股行情。'));const B=CP.groups.slice().sort((a,b)=>b.money-a.money).slice(0,12),mx=B[0]?B[0].money:1;B.forEach(q=>{const d=el('div','ldr'),b=el('span'),i=el('i'),j=el('i');i.style.width=q.money/mx*q.top+'%';j.style.width=q.money/mx*(100-q.top)+'%';b.append(i,j);d.append(el('b','',q.g),b,el('span','',`${nf(q.money,1)} 億，${q.n} 檔｜${q.amt.split(' ').slice(1).join(' ')} 占 ${nf(q.top,0)}%`));A.push(d)})}
-function treeDraw(){const m=$('tm2');if(!m)return;m.replaceChildren();const W=m.clientWidth,Hh=m.clientHeight,G={};topAmt().forEach(s=>(G[s.cs.g]=G[s.cs.g]||[]).push(s));const gs=Object.entries(G).map(([g,a])=>({g,a,v:a.reduce((q,s)=>q+s.cs.m,0)}));
- squar(gs,0,0,W,Hh).forEach(([g,x,y,w,h])=>{const lab=h>44&&w>50?20:0;if(lab){const t=el('div','gl',`${g.g} ${nf(g.v,0)} 億`);t.style.cssText=`left:${x}px;top:${y}px;width:${w-6}px`;m.append(t)}
-  squar(g.a.map(s=>({v:s.cs.m,s})),x,y+lab,w-4,h-lab-4).forEach(([i,a,b,c,d])=>{const s=i.s,k=el('button');k.type='button';k.dataset.c=s.code;k.style.cssText=`left:${a}px;top:${b}px;width:${Math.max(1,c-2)}px;height:${Math.max(1,d-2)}px;background:${heat(s.chg)}`;k.title=`${s.code} ${s.name} ${s.chg>0?'+':''}${nf(s.chg)}% ${nf(s.cs.m)} 億`;k.setAttribute('aria-label',k.title);
-   if(c>52&&d>26)k.append(el('b','',s.name));else k.style.padding='0';if(c>58&&d>62)k.append(el('span','',`${s.chg>0?'+':''}${nf(s.chg)}%`),el('span','',`${nf(s.cs.m,1)} 億`));k.onclick=()=>cGo(s.code);m.append(k)})})}
-const cGo=c=>{const s=ALL.find(x=>x.code===c);if(s){S.cv='list';sync('cv');list();open(s);$('det').scrollIntoView()}};
-const QD=(x,y)=>x>=0?(y>=0?'領先':'轉弱'):y>=0?'轉強':'落後';
-function rotBox(){const d=el('div'),s=document.createElementNS(NS,'svg');s.id='rot';s.setAttribute('height',420);s.setAttribute('role','img');s.setAttribute('aria-label','族群輪動四象限圖');const t=el('p','hint');t.id='rott';const B={領先:[],轉強:[],轉弱:[],落後:[]};CP.groups.forEach(g=>{const p=g.rot.at(-1);if(p[0]!=null&&p[1]!=null)B[QD(p[0],p[1])].push(g.g)});
- d.append(s,t,el('p','hint','橫軸是族群 20 日贏大盤多少（成員中位數），縱軸是今天成交占比比 20 日平均多多少。'));const u=el('div','tiles ct');[['領先','優先觀察','hit'],['轉強','開始追蹤','on'],['轉弱','提高警覺',''],['落後','暫不列入','']].forEach(([k,x,c])=>{const q=tile(c,`${k}：${x}`,B[k].length+' 個族群');q.append(B[k].join('、')||'無');u.append(q)});d.append(u);return d}
-function rotDraw(){const s=$('rot');if(!s)return;s.replaceChildren();const W=s.clientWidth,Hh=420,R=CP.groups.filter(g=>g.rot.every(p=>p[0]!=null&&p[1]!=null));if(!R.length)return;
- const qx=Math.max(1,...R.flatMap(g=>g.rot.map(p=>Math.abs(p[0]))))*1.12,ys=R.flatMap(g=>g.rot.map(p=>Math.abs(p[1]))).sort((a,b)=>a-b),qy=Math.max(5,ys[Math.floor(ys.length*.95)])*1.15,x=v=>W/2+v/qx*(W/2-50),y=v=>Hh/2-Math.max(-1,Math.min(1,v/qy))*(Hh/2-26);
- mk(s,'rect',{x:W/2,y:0,width:W/2,height:Hh/2,fill:'#174468'});mk(s,'line',{x1:0,x2:W,y1:Hh/2,y2:Hh/2,stroke:C.line,'stroke-width':2});mk(s,'line',{x1:W/2,x2:W/2,y1:0,y2:Hh,stroke:C.line,'stroke-width':2});
- [[8,18,'start','轉強'],[W-8,18,'end','領先'],[8,Hh-10,'start','落後'],[W-8,Hh-10,'end','轉弱']].forEach(([a,b,c,t])=>mk(s,'text',{x:a,y:b,'text-anchor':c,style:'font-size:16px;font-weight:600'},t));mk(s,'text',{x:W/2-8,y:Hh-10,'text-anchor':'end'},'← 輸大盤');mk(s,'text',{x:W/2+8,y:Hh-10},'贏大盤 →');
- const used=[];R.sort((a,b)=>b.money-a.money).forEach((g,i)=>{const P=g.rot,p=P.at(-1),X=x(p[0]),Y=y(p[1]),top=i<(W<600?8:14);const ln=mk(s,'polyline',{points:P.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:g.ok?C.sig:'#a9bfd4','stroke-width':2,'stroke-linejoin':'round',opacity:g.ok?.55:0,'data-o':g.ok?.55:0,style:'pointer-events:none'});const c=mk(s,'circle',{cx:X,cy:Y,r:top?7:5,fill:g.ok?C.sig:C.sky,stroke:'#0a2540','stroke-width':2,style:'cursor:pointer'});c.dataset.g=g.g;mk(c,'title',{},`${g.g}：${QD(p[0],p[1])}`);
-  const tell=()=>{s.querySelectorAll('polyline').forEach(q=>q.setAttribute('opacity',q===ln?1:q.dataset.o*.4));$('rott').textContent=`${g.g}：${QD(p[0],p[1])}。20 日${p[0]>=0?'贏':'輸'}大盤 ${nf(Math.abs(p[0]))}%，成交占比比平均${p[1]>=0?'多':'少'} ${nf(Math.abs(p[1]),0)}%，成交 ${nf(g.money,1)} 億。`};c.onpointerenter=c.onclick=tell;
-  if(top&&!used.some(q=>Math.abs(q[0]-X)<74&&Math.abs(q[1]-Y)<16)){used.push([X,Y]);const r=X>W-90;mk(s,'text',{x:X+(r?-11:11),y:Y+5,'text-anchor':r?'end':'start',style:'fill:#f2f7fc;font-weight:600;paint-order:stroke;stroke:#0a2540;stroke-width:4px;pointer-events:none'},g.g)}});$('rott').textContent='黃點是今天判定轉強的族群，黃線是它過去 5 日走過的路。滑過或點其他圓點，可以看該族群的路徑和數字。'}
-// ---------- 調門檻 ----------
-const TD={cy:'b',mk:'auto',g:2,rs:80,w:60,c:0,a:35,b:30,d:20,e:15},CY={s:['短線：重 5 日',[.5,.35,.15]],b:['平衡：重 20 日',[.3,.45,.25]],l:['波段：重 60 日',[.15,.35,.5]]};let TU={...TD};try{const t=JSON.parse(localStorage.getItem('gc-tune')||'{}');for(const k in TD)if(typeof t[k]===typeof TD[k])TU[k]=t[k];if(!CY[TU.cy])TU.cy='b'}catch(e){}
-function tune(u){const w=CY[u.cy][1],sw=u.a+u.b+u.d+u.e||1,E=1e-6,max=u.mk==='auto'?CP.max:u.mk==='6'?6:3;
- const R=ALL.filter(s=>s.cs&&s.cs.z[2]).map(s=>{const q=s.cs,z=q.z,rs=u.cy==='b'?z[9]:q.rs[1]*w[0]+q.rs[2]*w[1]+q.rs[3]*w[2],g2=z[0]>=u.g&&!z[1],g3=rs>=u.rs-E&&z[10]>=u.w-E&&z[11]>=.5-E,g4=q.k[4]===true&&z[3]!=null&&z[3]>u.c;return{s,rs,g2,g3,g4,ok:g2&&g3&&g4,sc:(rs*u.a+(z[4]??0)*u.b+(z[5]??0)*u.d+(z[6]??0)*u.e)/sw-z[7]}});
- const ok=R.filter(r=>r.ok).sort((a,b)=>b.sc-a.sc||b.rs-a.rs),n2=R.filter(r=>r.g2),n3=n2.filter(r=>r.g3);return{R,ok,max,n:[R.length,n2.length,n3.length,ok.length,Math.min(ok.length,max)]}}
-window.chipTune=u=>{const t=tune({...TD,...u});return{n:t.n,codes:t.ok.map(r=>r.s.code),sc:t.ok.map(r=>r.sc)}};
-function cTune(A){const f=el('div','sld'),out=el('div');out.id='tno';
- const sel=(k,t,O)=>{const l=el('label','',t),i=el('select');i.id='tu-'+k;O.forEach(([v,x])=>{const p=el('option','',x);p.value=v;i.append(p)});i.value=TU[k];i.onchange=()=>{TU[k]=i.value;go()};l.append(i);f.append(l)},rg=(k,t,a,b,st,u)=>{const l=el('label','',t),v=el('b'),i=el('input');i.type='range';i.id='tu-'+k;i.min=a;i.max=b;i.step=st;i.value=TU[k];const w=()=>v.textContent=TU[k]+u;i.oninput=()=>{TU[k]=+i.value;w();go()};w();l.append(v,i);f.append(l)};
- sel('cy','操作週期',Object.entries(CY).map(([k,v])=>[k,v[0]]));sel('mk','名單上限',[['auto',`依今天大盤（${CP.max} 檔）`],['6','偏多或中性：6 檔'],['3','保守：3 檔']]);rg('g','族群條件至少中',0,3,1,' 項');rg('rs','RS 分數至少',1,99,1,'');rg('w','20 日勝率至少',0,100,5,'%');rg('c','法人集中度高於',-10,20,.5,'%');
- const f1=f,h2=H('總分權重','四項會自動換算成合計 100%。');const g=el('div','sld');[['a','RS 強度'],['b','籌碼'],['d','族群'],['e','量價']].forEach(([k,t])=>{const l=el('label','',t),v=el('b'),i=el('input');i.type='range';i.id='tu-'+k;i.min=0;i.max=100;i.step=5;i.value=TU[k];const w=()=>v.textContent=TU[k]+'%';i.oninput=()=>{TU[k]=+i.value;w();go()};w();l.append(v,i);g.append(l)});
- const rb=el('button','','還原預設值');rb.type='button';rb.id='tur';rb.onclick=()=>{TU={...TD};try{localStorage.removeItem('gc-tune')}catch(e){}cHead()};const ac=el('div','acts');ac.append(rb);
- A.push(H('調門檻，看誰留下','拉動拉桿，名單會立刻重新計算。只影響這個畫面，不會改變「今日名單」和回測結果。'),f1,h2,g,ac,out);
- function go(){try{localStorage.setItem('gc-tune',JSON.stringify(TU))}catch(e){}const t=tune(TU),F=el('div','fun');['全部','過族群','過個股','過籌碼','觀察名單'].forEach((x,i)=>{const d=el('div');d.append(el('b','',nf(t.n[i],0)),x);F.append(d)});
-  const near=t.R.filter(r=>!r.ok&&r.g2+r.g3+r.g4===2).sort((a,b)=>b.sc-a.sc).slice(0,10),row=(r,on)=>{const s=r.s,z=s.cs.z,d=el('div','tr'+(on?' on':'')),k=el('button','lk',`${s.code} ${s.name}`),dt=el('span','dt'),b=el('div','bar'),i=el('i'),W=[z[8]&&'過熱',z[7]&&`扣 ${z[7]} 分`].filter(Boolean);k.type='button';k.dataset.c=s.code;k.onclick=()=>cGo(s.code);[['族',r.g2],['股',r.g3],['籌',r.g4]].forEach(([x,y])=>dt.append(el('i',y?'y':'',x)));i.style.width=Math.max(0,Math.min(100,r.sc))+'%';b.append(i);d.append(k,dt,b,el('b','',nf(r.sc,0)),el('small','',`${s.cs.g}｜RS ${nf(r.rs,0)}，勝率 ${nf(z[10],0)}%，集中度 ${z[3]==null?'未公布':nf(z[3],1)+'%'}`+(W.length?'｜'+W.join('、'):'')));return d};
-  const L=[F,el('p','hint','圓點依序是族群、個股、籌碼，黃色代表通過。個股關另外要求日均成交 0.5 億以上，籌碼關另外要求外資或投信近 5 日買超。')];
-  L.push(H(`觀察名單 ${t.n[4]} 檔`),...t.ok.slice(0,t.max).map(r=>row(r,1)));if(!t.n[4])L.push(el('p','','目前的門檻沒有股票通過，可以放寬一點看看。'));if(t.ok.length>t.max)L.push(H('過關但超過名單上限'),...t.ok.slice(t.max,t.max+10).map(r=>row(r,0)));if(near.length)L.push(H('只差一關'),...near.map(r=>row(r,0)));out.replaceChildren(...L)}
- go()}
-function sync(k){document.querySelectorAll(`[data-k=${k}] button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S[k]))}
-function cBt(A,t,c){const hs=()=>{if(CP.hist)A.push(el('p','hint',`已存的法人歷史：上市 ${nf(CP.hist['上市'],0)} 天、上櫃 ${nf(CP.hist['上櫃'],0)} 天，每次更新結束前會再往前補，下一次更新開始使用。`))};if(!t){A.push(el('p','big2','回測資料還不夠，等法人歷史補齊後會自動出現。'));hs();return}
- const full=t.days>=t.want*.9,q=['5','10','20'].map(h=>t.q[h]),two=q.every(z=>['前段','近一年'].every(p=>z[p].n>=10)),good=q.every(z=>['前段','近一年'].every(p=>!z[p].n||z[p].hi>z[p].lo)),win=t.ret>t.bench;
- A.push(el('p','big2',`回測 ${t.from} 到 ${t.to}：策略 ${pt(t.ret,1)}%，加權指數 ${pt(t.bench,1)}%。`+(win?'策略贏過大盤。':'策略沒有贏過大盤。')));
- A.push(el('p',full&&win&&good?'':'cw',(full?'':`目前只有 ${t.days} 天法人資料，目標是 ${t.want} 天（約 3 年）。每次更新會自動往前補，補齊前結論還不可靠。`)+(good?two?'總分高的股票在兩段時間都贏過總分低的。':'總分高的股票目前贏過總分低的，但樣本還不夠。':'總分高的股票沒有穩定贏過總分低的。依照策略文件，應先修改規則，不要投入資金。')));hs();
- const s=document.createElementNS(NS,'svg');s.id='cbt';s.setAttribute('height',260);s.setAttribute('role','img');s.setAttribute('aria-label','策略與加權指數累積報酬');const h=H('四關完整回測');h.firstChild.append(' ',Object.assign(el('span'),{id:'r-cbt'}));h.append(el('p','hint','每天把資金分成 10 份，各在隔日開盤買進當天名單，持有 10 個交易日後收盤賣出，已扣成本。當天沒有名單的那份放現金。'));A.push(h,s);
- const g=el('div','tiles ct');[['策略報酬',pt(t.ret,1)+'%',t.ret],['加權指數',pt(t.bench,1)+'%',t.bench],['策略最大回落','-'+nf(t.dd,1)+'%',0],['指數最大回落','-'+nf(t.bdd,1)+'%',0]].forEach(([a,b,v])=>g.append(tile(v>0?'buy':v<0?'sell':'',a,b)));A.push(g,el('p','hint',`共 ${t.days} 個交易日，其中 ${t.empty} 天沒有股票通過。`));
- A.push(H('每年表現'),TB(['年度','策略','加權指數','差距','交易日'],t.years.map(y=>[y[0],[cl(y[1]),pt(y[1],1)+'%'],[cl(y[2]),pt(y[2],1)+'%'],[cl(y[1]-y[2]),pt(y[1]-y[2],1)+'%'],y[3]])));
- A.push(H('總分高和總分低的比較','每 5 個交易日取樣，把成交夠大的股票依總分排序，比較前 20% 和後 20% 之後贏大盤多少。'),TB(['持有','前段：高分','前段：低分','近一年：高分','近一年：低分','樣本'],['5','10','20'].map(h=>{const a=t.q[h]['前段'],b=t.q[h]['近一年'],f=v=>v==null?'樣本不足':[cl(v),pt(v)+'%'];return[h+' 日',f(a.hi),f(a.lo),f(b.hi),f(b.lo),(a.n+b.n)+' 次']})))}
-function btDraw(t){const V=[0,...t.a,...t.b],lo=Math.min(...V),hi=Math.max(...V),f=frame('cbt',lo,hi,nice(lo,hi),v=>nf(v,0)+'%'),n=t.t.length,x=i=>(i+.5)*f.w/n;path(f,t.b,x,C.mute);path(f,t.a,x,C.sig);days(f,t.t,x,d=>d.slice(2,7).replace('-','/'));let mv;const rd=i=>{mv(i);const j=i??n-1;key('r-cbt',t.t[j],[[C.sig,'策略 '+pt(t.a[j],1)+'%'],[C.mute,'加權指數 '+pt(t.b[j],1)+'%']])};mv=hook(f,n,x,rd);rd(null)}
-let cw0=0;new ResizeObserver(()=>{const w=$('cp').clientWidth;if(w&&w!==cw0){cw0=w;if(S.src==='c'&&CP&&!CE)cAfter()}}).observe($('cp'));
-let Z={cap:1000000,risk:1};try{const z=JSON.parse(localStorage.getItem('gc-size')||'{}');if(z.cap>0&&z.risk>0)Z={cap:+z.cap,risk:+z.risk}}catch(e){}
-// 股數＝（總資金×單筆可承受虧損比例）÷（進場價−停損價），投入金額不超過總資金
-function shares(cap,risk,a,b){if(!(cap>0&&risk>0&&a>0&&b>0&&b<a))return null;const e=1e-9,q=Math.min(Math.floor(cap*risk/100/(a-b)+e),Math.floor(cap/a+e));return{q,m:q*a,loss:q*(a-b)}}
-window.chipShares=shares;
-function cDraw(){const w=$('cx');if(S.src!=='c'&&S.src!=='all'||!cur||!CP&&S.src==='c'){w.hidden=true;return}w.hidden=false;const s=cur,q=s.cs,a=CP&&CP.cand?cMap().get(s.code):null;
- if(!q){w.replaceChildren(el('h3','','籌碼選股檢查'),el('p','hint','這檔沒有族群或足夠的價格資料，無法檢查。'));return}
- const A=[el('h3','','籌碼選股檢查')],g=el('div','gate'),k=q.k;[['族群轉強',k[0],q.g],['RS 80 以上',k[1],'RS '+q.rs[0]],['60% 天數贏大盤',k[2],nf(q.w,0)+'%'],['均成交 5 千萬',k[3],nf(q.a)+' 億'],['外資或投信 5 日買超',k[4],k[4]==null?'未公布':''],['法人集中度為正',k[5],k[5]==null?'未公布':'']].forEach(([t,o,v])=>{const d=el('div',o?'on':'');d.append(el('b','',o==null?'？':o?'✓':'✗'),el('span','',t),el('small','',v));g.append(d)});A.push(g);
- A.push(el('p','hint',`RS 分數 ${q.rs[0]}：5 日 ${q.rs[1]}、20 日 ${q.rs[2]}、60 日 ${q.rs[3]}。`+(a?`總分 ${nf(a.score,1)}：RS ${a.s[0]}、籌碼 ${a.s[1]}、族群 ${a.s[2]}、量價 ${a.s[3]}（權重 35、30、20、15%）。`:'')+(a&&a.lead.length?`這檔是${a.lead.join('、')}。`:'')));
- if(a){a.warn.forEach(t=>A.push(el('p','cw','⚠ '+t)));a.tags.forEach(t=>A.push(el('p','cg',`${CT[t][0]}：${CT[t][1]}。失效條件是${CT[t][2]}，觀察期 ${CT[t][3]}。`)));if(a.in&&!a.tags.length)A.push(el('p','hint',CP.state==='保守'?'大盤保守，只觀察，不啟用策略。':'通過四關，但目前沒有符合四種策略的進場型態，先觀察。'))}
- const f=el('div','calc'),mkI=(t,v,st)=>{const l=el('label','',t),i=el('input');i.type='number';i.min=0;i.step=st;i.value=v;l.append(i);f.append(l);return i},e0=s.close,sl=a?(a.tags[0]==='突破'?a.brk:a.ma20):null,cap=mkI('總資金',Z.cap,10000),rk=mkI('單筆最多虧損 %',Z.risk,.5),en=mkI('進場價',e0,'any'),sp=mkI('停損價',sl&&sl<e0?sl:+(e0*.93).toFixed(2),'any'),r=el('p','cr');r.id='crs';
- const calc=()=>{const z=shares(+cap.value,+rk.value,+en.value,+sp.value);if(+cap.value>0&&+rk.value>0){Z={cap:+cap.value,risk:+rk.value};try{localStorage.setItem('gc-size',JSON.stringify(Z))}catch(e){}}r.textContent=z?`最多 ${nf(z.q,0)} 股（${nf(z.q/1000)} 張），投入 ${nf(z.m,0)} 元，打到停損約虧 ${nf(z.loss,0)} 元，未計手續費、稅和滑價。`:'停損價要低於進場價，數字都要大於 0。'};[cap,rk,en,sp].forEach(i=>i.oninput=calc);calc();
- A.push(el('h3','','先定停損，再算股數'),f,r);w.replaceChildren(...A)}
+// 給策略五用的外部函式（它在自己的範圍裡有同名變數）
+const GS=()=>S,GO=s=>open(s),GW=()=>W,GD=()=>D,GR=()=>{facts();draw()},GC=()=>{cur=J=null;token++};
+// ---------- 策略五 強勢族群 ----------
+// data/chip.json 是原料（還原收盤、成交金額、每天的旗標），名單在瀏覽器裡用目前條件重算。規則和 scripts/chip.py 相同，改一邊要改另一邊。
+const S5=(()=>{
+const $=i=>document.getElementById('s5-'+i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),COST=.00785;
+let Q=null,ERR='',S=[],M=[],IO=[],IT=[],GN=[],mem=[],H=80,D=141,base=61,n=0,ng=0,dist,d60,volx,amt,mab,kn,gc,sur,ins,gap,F1,gm$,tot,FL,CH={},PC={},lc={},L=null;
+const A=()=>new Float32Array(n*H),A8=()=>new Int8Array(n*H),buf=s=>{const b=un(s);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
+function load(j){Q=j;H=j.H;D=j.L;base=D-H;n=j.code.length;GN=j.groups;ng=GN.length;M=j.ix;IO=j.io;IT=j.it;CH={};PC={};lc={};L=null;
+ const c=new Uint16Array(buf(j.c)),v=new Uint16Array(buf(j.v)),nv=H+26,f1=new Uint8Array(buf(j.f1)),f2=new Uint8Array(buf(j.f2)),vb=new Uint8Array(buf(j.vb)),vl=new Float32Array(buf(j.vl)),vs=new Float32Array(buf(j.vs)),vm=new Uint8Array(buf(j.vm)),by=new Map(ALL.map(a=>[a.code,a]));
+ gap=new Int8Array(buf(j.gap));F1=f1;dist=A();d60=A();volx=A();amt=A();mab=new Uint8Array(n*H);kn=new Uint8Array(n*H);gc=new Int8Array(n*H);sur=new Uint8Array(n*H);ins=A8();
+ S=j.code.map((code,i)=>{const al=by.get(code),C=new Float32Array(D),V=new Float32Array(D),t0=D-nv;for(let t=0;t<D;t++){C[t]=c[i*D+t]/65535*j.top[i];V[t]=t>=t0?Math.expm1(v[i*nv+t-t0]/4000)/1e4:0}
+  for(let k=0;k<H;k++){const t=base+k,o=i*H+k;let a=0,ok=1,b=0,e=0,f=0;for(let q=0;q<20;q++){if(!C[t-q])ok=0;a+=C[t-q];b+=V[t-q]}for(let q=0;q<5;q++)e+=V[t-q];for(let q=5;q<25;q++)f+=V[t-q];dist[o]=ok?C[t]/(a/20)-1:NaN;for(let q=20;q<60;q++){if(!C[t-q])ok=0;a+=C[t-q]}d60[o]=ok?C[t]/(a/60)-1:NaN;amt[o]=b/20;volx[o]=f>2e-8?(e/5)/(f/20):NaN;mab[o]=f1[o]>>6&1;sur[o]=f1[o]>>7&1;gc[o]=(f2[o]&31)-1;const z=f2[o]>>5&3;ins[o]=z===2?-1:z;kn[o]=f2[o]>>7}
+  const P={};[60,120,240].forEach((w,q)=>{const m=vm[i*3+q];if(m>39)return;const lo=vl[i*3+q],st=vs[i*3+q],b=[];for(let z=0;z<40;z++){const y=vb[(i*3+q)*20+(z>>1)];b.push(z&1?y>>4:y&15)}P[w]={lo,st,v:b,m,a:lo+m*st,b:lo+(m+1)*st}});
+  return{i,code,al,name:al?al.name:code,g:j.grp[i],m:j.mk[i],c:C,v:V,p:P,px:al?al.close:C[D-1],bad:j.bad[code]}});
+ mem=GN.map((_,g)=>S.filter(s=>s.g===g));gm$=GN.map((_,g)=>Array.from({length:D},(_,t)=>mem[g].reduce((a,s)=>a+s.v[t],0)));tot=Array.from({length:D},(_,t)=>gm$.reduce((a,g)=>a+g[t],0)||1);
+ FL=GN.map((_,g)=>Array.from({length:H},(_,k)=>{const t=base+k,f=(x,y)=>{let a=0;for(let q=x;q<y;q++)a+=gm$[g][t-q]/tot[t-q];return a/(y-x)};return f(0,5)/(f(5,25)||1)-1}))}
+// ---------- 計算 ----------
+const fin=Number.isFinite,val=v=>fin(v)?v:-9,med=a=>{a=Float32Array.from(a.filter(fin)).sort();if(!a.length)return NaN;const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2},ret=(s,t,N)=>s.c[t-N]>0&&s.c[t]>0?s.c[t]/s.c[t-N]-1:NaN,ms=(m,t,N)=>M[m][t]/M[m][t-N]-1;
+function X(N){if(CH[N])return CH[N];const ex=A(),gx=GN.map(()=>new Float32Array(H)),br=GN.map(()=>new Float32Array(H));for(const s of S)for(let k=0;k<H;k++)ex[s.i*H+k]=ret(s,base+k,N)-ms(s.m,base+k,N);mem.forEach((l,g)=>{for(let k=0;k<H;k++){const a=l.map(s=>ex[s.i*H+k]).filter(fin);gx[g][k]=med(a);br[g][k]=a.length?a.filter(v=>v>0).length/a.length:NaN}});const rk=Array.from({length:H},(_,k)=>{const o=GN.map((_,g)=>g).sort((a,b)=>val(gx[b][k])-val(gx[a][k])),r=[];o.forEach((g,i)=>r[g]=i+1);return r});return CH[N]={ex,gx,br,rk}}
+const AM=[.1,.3,.5,1,3,10],BASE=N=>({gr:false,g:Math.max(1,Math.round(.9*Math.sqrt(N))),w:50,s:Math.max(2,Math.round(2.2*Math.sqrt(N))),v:.5,a:2,up:true,ma:true,po:true,pw:60,mx:'60MA 在上',su:true,out:60}),PS={寬鬆:c=>({...c,s:Math.max(1,Math.round(c.s*.6)),a:1,su:false}),建議:c=>c,嚴格:c=>({...c,s:Math.round(c.s*1.5),v:1.2,a:3})},E=1e-9,NDAY=20;
+let N=NDAY,cond=BASE(NDAY),pre='建議',sel=-1,foc=0,cm='比大盤',ord='由強到弱',flt='全部',T=H-1,tm=null,more={};
+const tests=[['成交金額夠大',(s,o)=>s.v[base+o-s.i*H]>0&&amt[o]>=AM[cond.a]-1e-4],['族群夠強',(s,o,x,k)=>x.gx[s.g][k]*100>=cond.g-E&&x.br[s.g][k]*100>=cond.w-E,()=>cond.gr],['股票贏大盤',(s,o,x,k)=>x.ex[o]*100>=cond.s-E&&(!cond.up||ret(s,base+k,N)>0)],['量增',(s,o)=>volx[o]>=cond.v-E,()=>cond.v>.5],['站上 20、60 日均線',(s,o)=>!bye(s,o,X(N),o-s.i*H,PO(cond.pw))&&(!cond.ma||dist[o]>0)],['站上大量區',(s,o,x,k,z)=>z[o]===1,()=>cond.po],['60MA 在 240MA 上',(s,o)=>cond.mx==='剛黃金交叉'?gc[o]>=0:mab[o]===1,()=>cond.mx!=='不限'],['有飆股訊號',(s,o)=>sur[o]===1,()=>cond.su]];
+// 離開名單的原因；空字串代表還在
+function bye(s,o,x,k,z){if(cond.out===60)return d60[o]>=0?'':'跌破 60 日均線';return!(dist[o]>=0)?'跌破 20 日均線':!(x.ex[o]>0)?'不再贏大盤':cond.gr&&!(x.gx[s.g][k]>0)?'族群輸給大盤':cond.po&&z[o]<0?'跌破大量區':''}
+const used=()=>tests.filter(t=>!t[2]||t[2]());
+function list(){const x=X(N),z=PO(cond.pw),U=used().map(t=>t[1]),on=new Uint8Array(n*H),ent=[],out=[];for(const s of S){let d=0,e=0;for(let k=0;k<H;k++){const o=s.i*H+k;if(d){const why=bye(s,o,x,k,z);if(why){if(k===H-1)out.push({s,why,d,e});d=0}else d++}else if(U.every(f=>f(s,o,x,k,z))){d=1;e=k;ent.push({s,k})}on[o]=d}}return L={on,ent,out,x,z}}
+const FRESH=5,stage=(o,d)=>dist[o]>.15?2:d<=FRESH?0:1,SN=['剛上榜','續強','漲幅已大'],SD=['5 天內上榜','上榜 6 天以上','離 20 日均線超過 15%，上下震盪會比較大'],SC=['#ffcf4a','#ff8080','#c9a2ff'];
+// 隔天開盤買、第 h 個交易日收盤賣，減同期含息大盤、扣成本。null 還沒到期；NaN 鎖漲停買不到
+function fwd(s,k,h){const t=base+k;if(t+h>=D||k+1>=H)return null;const g=gap[s.i*H+k+1];if(g===127||g===-128||!s.c[t+h])return NaN;const m=s.m;return s.c[t+h]/(s.c[t]*(1+g/1000))-IT[m][k+h]/IT[m][k+1]*M[m][t+1]/IO[m][k+1]-COST}
+// 分價圖位置：每天的由更新程式算好（和策略一同一算法），1 站上、0 在區內、-1 在下面
+function PO(w){if(PC[w])return PC[w];const q=[60,120,240].indexOf(w)*2,r=A8();for(let o=0;o<r.length;o++)r[o]=(F1[o]>>q&3)-1;return PC[w]=r}
+const band=(s,w)=>{const p=s.p[w];if(!p)return null;const c=s.px;return{...p,pos:c>p.b?1:c<p.a?-1:0,gap:c>p.b?c/p.b-1:c<p.a?c/p.a-1:0}};
+// 七盞燈
+const LT=[['群','族群強','族群贏大盤，而且過半成員一起贏'],['強','贏大盤','股票比大盤強，自己也上漲'],['量','量增','最近成交量比平常大'],['區','站上大量區','收盤價高於分價圖最大量的價位'],['均','60MA 在上','60MA 在 240MA 之上'],['飆','飆股訊號','策略二「兩欄都亮」近 5 天出現過'],['法','法人買','外資或投信連續買超 3 天以上']];
+const light=(s,k,x,z)=>{const o=s.i*H+k;return[x.gx[s.g][k]*100>=cond.g-E&&x.br[s.g][k]*100>=cond.w-E,x.ex[o]*100>=cond.s-E&&ret(s,base+k,N)>0,volx[o]>=Math.max(cond.v,1.2)-E,z[o]===1,mab[o]===1,sur[o]===1,ins[o]===1]},cnt=a=>a.reduce((p,q)=>p+ +q,0);
+const lampH=a=>`<span class="z-lp" role="img" aria-label="亮 ${cnt(a)} 盞燈：${LT.filter((_,i)=>a[i]).map(l=>l[1]).join('、')||'沒有'}">${LT.map((l,i)=>`<i class="${a[i]?'on':''}" title="${l[1]}：${a[i]?'亮':'沒亮'}">${l[0]}</i>`).join('')}</span>`,lamps=(s,x)=>lampH(light(s,H-1,x,PO(cond.pw)));
+// ---------- 共用畫面 ----------
+const pc=(v,d=1)=>{if(!fin(v))return'無';const t=Math.abs(v*100).toFixed(d);return(+t===0?'':v>0?'+':'−')+t+'%'},cl=v=>!fin(v)?'':v>=0?'up':'dn',UP=['#4a3247','#7d3644','#a93a44','#d92f3a'],DN=['#1d4650','#1a5f55','#177553','#068a4e'],col=(v,u)=>{if(!fin(v))return'#24435f';const z=Math.abs(v)/u,i=z<.35?0:z<1?1:z<2?2:3;return(v>=0?UP:DN)[i]},ug=()=>.011*Math.sqrt(N),us=()=>.026*Math.sqrt(N);
+const seg=(id,a,cur,f)=>{$(id).replaceChildren(...a.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>f(v);return b}))},lgd='<em>比大盤弱</em>'+[...DN].reverse().concat(UP).map(c=>`<span style="background:${c}"></span>`).join('')+'<em>比大盤強</em>';
+function tags(s,x){const t=[],o=s.i*H+H-1,z=PO(cond.pw),k=s.al&&s.al.ins&&s.al.ins.k;if(s.bad)t.push([s.bad,'r']);if(s.star)t.push(['★ 自選股','y']);if(lead(s.g,x).includes(s))t.push(['族群龍頭','']);if(gc[o]>=0)t.push([gc[o]?`${gc[o]} 天前黃金交叉`:'今天黃金交叉','b']);if(k)[['外資',k[0]],['投信',k[1]]].forEach(([w,d])=>{if(d>=3)t.push([`${w}連買 ${d} 天`,'']);if(d<=-3)t.push([`${w}連賣 ${-d} 天`,'r'])});if(s.al&&s.al.mg&&s.al.mg.n[0]>0)t.push(['券資比升高','r']);if(z[o]<0)t.push(['大量區壓在上面','r']);return t.map(([a,c])=>`<span class="z-tg ${c}">${a}</span>`).join('')}
+function lead(g,x){const key=N+'/'+g;if(lc[key])return lc[key];const l=mem[g],a=med(l.map(s=>amt[s.i*H+H-1]));return lc[key]=l.filter(s=>amt[s.i*H+H-1]>=a&&fin(x.ex[s.i*H+H-1])).sort((p,q)=>x.ex[q.i*H+H-1]-x.ex[p.i*H+H-1]).slice(0,Math.min(3,Math.ceil(l.length/8)))}
+function tree(it,x,y,w,h,out){if(!it.length)return;const s=it.reduce((a,b)=>a+b.z,0);let i=0;while(i<it.length){const side=Math.min(w,h),rest=it.slice(i).reduce((a,b)=>a+b.z,0),ar=w*h/rest;let r=[it[i]],sum=it[i].z;const worst=(r,sm)=>{const l=sm*ar/side;return Math.max(...r.map(q=>{const d=q.z*ar/l;return Math.max(d/l,l/d)}))};let b=worst(r,sum),j=i+1;while(j<it.length){const nr=[...r,it[j]],ns=sum+it[j].z,nb=worst(nr,ns);if(nb>b)break;r=nr;sum=ns;b=nb;j++}const l=sum*ar/side;let p=0;for(const q of r){const d=q.z*ar/l;if(w>=h)out.push([q,x,y+p,l,d]);else out.push([q,x+p,y,d,l]);p+=d}if(w>=h){x+=l;w-=l}else{y+=l;h-=l}i=j}}
+function draw(id,it,click){const el=$(id),W=el.clientWidth,Hh=el.clientHeight,o=[];if(!W)return;tree(it.sort((a,b)=>b.z-a.z),0,0,W,Hh,o);el.replaceChildren(...o.map(([q,x,y,w,h])=>{const b=document.createElement('button');b.type='button';const f=Math.max(11,Math.min(26,Math.max(12,Math.sqrt(w*h)/7.5),(w-(w<70?9:18))/q.t.length));b.style.cssText=`left:${x+1}px;top:${y+1}px;width:${Math.max(1,w-2)}px;height:${Math.max(1,h-2)}px;background:${q.c};font-size:${f}px;${w<46||h<30?'padding:0':w<70?'padding:3px 4px':''}`;const need=q.t.length*f+(w<70?7:12);if(w>46&&h>30){b.innerHTML=`<b>${esc(need>w?q.t.slice(0,Math.max(2,Math.floor((w-10)/f))):q.t)}</b>`+(h>f*2.6+8?`<span>${q.v}</span>`:'')+(q.x&&h>f*3.9+10&&w>q.x.length*12+8?`<i>${q.x}</i>`:'')}b.title=`${q.t} ${q.v}`;b.setAttribute('aria-label',`${q.t} ${q.v}`);b.onclick=()=>click(q);return b}))}
+// ---------- 1 版圖 ----------
+const lk=s=>`<button type="button" class="z-nm" data-s="${s.i}">${s.code} ${esc(s.name)}</button>`;
+const share=(g,f)=>mem[g].filter(s=>f(s.i*H+H-1)).length/mem[g].length;
+function goG(g){sel=g;foc=g;show('map');vMap();$('tab').scrollIntoView()}
+function vMap(){const x=X(N),k=H-1;$('m1').hidden=sel>=0;$('m2').hidden=sel<0;
+ if(sel<0){const r=x.rk[k],r5=x.rk[k-5],best=r.indexOf(1),mv=GN.map((_,g)=>r5[g]-r[g]),str=g=>{let d=0;while(d<k&&x.gx[g][k-d]>0)d++;return d};let a=GN.map((_,g)=>g).filter(g=>g!==best&&x.gx[g][k]>0).sort((p,q)=>mv[q]-mv[p])[0],z=GN.map((_,g)=>g).filter(g=>r5[g]<=17).sort((p,q)=>mv[p]-mv[q])[0];
+  $('tip').replaceChildren(...[['最強族群',best,`比大盤 ${pc(x.gx[best][k])}，連續 ${str(best)} 天贏大盤`],['剛轉強',a,`5 天前第 ${r5[a]} 名，今天第 ${r[a]} 名`],['退燒中',z,`5 天前第 ${r5[z]} 名，今天第 ${r[z]} 名`]].map(([t,g,s])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<small>${t}</small><b>${esc(GN[g])}</b><small>${s}</small>`;b.onclick=()=>goG(g);return b}));
+  seg('cm',[['比大盤','比大盤強弱'],['漲跌','實際漲跌'],['區','站上大量區'],['均','60MA 在上']],cm,v=>{cm=v;vMap()});
+  const zm=GN.reduce((a,_,g)=>{let z=0;for(let j=0;j<5;j++)z+=gm$[g][D-1-j];return a+z**.55},0)/170;draw('map',GN.map((t,g)=>{const P=cm==='區'?share(g,o=>PO(cond.pw)[o]===1):cm==='均'?share(g,o=>mab[o]===1):null,v=P!==null?P-.5:cm==='比大盤'?x.gx[g][k]:med(mem[g].map(s=>ret(s,D-1,N))),st=mem[g].filter(s=>s.star).length;let z=0;for(let j=0;j<5;j++)z+=gm$[g][D-1-j];return{t,v:P!==null?Math.round(P*100)+'%':pc(v),z:Math.max(z**.55,zm),c:col(v,P!==null?.1:ug()),x:`${P!==null?(cm==='區'?'的股票站上':'的股票在上'):Math.round(x.br[g][k]*100)+'% 贏大盤'}${st?` ★${st}`:''}`,g}}),q=>goG(q.g));return}
+ const g=sel,l=mem[g],e=s=>x.ex[s.i*H+k],am=s=>amt[s.i*H+k],W=l.reduce((a,s)=>a+(fin(e(s))?e(s)*am(s):0),0)/(l.reduce((a,s)=>a+am(s),0)||1),b=x.br[g][k],u=l.filter(s=>ret(s,D-1,N)>0).length,v=x.gx[g][k];
+ $('gt').textContent=`${GN[g]}　全部 ${l.length} 檔`;$('gv').textContent=W-v>ug()&&b<.55?'少數大型股獨撐':b>=.6?'全面走強':b>=.5?'過半走強':b<=.35?'全面偏弱':'強弱互見';
+ $('kp').innerHTML=[[`<b class="${cl(v)}">${pc(v)}</b>`,`比大盤（中間那一檔）`],[`<b>${Math.round(b*100)}%</b>`,'的股票贏大盤'],[`<b>${u} / ${l.length}</b>`,'檔上漲'],[`<b class="${cl(FL[g][k])}">${pc(FL[g][k],0)}</b>`,'成交占比，和平常比'],[`<b>${Math.round(share(g,o=>PO(cond.pw)[o]===1)*100)}%</b>`,'的股票站上大量區'],[`<b>${Math.round(share(g,o=>mab[o]===1)*100)}%</b>`,'的股票 60MA 在上']].map(([a,c])=>`<div>${a}<span>${c}</span></div>`).join('');
+ const ls=lead(g,x),lag=l.filter(s=>v>0&&e(s)<v*.5&&e(s)>-.03&&dist[s.i*H+k]>0&&am(s)>=.5&&!ls.includes(s)).sort((p,q)=>am(q)-am(p)).slice(0,5);$('ld').innerHTML=`<b>龍頭：</b>${ls.map(s=>lk(s)).join('、')}　　<b>還沒跟上：</b>${lag.length?lag.map(s=>lk(s)).join('、'):v>0?'目前沒有':'族群輸給大盤時不列'}`;
+ draw('smap',l.map(s=>({t:s.name,v:pc(e(s)),z:Math.max(am(s),.001)**.6,c:col(e(s),us()),s,x:s.star?'★ 自選股':s.bad||''})),q=>{det(q.s.i)});
+ $('lt').textContent='全部股票強弱';seg('so',[['由強到弱','由強到弱'],['由弱到強','由弱到強'],['亮燈','亮燈多的先'],['成交金額','成交金額大的先']],ord,z=>{ord=z;vMap()});rows()}
+const zt=s=>{const z=band(s,cond.pw);return!z?'天數不足':z.pos>0?`<span class="up">站上 ${pc(z.gap)}</span>`:z.pos<0?`<span class="dn">在下面 ${pc(z.gap)}</span>`:'在區內'};
+function rows(){const x=X(N),k=H-1,e=s=>val(x.ex[s.i*H+k]),q=$('q').value.trim(),l=mem[sel].filter(s=>!q||(s.code+' '+s.name).includes(q)).sort((a,b)=>ord==='成交金額'?amt[b.i*H+k]-amt[a.i*H+k]:ord==='亮燈'?cnt(light(b,k,x,PO(cond.pw)))-cnt(light(a,k,x,PO(cond.pw)))||e(b)-e(a):(e(b)-e(a))*(ord==='由強到弱'?1:-1)),mx=Math.max(.01,...mem[sel].map(s=>Math.abs(x.ex[s.i*H+k])).filter(fin));
+ $('tb').innerHTML=l.map(s=>{const o=s.i*H+k,v=x.ex[o],r=ret(s,D-1,N);return`<tr><td><button class="z-nm" data-s="${s.i}">${s.code} ${esc(s.name)}</button></td><td class="z-l"><span class="z-bx"><i style="${v>=0?'left:50%':'right:50%'};width:${fin(v)?Math.abs(v)/mx*50:0}%;background:${v>=0?'#e5484d':'#1f9d6b'}"></i></span></td><td class="${cl(v)}">${pc(v)}</td><td class="${cl(r)}">${pc(r)}</td><td>${zt(s)}</td><td>${!kn[o]?'天數不足':mab[o]?'<span class="up">在上</span>':'<span class="dn">在下</span>'}</td><td class="z-l">${lamps(s,x)}</td><td class="z-l">${tags(s,x)}</td></tr>`}).join('')||'<tr><td colspan="8">這個族群找不到這檔股票</td></tr>'}
+// ---------- 2 輪動 ----------
+function vRot(){const x=X(N),el=$('rs'),W=el.clientWidth,Hh=el.clientHeight;if(!W)return;const cx=W/2,cy=Hh/2,mx=.032*Math.sqrt(N),sq=(v,m)=>Math.sign(v)*Math.sqrt(Math.min(1,Math.abs(v)/m)),PX=v=>cx+sq(v,mx)*(cx-20),PY=v=>cy-sq(v,.35)*(cy-54),lab=W>820?ng:12;
+ const big=GN.map((_,g)=>g).sort((a,b)=>gm$[b][D-1]-gm$[a][D-1]),P=GN.map((t,g)=>{let z=0;for(let j=0;j<5;j++)z+=gm$[g][base+T-j]/tot[base+T-j];z/=5;const l=big.indexOf(g)<lab||g===foc;return{t,g,vx:x.gx[g][T],vy:FL[g][T],x:PX(x.gx[g][T]),y:PY(FL[g][T]),r:5+Math.sqrt(z)*(W>820?46:30),w:l?t.length*14+8:0,l}});
+ const keep=p=>{const L=p.vx>=0?cx+2:2,t=p.vy>=0;p.x=Math.max(L+p.r+2,Math.min(L+cx-6-p.r-p.w,p.x));p.y=Math.max(t?54+p.r:cy+4+p.r,Math.min(t?cy-4-p.r:Hh-54-p.r,p.y))};P.forEach(keep);
+ for(let q=0;q<260;q++){let mv=0;for(let i=0;i<ng;i++)for(let j=i+1;j<ng;j++){const a=P[i],b=P[j],ox=Math.min(a.x+a.r+a.w,b.x+b.r+b.w)-Math.max(a.x-a.r,b.x-b.r)+4,ha=a.l?Math.max(a.r,10):a.r,hb=b.l?Math.max(b.r,10):b.r,oy=Math.min(a.y+ha,b.y+hb)-Math.max(a.y-ha,b.y-hb)+2;if(ox>0&&oy>0){mv=1;if(oy<ox){const d=(a.y<=b.y?-1:1)*oy/2;a.y+=d;b.y-=d}else{const d=(a.x<=b.x?-1:1)*ox/2;a.x+=d;b.x-=d}keep(a);keep(b)}}if(!mv)break}
+ const Q=[[cx,0,'#4a2f45','領先','又強、錢也進來',W-14,'end',30,50],[0,0,'#4b4430','轉強','還沒贏，錢先進來',14,'start',30,50],[cx,cy,'#2c3f55','轉弱','還贏，但錢在離開',W-14,'end',Hh-16,Hh-38],[0,cy,'#173f4b','落後','又弱、沒人買',14,'start',Hh-16,Hh-38]];
+ let h=Q.map(([a,b,c,t,s,tx,an,y1,y2])=>`<rect x="${a+1}" y="${b+1}" width="${cx-2}" height="${cy-2}" rx="6" fill="${c}"/><text x="${tx}" y="${y1}" text-anchor="${an}" style="font-size:20px;font-weight:700;fill:#f2f7fc">${t}</text><text x="${tx}" y="${y2}" text-anchor="${an}" style="font-size:14px;fill:#cfdcea">${s}</text>`).join('')+`<text x="${cx-10}" y="${Hh-12}" text-anchor="end" style="font-size:14px;fill:#cfdcea">← 輸大盤</text><text x="${cx+10}" y="${Hh-12}" style="font-size:14px;fill:#cfdcea">贏大盤 →</text>`;
+ const F=P.find(p=>p.g===foc),tr=[];for(let j=10;j>0;j-=2)if(T-j>=0)tr.push([PX(x.gx[foc][T-j]),PY(FL[foc][T-j])]);tr.push([F.x,F.y]);h+=`<polyline points="${tr.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#ffcf4a" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>${tr.slice(0,-1).map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${2+i*.6}" fill="#ffcf4a"/>`).join('')}`;
+ h+=P.sort((a,b)=>b.r-a.r).map(p=>{const me=p.g===foc;return`<g role="button" tabindex="0" data-g="${p.g}" aria-label="${p.t} 比大盤 ${pc(p.vx)}"><title>${p.t} ${pc(p.vx)}</title><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${col(p.vx,ug())}" stroke="${me?'#ffcf4a':'#cfdcea'}" stroke-width="${me?3:1}"/>${p.l?`<text x="${(p.x+p.r+5).toFixed(1)}" y="${(p.y+5).toFixed(1)}" style="font-size:14px;font-weight:${me?700:400};fill:${me?'#ffcf4a':'#f2f7fc'}">${p.t}</text>`:''}</g>`}).join('');el.innerHTML=h;
+ el.querySelectorAll('g').forEach(e=>{const f=()=>{foc=+e.dataset.g;vRot();grid()};e.onclick=f;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();f()}}});
+ const q=(x.gx[foc][T]>=0?FL[foc][T]>=0?'領先':'轉弱':FL[foc][T]>=0?'轉強':'落後');$('dy').textContent=T===H-1?'今天':H-1-T+' 天前';$('sc').value=T-(H-21);
+ $('inf').innerHTML=`<span><b>${GN[foc]}：${q}。</b>${N===1?'當天':N+' 天'}比大盤 ${pc(x.gx[foc][T])}，成交占比和平常比 ${pc(FL[foc][T],0)}，第 ${x.rk[T][foc]} 名。黃線是最近 10 天走過的路。</span>`;const b=document.createElement('button');b.className='z-bt';b.textContent='看這個族群的股票';b.onclick=()=>goG(foc);$('inf').append(b)}
+function grid(){const x=X(N),k=H-1,o=GN.map((_,g)=>g).sort((a,b)=>x.rk[k][a]-x.rk[k][b]),el=$('gr');el.style.gridTemplateColumns='32px 100px repeat(20,1fr) 70px 64px';el.innerHTML=o.map(g=>{const d=x.rk[k-5][g]-x.rk[k][g];let h=`<em class="mute" style="text-align:left">${x.rk[k][g]}</em><button type="button" data-g="${g}" style="${g===foc?'color:#ffcf4a;font-weight:700':''}">${GN[g]}</button>`;for(let j=19;j>=0;j--)h+=`<span title="${j?j+' 天前':'今天'} ${pc(x.gx[g][k-j])}" style="background:${col(x.gx[g][k-j],ug())}"></span>`;return h+`<em class="${cl(x.gx[g][k])}">${pc(x.gx[g][k])}</em><em class="${d>0?'up':d<0?'dn':'mute'}">${d>0?'↑ '+d:d<0?'↓ '+-d:'持平'}</em>`}).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{foc=+b.dataset.g;vRot();grid();$('rs').scrollIntoView({block:'center'})})}
+function stop(){clearInterval(tm);tm=null;$('pl').textContent='▶︎ 播放 20 天'}
+$('pl').onclick=()=>{if(tm)return stop();T=H-21;vRot();$('pl').textContent='■︎ 停止';tm=setInterval(()=>{T++;vRot();if(T>=H-1)stop()},420)};$('sc').oninput=e=>{if(tm)stop();T=H-21+ +e.target.value;vRot()};
+// ---------- 3 強勢股 ----------
+const SL=[['s','股票比大盤多漲',0,40,1,v=>v+'% 以上'],['v','最近量是平常的',.5,3,.1,v=>v<=.5?'不限':(+v).toFixed(1)+' 倍以上'],['a','每天平均成交金額',0,5,1,v=>['1,000 萬','3,000 萬','5,000 萬','1 億','3 億','10 億'][v]+'以上'],['g','族群比大盤多漲',0,20,1,v=>v+'% 以上'],['w','族群裡贏大盤的股票',0,90,5,v=>v+'% 以上']],CK=[['up','股票自己也要上漲'],['ma','站在 20 日均線之上'],['po','站上大量區（分價圖）'],['su','近 5 天有飆股訊號（策略二）'],['gr','只看強勢族群裡的股票']],mine=()=>{pre='自訂';chg()};
+$('sl').innerHTML=SL.slice(0,3).map(slH).join('');$('sg').innerHTML=SL.slice(3).map(slH).join('');$('ckb').innerHTML=CK.map(([k,t])=>`<label class="z-ck"><input type="checkbox" id="s5-c-${k}"> ${t}</label>`).join('');
+function slH([k,t,a,b,s]){return`<label class="z-f" for="s5-r-${k}">${t}<b id="s5-b-${k}"></b><input type="range" id="s5-r-${k}" min="${a}" max="${b}" step="${s}"></label>`}
+SL.forEach(([k])=>$('r-'+k).oninput=e=>{cond[k]=+e.target.value;mine()});CK.forEach(([k])=>$('c-'+k).onchange=e=>{cond[k]=e.target.checked;mine()});
+function chg(){L=null;save();vStk()}
+function spark(s){const W=60,t0=D-W,p=s.p[cond.pw],c=Array.from({length:W},(_,i)=>s.c[t0+i]),f0=c.findIndex(v=>v>0),m=c.map((_,i)=>c[f0]*M[s.m][t0+i]/M[s.m][t0+f0]),al=[...c,...m].filter((v,i)=>v>0&&i%W>=f0);if(p)al.push(p.a,p.b);const lo=Math.min(...al),hi=Math.max(...al),Y=v=>74-(v-lo)/((hi-lo)||1)*70,f=l=>l.map((v,i)=>i<f0||!v?'':`${(i*176/(W-1)).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');let h='';
+ if(p){h=`<rect x="0" y="${Y(p.b).toFixed(1)}" width="240" height="${Math.max(3,Y(p.a)-Y(p.b)).toFixed(1)}" fill="#ff5c8a" opacity=".35"/>`;for(let i=0;i<40;i++){const y1=Y(p.lo+(i+1)*p.st),y0=Y(p.lo+i*p.st);if(y0<2||y1>76)continue;h+=`<rect x="186" y="${y1.toFixed(1)}" width="${(p.v[i]/15*54).toFixed(1)}" height="${(y0-y1+.4).toFixed(1)}" fill="${i===p.m?'#ff5c8a':'#5f83a6'}"/>`}}
+ return`<svg viewBox="0 0 240 78" preserveAspectRatio="none" role="img" aria-label="近 60 天走勢與分價圖，粉紅色是大量區">${h}<polyline points="${f(m)}" fill="none" stroke="#a9bfd4" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/><polyline points="${f(c)}" fill="none" stroke="#ffcf4a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function vStk(){if(!L)list();const{on,out,x,z}=L,k=H-1;SL.forEach(([c,,,,,f])=>{$('r-'+c).value=cond[c];$('b-'+c).textContent=f(cond[c])});CK.forEach(([c])=>$('c-'+c).checked=cond[c]);$('sg').hidden=!cond.gr;
+ seg('c-pw',[60,120,240].map(v=>[v,v+' 天']),cond.pw,v=>{cond.pw=v;mine()});seg('c-mx',['不限','60MA 在上','剛黃金交叉'].map(v=>[v,v]),cond.mx,v=>{cond.mx=v;mine()});seg('c-out',[[60,'跌破 60 日均線'],[20,'稍微轉弱就離開']],cond.out,v=>{cond.out=v;mine()});
+ $('oh').textContent=cond.out===60?'上榜之後，收盤跌破 60 日均線才離開。這樣進出比較少，回測成績明顯較好。':'上榜之後，跌破 20 日均線、不再贏大盤或跌破大量區就離開。進出很頻繁，手續費和稅會吃掉大部分成績。';
+ seg('ps',[...Object.keys(PS).map(p=>[p,p]),...(pre==='自訂'?[['自訂','自訂']]:[])],pre,p=>{if(p==='自訂')return;pre=p;cond=PS[p](BASE(N));chg()});
+ let c=S;const fs=[['全部股票',n]];for(const[t,f]of used()){c=c.filter(s=>f(s,s.i*H+k,x,k,z));fs.push([t,c.length])}$('fn').innerHTML=fs.map(([t,v])=>`<span>${t}</span><i style="width:${v/n*100}%"></i><span>${v.toLocaleString()}</span>`).join('');
+ const all=S.filter(s=>on[s.i*H+k]),nw=all.filter(s=>on[s.i*H+k]===1).length,F={全部:()=>1,今天新上榜:s=>on[s.i*H+k]===1,'亮 5 盞以上':s=>cnt(light(s,k,x,z))>=5,剛黃金交叉:s=>gc[s.i*H+k]>=0,法人有買:s=>ins[s.i*H+k]>0,我的自選股:s=>s.star},pick=all.filter(F[flt]||F.全部);
+ $('ct').textContent=`名單上 ${all.length} 檔，今天新上榜 ${nw} 檔，離開 ${out.length} 檔`;seg('ft',Object.keys(F).map(f=>[f,f]),flt,f=>{flt=f;more={};vStk()});$('ex').onclick=()=>{CUR=pick.map(s=>s.al).filter(Boolean);csv()};
+ const B=[[],[],[]];pick.forEach(s=>B[stage(s.i*H+k,on[s.i*H+k])].push(s));
+ $('g3').replaceChildren(...B.map((l,i)=>{l.sort((a,b)=>cnt(light(b,k,x,z))-cnt(light(a,k,x,z))||val(x.ex[b.i*H+k])-val(x.ex[a.i*H+k]));const d=document.createElement('div'),m=more[i]||5;d.innerHTML=`<div class="z-st" style="background:${SC[i]};color:#06213a">${SN[i]}　${l.length} 檔<small>${SD[i]}</small></div>`+(l.slice(0,m).map(s=>{const o=s.i*H+k;return`<div class="z-ca" data-s="${s.i}" role="button" tabindex="0"><div class="z-n"><span>${s.code} ${esc(s.name)}</span><span class="${cl(x.ex[o])}">${pc(x.ex[o])}</span></div><span class="mute">${GN[s.g]}，${days(on[o])}，自己 ${pc(ret(s,D-1,N))}</span>${spark(s)}${lamps(s,x)}<div style="margin-top:6px">大量區 ${zt(s)}</div><div>${on[o]===1?'<span class="z-tg y">今天新上榜</span>':''}${tags(s,x)}</div></div>`}).join('')||'<p class="mute" style="padding:12px 2px">目前沒有</p>');if(l.length>m){const b=document.createElement('button');b.type='button';b.className='z-bt';b.style.cssText='width:100%;margin-top:10px';b.textContent=`再看 ${Math.min(10,l.length-m)} 檔`;b.onclick=()=>{more[i]=m+10;vStk()};d.append(b)}return d}));
+ $('ou').innerHTML=out.sort((a,b)=>b.d-a.d).map(({s,why,d,e})=>{const r=s.c[D-1]/s.c[base+e]-M[s.m][D-1]/M[s.m][base+e];return`<tr><td>${lk(s)}</td><td class="z-l">${GN[s.g]}</td><td class="z-l">${why}</td><td>${d>=H-1?'超過 '+(H-1):d} 天</td><td class="${cl(r)}">${pc(r)}</td></tr>`}).join('')||'<tr><td colspan="5">今天沒有股票離開名單</td></tr>'}
+const days=d=>d>=H?`上榜超過 ${H-1} 天`:`上榜第 ${d} 天`;
+// ---------- 4 成績單 ----------
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,p1=v=>v==null?'無':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(Math.abs(v)>=100?0:1)+'%',p2=v=>v==null?'無':pc(v/100,2),dt10=s=>s.replace(/-/g,'/');
+function hbar(id,l){const mx=Math.max(.1,...l.map(r=>Math.abs(r[1]||0)))*2.6;$(id).innerHTML=l.map(([t,v,c])=>`<b>${t}</b><div class="z-z">${v==null?'<span style="left:calc(50% + 8px)">次數不足</span>':`<i style="${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)/mx*50}%;background:${v>=0?'#e5484d':'#1f9d6b'}"></i><span style="${v>=0?`left:calc(${50+Math.abs(v)/mx*50}% + 8px)`:`right:calc(${50+Math.abs(v)/mx*50}% + 8px)`}">${p2(v)}</span>`}</div><span class="mute">${c}</span>`).join('')}
+const LC=['#ffcf4a','#8fd3ff','#a9bfd4'],LN=['照名單買賣','含息大盤','隨便買'];
+function curveG(z){const el=$('cu'),W=el.clientWidth,Hh=el.clientHeight;if(!W)return;const m=z.t.length,all=z.c.flat(),lo=Math.min(...all)*.96,hi=Math.max(...all)*1.03,R=W>600?126:92,Y=v=>12+(1-(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo)))*(Hh-44),PX=i=>i/(m-1)*(W-R);let h='';
+ [.25,.5,1,2,4,8].filter(v=>v>lo&&v<hi).forEach(v=>h+=`<line x1="0" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#24435f"/><text x="4" y="${Y(v)-5}" style="font-size:13px;fill:#a9bfd4">${v===1?'起點':v>1?v+' 倍':'剩 '+v*100+'%'}</text>`);let y0='';z.t.forEach((d,i)=>{const y=d.slice(0,4);if(y!==y0&&i){h+=`<text x="${PX(i)}" y="${Hh-8}" text-anchor="middle" style="font-size:13px;fill:#a9bfd4">${y}</text>`}y0=y});
+ z.c.forEach((c,q)=>h+=`<polyline fill="none" stroke="${LC[q]}" stroke-width="${q?2:3}" ${q===2?'stroke-dasharray="5 4"':''} points="${c.map((v,i)=>PX(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`);
+ const e=z.c.map((c,q)=>({q,y:Y(c[m-1])+5,v:z.sum[q][0]})).sort((a,b)=>a.y-b.y);e.forEach((a,i)=>{if(i&&a.y<e[i-1].y+36)a.y=e[i-1].y+36});const ov=Math.max(0,e[2].y+18-(Hh-20));e.forEach(a=>h+=`<text x="${W-R+8}" y="${a.y-ov}" style="font-size:14px;font-weight:700;fill:${LC[a.q]}">${LN[a.q]}</text><text x="${W-R+8}" y="${a.y-ov+17}" style="font-size:14px;fill:#f2f7fc">${p1(a.v)}</text>`);el.innerHTML=h}
+function vRec(){if(!L)list();const st=Q.study,z=st&&st[pre+'-'+N],ok=!!z;$('no').hidden=ok;$('yes').hidden=!ok;
+ if(!ok){$('no').innerHTML=st?`<p>多年回測有「寬鬆、建議、嚴格」配「5、10、20、60 天」。您現在用的是「${pre}、${N} 天」，所以只能看下面近 80 天的結果。</p>`:'<p>多年回測這次沒有算成功，請等下一次更新。下面近 80 天的結果不受影響。</p>';if(st){const b=document.createElement('button');b.type='button';b.className='z-bt';b.textContent='看「建議、20 天」的多年回測';b.onclick=()=>{pre='建議';setN(NDAY)};$('no').append(b)}}
+ else{const[a,b,c]=z.sum,yrs=Math.max(1,(z.t.length-1)*5/245),yr=v=>(1+v/100)**(1/yrs)-1,cmp=(x,y,w)=>x-y>w?1:x-y<-w?-1:0,A1=cmp(yr(a[0]),yr(b[0]),.02),A2=cmp(a[1]/100,b[1]/100,.05),A3=cmp(yr(a[0]),yr(c[0]),.02),hd=!A1&&!A2?'和大盤差不多，沒有明顯贏':A1>=0&&A2>=0?'過去贏過大盤':A1<=0&&A2<=0?'沒有贏過大盤':'有時贏、有時輸大盤';
+  $('vd').innerHTML=`<b>${hd}</b>「${pre}、${N} 天」從 ${dt10(z.from)} 到 ${dt10(z.to)}，每天照名單買賣、扣掉成本，總共 <b class="${cl(a[0])}">${p1(a[0])}</b>。同期${z.tr?'含息':''}大盤 <b>${p1(b[0])}</b>，成交夠大的股票隨便買 <b>${p1(c[0])}</b>。${A3>0?'比隨便買好很多，':A3<0?'比隨便買還差，':'和隨便買差不多，'}但最大跌幅 ${z.sum[0][2].toFixed(0)}%，大盤是 ${z.sum[1][2].toFixed(0)}%。這份名單適合當觀察清單，過去的成績不代表以後。`;
+  curveG(z);$('sm').innerHTML=LN.map((t,q)=>`<tr><td><span style="color:${LC[q]}">━</span> ${t}</td>${z.sum[q].slice(0,2).map(v=>`<td class="${cl(v)}">${p1(v)}</td>`).join('')}<td>−${z.sum[q][2].toFixed(1)}%</td>${z.years.map(y=>`<td class="${cl(y[q+1])}">${p1(y[q+1])}</td>`).join('')}</tr>`).join('');$('smh').innerHTML=`<tr><th>做法</th><th>全期</th><th>近一年</th><th>最大跌幅</th>${z.years.map(y=>`<th>${y[0]}</th>`).join('')}</tr>`;$('sv').textContent=`平均同時有 ${Math.round(z.avg)} 檔在名單上，每檔平均待 ${Math.round(z.hold)} 個交易日。「隨便買」是成交夠大的股票全部平均買，沒有扣成本。`;
+  $('hh').innerHTML=['5','10','20','60'].map(h=>{const q=z.h[h],o=q.一般股票;return`<tr><td>${h} 天</td>${['前段','近一年'].map(t=>`<td class="${cl(q[t].avg)}">${p2(q[t].avg)}</td><td class="mute">${p2(o[t].avg)}</td>`).join('')}<td>${(q.前段.n+q.近一年.n).toLocaleString()} 次</td></tr>`}).join('');
+  const w=(c,v)=>c.n<100?null:v;hbar('h1',z.count.map(([t,q])=>[t,w(q,q.avg),q.n.toLocaleString()+' 次']));hbar('h2',z.light.map(([t,x,y],i)=>[LT[i][0]+'　'+t,x,'近一年 '+(y==null?'不足':p2(y))]));hbar('hb',z.stage.map(([t,q])=>[t,w(q,q.avg),q.n.toLocaleString()+' 次']))}
+ $('wy').hidden=!(st&&st.ways);if(st&&st.ways)$('wt').innerHTML=st.ways.map((r,i)=>`<tr${i?'':' style="font-weight:700"'}><td>${r[0]}</td><td class="${cl(r[1])}">${p1(r[1])}</td><td class="${cl(r[2])}">${p1(r[2])}</td><td>−${r[3].toFixed(1)}%</td><td>${Math.round(r[4])} 天</td></tr>`).join('');
+ const{on,ent}=L;$('rc').innerHTML=[5,10,20].map(h=>{const a=ent.map(({s,k})=>fwd(s,k,h)).filter(fin),m=avg(a),w=a.filter(v=>v>0).length;return`<div><span class="mute">上榜 ${h} 天後，平均比大盤</span>${a.length<30?`<b class="z-v">次數不足</b><span>只有 ${a.length} 次，不足 30 次不列平均</span>`:`<b class="z-v ${cl(m)}">${pc(m,2)}</b><span>${a.length.toLocaleString()} 次裡有 ${Math.round(w/a.length*100)}% 贏大盤</span>`}</div>`}).join('');
+ const r=Q.real,q=r&&r.h&&r.h[20];$('rr').textContent=r?`真實紀錄：從 ${dt10(r.from)} 開始，每天存下「建議、20 天」的名單，已累積 ${r.days} 天、新上榜 ${r.new} 次。`+(q&&q.n>=30?`上榜 20 天後平均比大盤 ${p2(q.avg)}，${q.win}% 贏大盤。`:'滿 30 次、20 天後才會顯示成績。'):'';
+ const c=v=>v===null?'<td class="mute">還沒到</td>':fin(v)?`<td class="${cl(v)}">${pc(v)}</td>`:'<td class="mute">買不到</td>';$('rl').innerHTML=[...ent].sort((a,b)=>b.k-a.k).filter(e=>e.k<H-5).slice(0,30).map(({s,k})=>`<tr><td>${Q.days[base+k].slice(5).replace('-','/')}</td><td class="z-l">${lk(s)}</td><td class="z-l">${GN[s.g]}</td>${[5,10,20].map(h=>c(fwd(s,k,h))).join('')}<td class="z-l">${on[s.i*H+H-1]?'還在名單上':'已離開'}</td></tr>`).join('')||'<tr><td colspan="7">這組條件近 80 天沒有股票上榜</td></tr>'}
+// ---------- 個股：借用網站原本的個股圖表 ----------
+const box=$('dt'),home=document.querySelector('main'),dEl=document.getElementById('det');let win0='';
+function det(i){const s=S[i];if(!s)return;if(!s.al){toast(`${s.code} 今天沒有完整資料，無法開圖表`);return}win0=GS().win;GS().win=String(cond.pw);$('db').append(dEl);if(!box.open)box.showModal();winSeg();box.scrollTop=0;GO(s.al)}
+function winSeg(){seg('dw',[['60','60 天'],['120','120 天'],['240','240 天']],GS().win,v=>{GS().win=v;winSeg();GR()})}
+box.addEventListener('close',()=>{GS().win=win0;dEl.hidden=true;home.append(dEl);GC();if(GS().src==='c')view()});
+$('dx').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
+const hit=e=>{const b=e.target.closest&&e.target.closest('[data-s]');return b&&b.closest('#s5')?b:null};
+document.addEventListener('click',e=>{const b=hit(e);if(b)det(+b.dataset.s)});document.addEventListener('keydown',e=>{const b=hit(e);if(b&&b.classList.contains('z-ca')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();det(+b.dataset.s)}});
+function find(){const q=$('find').value.trim();if(!q)return;const c=q.split(' ')[0],s=S.find(s=>s.code===c)||S.find(s=>s.name===q)||S.find(s=>(s.code+s.name).includes(q));if(s){$('find').value='';det(s.i)}else toast('找不到這檔股票。今天停牌或上市不久的股票，請到「全部股票」查')}
+$('fb').onclick=find;$('find').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
+$('lx').innerHTML=`<div class="z-row z-lx"><b>七盞燈：亮越多，條件越齊</b>${LT.map(l=>`<span title="${l[2]}"><span class="z-lp"><i class="on">${l[0]}</i></span> ${l[1]}</span>`).join('')}</div>`;
+// ---------- 切換 ----------
+const TB=[['map','今日版圖','誰強誰弱，點進去看全部股票',()=>vMap()],['rot','族群輪動','錢正在往哪裡跑',()=>{vRot();grid()}],['stk','強勢股','自動篩選，條件可以改',()=>vStk()],['rec','成績單','這套條件過去準不準',()=>vRec()]];let tab='map';
+$('tab').replaceChildren(...TB.map(([k,t,d])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.t=k;b.innerHTML=`${t}<small>${d}</small>`;b.onclick=()=>{if(k==='map')sel=-1;show(k);render();save()};return b}));
+function show(k){tab=k;if(tm&&k!=='rot')stop();TB.forEach(([i])=>$('p-'+i).hidden=i!==k);$('tab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k))}
+function render(){TB.find(t=>t[0]===tab)[3]()}
+function save(){try{localStorage.setItem('gc-s5',JSON.stringify({N,cond,pre,tab}))}catch(e){}}
+function setN(v){N=v;if(pre!=='自訂')cond=PS[pre](BASE(N));L=null;more={};head();save();render()}
+function head(){seg('per',[1,3,5,10,20,60].map(v=>[v,v===1?'今天':v+' 天']),N,setN);$('nd').value=N;const up=m=>{let a=0;for(let q=0;q<60;q++)a+=M[m][D-1-q];return M[m][D-1]>=a/60?'60 日線上':'60 日線下'};$('mk').innerHTML=`<span class="mute">同期大盤</span> 上市 <b class="${cl(ms(0,D-1,N))}">${pc(ms(0,D-1,N))}</b> <span class="mute">${up(0)}</span>　上櫃 <b class="${cl(ms(1,D-1,N))}">${pc(ms(1,D-1,N))}</b> <span class="mute">${up(1)}</span>`;
+ const bad=S.filter(s=>s.bad).length,old=Q.date!==GD().date;$('dd').textContent=`資料日期 ${dt10(Q.date)}${old?'（和股價日期不同，可能更新失敗）':''}，法人到 ${Q.insday?dt10(Q.insday):'尚無'}${bad?`，處置與注意股 ${bad} 檔有標示`:''}`;$('bar').style.top=innerWidth>800?document.getElementById('note').offsetHeight+'px':''}
+$('nd').onchange=e=>setN(e.target.value===''?NDAY:Math.max(1,Math.min(60,Math.round(+e.target.value))));$('bk').onclick=()=>{sel=-1;$('q').value='';vMap();$('tab').scrollIntoView()};$('q').oninput=()=>rows();$('lg').innerHTML=$('lg2').innerHTML=lgd;
+try{const z=JSON.parse(localStorage.getItem('gc-s5'));if(z&&z.cond&&z.N>=1&&z.N<=60){N=Math.round(z.N);pre=PS[z.pre]||z.pre==='自訂'?z.pre:'建議';cond=pre==='自訂'?{...BASE(N),...z.cond}:PS[pre](BASE(N));if(TB.some(t=>t[0]===z.tab))tab=z.tab}}catch(e){}
+const wait=t=>{$('wait').hidden=false;$('wait').textContent=t;$('app').hidden=true};
+let busy=false;
+async function view(){if(ERR)return wait(ERR);if(!ALL){wait('載入全部股票中');return loadAll()}if(!Q){if(busy)return;busy=true;wait('載入強勢族群資料中');try{const r=await fetch('data/chip.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await dec(await r.json(),KEY);if(j.fail||!j.code)ERR=j.fail||'強勢族群還在等新版資料，請等下一次更新完成後再看。其他策略不受影響。';else{load(j);foc=X(N).rk[H-1].indexOf(1)}}catch(e){busy=false;console.error(e);return wait('強勢族群資料載入失敗，請再按一次「策略五」。其他策略不受影響。')}busy=false;if(GS().src!=='c')return;if(ERR)return wait(ERR)}
+ const w=GW(),st=new Set([...w[1],...w[2],...w[3]]);S.forEach(s=>s.star=st.has(s.code));$('wait').hidden=true;$('app').hidden=false;head();show(tab);render()}
+let wd=0;new ResizeObserver(()=>{const w=$('app').clientWidth;if(w&&w!==wd){const f=wd;wd=w;if(f&&Q&&!box.open)render()}}).observe($('app'));
+// 個股頁上方的檢查表：策略五用目前條件，其他頁用每天算好的建議條件
+function card(a){const i=Q&&GS().src==='c'?S.findIndex(s=>s.code===a.code):-1,s=S[i];if(!s&&!a.cs)return'<h3>七盞燈</h3><p class="hint">這檔沒有族群或足夠的價格資料，無法檢查。</p>';
+ const l=s?light(s,H-1,X(N),PO(cond.pw)):a.cs.l,g=s?GN[s.g]:a.cs.g,d=s?(L||list()).on[s.i*H+H-1]:a.cs.d,c=s?`${pre}、${N} 天`:'建議、20 天';
+ return`<h3>七盞燈　亮 ${cnt(l)} 盞</h3><div class="ll">${LT.map((q,k)=>`<div class="${l[k]?'on':''}" title="${q[2]}"><b>${q[0]}</b>${q[1]}</div>`).join('')}</div><p class="hint">${esc(g)}${s?`族群第 ${X(N).rk[H-1][s.g]} 名，${N===1?'今天':N+' 天'}比大盤 ${pc(X(N).ex[s.i*H+H-1])}。`:'。'}${d?`在強勢股名單上（${c}），${days(d)}。`:`不在強勢股名單上（${c}）。`}${s&&s.bad?`交易所公布：${s.bad}，買賣可能受限。`:''}</p>`}
+const text=a=>a.cs?`${a.cs.g}，亮 ${cnt(a.cs.l)} 盞燈`:'沒有族群資料';
+return{view,card,text,fail:wait,test:()=>({S,L:L||list(),X:X(N),N,cond,pre,H,D,light:s=>light(s,H-1,X(N),PO(cond.pw)),fwd,set:(n,c)=>{N=n;cond=c;pre='自訂';L=null;list()}})}})();
+function cDraw(){const w=$('cx');if(!cur||S.src!=='c'&&S.src!=='all'){w.hidden=true;return}w.hidden=false;w.innerHTML=S5.card(cur)}
+window.s5test=S5.test;      // 自動測試用
 
 $('q').oninput=list;if(S.src[0]==='w')$('grp').value=S.src[1];segs();
 let w0=0;new ResizeObserver(()=>{const w=$('det').clientWidth;if(w&&w!==w0){w0=w;draw()}}).observe($('det'));
