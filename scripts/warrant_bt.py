@@ -1,4 +1,4 @@
-"""策略六回測：權證突然被淨買的股票，之後有沒有比較好。只輸出統計數字（bt6.json），不含股票代號。"""
+"""策略六回測：權證突然被淨買的股票，之後有沒有比較好。只輸出統計數字（bt6.json），不含股票代號。初步版（約 1 年半）。"""
 import gzip, json, sys, time, warnings
 from collections import Counter
 from pathlib import Path
