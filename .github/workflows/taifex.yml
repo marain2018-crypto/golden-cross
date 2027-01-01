@@ -21,4 +21,4 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add taifex_check.json && git commit -m "期交所資料初測 [skip ci]" && git pull --rebase -q origin s5-backtest && git push origin HEAD:s5-backtest
+          git add taifex_check*.json && git commit -m "期交所資料初測 [skip ci]" && git pull --rebase -q origin s5-backtest && git push origin HEAD:s5-backtest
