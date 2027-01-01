@@ -15,6 +15,7 @@ import chip
 import inst
 import margin
 import opt
+import warrant
 from indicators import analyse
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
@@ -196,6 +197,31 @@ def download(tickers):
     return res
 
 
+def warrants(vault, is_demo, names, data, day):
+    """策略六。失敗時頁面顯示原因，不沿用前一天的名單；已抓的歷史不會遺失。回傳 (每檔摘要, 資料日期)。"""
+    try:
+        err = None
+        if is_demo:
+            hist = warrant.demo(names, data, day)
+        else:
+            hist = warrant.start(load_old(vault, "wrhist.json"), vault)
+            vault.write(OUT / "wrhist.json", hist)            # 先原樣寫回，後面就算失敗也不會遺失
+            days = [d.strftime("%Y-%m-%d") for d, n in sorted(Counter(i for x in data.values() for i in x.index[-warrant.KEEP - 5:]).items())
+                    if d <= day and n > len(data) * .5]
+            hist, err = warrant.update(hist, days, {v[0]: v[1] for v in names.values()})
+            vault.write(OUT / "wrhist.json", hist)
+        page, each = warrant.page(hist, names, data, err)
+        vault.write(OUT / "wr.json", page)
+        return each, page["date"]
+    except Exception as e:
+        import traceback
+        at = traceback.extract_tb(e.__traceback__)[-1]
+        why = f"{type(e).__name__} {e}（{Path(at.filename).name} {at.lineno}）"
+        warrant.note("error", why)
+        vault.write(OUT / "wr.json", {"fail": f"{day:%Y-%m-%d} 的權證追蹤沒有算成功。為避免誤用，不顯示前一天的名單，請等下一次更新。原因：{why[:300]}"})
+        return {}, None
+
+
 def demo():
     """產生虛構股票，挑出近期黃金交叉者。"""
     rng = np.random.default_rng(60240)
@@ -287,13 +313,14 @@ def main():
     rows.sort(key=lambda x: (x["ago"], -x["lots"]))
     everything.sort(key=lambda x: x["code"])
     each, chip_date = strong(vault, is_demo, names, data, flows, day, sig, vps)
+    wr, wr_date = warrants(vault, is_demo, names, data, day)
     for x in everything:
-        x["cs"] = each.get(x["code"])
+        x["cs"], x["wa"] = each.get(x["code"]), wr.get(x["code"])
     vault.write(OUT / "all.json", everything)
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
-                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date}}
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date}}
     vault.write(OUT / "latest.json", meta)
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 
