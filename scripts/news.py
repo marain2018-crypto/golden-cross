@@ -251,6 +251,8 @@ def schedule(ff, extra, acts, prev=None, now=None):
         o = next((e for e in ev if e["d"] == x["d"] and (e["k"] == x.get("k") or e["n"] == x["n"])), None)
         if o is None and x.get("t"):
             o = {"k": x.get("k") or "add:" + x["n"], "d": x["d"], "t": x["t"], "a": "台", "p": 2, "hi": "", "lo": "", "w": "", "u": "", "pv": "", "fc": "", "ac": ""}
+            if x.get("k") in cal.TYPE:                       # 每月固定的項目：說明沿用既有的
+                _, o["a"], o["p"], _, o["hi"], o["lo"], o["w"], o["u"] = cal.TYPE[x["k"]]
             o["ts"] = int(datetime.fromisoformat(f"{x['d']}T{x['t'] if ':' in x['t'] else '00:00'}:00+08:00").timestamp())
             ev.append(o)
         if o:
