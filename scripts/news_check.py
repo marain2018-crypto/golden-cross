@@ -1,23 +1,47 @@
-"""策略九來源測試（第四次）：各新聞來源多即時。最新一則距離現在幾分鐘、過去 24 小時幾則。被擋就記下來，不繞過。"""
-import json, re, time, requests
-from email.utils import parsedate_to_datetime
-U = {"User-Agent": "Mozilla/5.0 (compatible; personal-dashboard)", "Origin": "https://marain2018-crypto.github.io"}; out = {}
-CN = "https://feeds.feedburner.com/rsscna/"; UD = "https://money.udn.com/rssfeed/news/1001/"
-S = {"中央社產經": CN + "finance", "中央社國際": CN + "intworld", "中央社兩岸": CN + "mainland", "中央社科技": CN + "technology", "中央社政治": CN + "politics", "經濟日報要聞": UD + "10846?ch=money", "經濟日報國際": UD + "5588?ch=money", "經濟日報證券": UD + "5590?ch=money", "經濟日報產業": UD + "5591?ch=money", "經濟日報兩岸": UD + "5589?ch=money",
-     "自由財經": "https://news.ltn.com.tw/rss/business.xml", "自由國際": "https://news.ltn.com.tw/rss/world.xml", "ETtoday財經": "https://feeds.feedburner.com/ettoday/finance", "Yahoo台股": "https://tw.stock.yahoo.com/rss?category=tw-market", "Yahoo國際": "https://tw.stock.yahoo.com/rss?category=intl-markets", "CNBC頭條": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "CNBC經濟": "https://www.cnbc.com/id/20910258/device/rss/rss.html", "MarketWatch": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "BBC商業": "https://feeds.bbci.co.uk/news/business/rss.xml", "BBC世界": "https://feeds.bbci.co.uk/news/world/rss.xml", "聯準會": "https://www.federalreserve.gov/feeds/press_all.xml", "BLS": "https://www.bls.gov/feed/bls_latest.rss", "BEA": "https://apps.bea.gov/rss/rss.xml", "白宮": "https://www.whitehouse.gov/feed/", "Google商業": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"}
-for k, u in S.items():
-    try:
-        q = requests.get(u, headers=U, timeout=25); x = q.content.decode("utf-8", "replace"); n = time.time(); a = []
-        for d in re.findall(r"<pubDate>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</pubDate>", x, re.S):
-            try: a.append((n - parsedate_to_datetime(d.strip()).timestamp()) / 60)
-            except Exception: pass
-        out[k] = {"http": q.status_code, "則": len(re.findall("<item", x)), "最新幾分鐘前": round(min(a)) if a else None, "24小時內": sum(v < 1440 for v in a), "CORS": q.headers.get("access-control-allow-origin"), "快取": q.headers.get("cache-control"), "最新": re.sub(r"<!\[CDATA\[|\]\]>|\s+", " ", (re.findall(r"<item.*?<title>(.*?)</title>", x, re.S) or [""])[0]).strip()[:60]}
-    except Exception as e: out[k] = {"err": repr(e)[:110]}
-    time.sleep(.5)
-for k, u in {"公開資訊即時重訊": "https://mopsov.twse.com.tw/mops/web/t05sr01_1", "公開資訊新版": "https://mops.twse.com.tw/mops/#/web/home"}.items():
-    try: q = requests.get(u, headers=U, timeout=25); x = q.content.decode("utf-8", "replace"); i = x.find("發言日期"); out[k] = {"http": q.status_code, "kb": len(x) // 1024, "片段": re.sub(r"<[^>]+>|\s+", " ", x[i:i + 1800])[:400] if i > 0 else re.sub(r"<[^>]+>|\s+", " ", x)[:200]}
-    except Exception as e: out[k] = {"err": repr(e)[:110]}
-for k, u in {"BLS API": "https://api.bls.gov/publicAPI/v1/timeseries/data/CES0000000001", "FinMind": "https://api.finmindtrade.com/api/v4/data?dataset=CrudeOilPrices&data_id=WTI&start_date=2026-12-25", "FF": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"}.items():
-    try: q = requests.get(u, headers=U, timeout=25); out[k] = {"http": q.status_code, "CORS": q.headers.get("access-control-allow-origin"), "更新": q.headers.get("last-modified"), "快取": q.headers.get("cache-control")}
-    except Exception as e: out[k] = {"err": repr(e)[:110]}
+"""策略八／九來源測試（第五次）：借券、當沖、外資持股、集保、大盤法人、夜盤、重大訊息格式。只輸出欄位與少量樣本。"""
+import csv, io, json, re, time, requests
+U = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}; out = {}
+def go(k, f):
+    try: out[k] = f()
+    except Exception as e: out[k] = {"err": repr(e)[:160]}
+    time.sleep(2.5)
+def js(u):
+    q = requests.get(u, headers=U, timeout=40); q.raise_for_status(); return q.json()
+def tab(u, code):
+    def f():
+        j = js(u); r = {"鍵": list(j)[:12], "stat": j.get("stat"), "date": j.get("date")}
+        for i, t in enumerate(j.get("tables") or [j]):
+            d = t.get("data") or []; r[f"表{i}"] = {"標題": str(t.get("title"))[:60], "日期": t.get("date"), "欄": t.get("fields"), "列": len(d), "例": next((x for x in d if code in str(x[:2])), d[0] if d else None), "群": t.get("groups")}
+        return r
+    return f
+D, S = "20261231", "2026%2F12%2F31"
+go("上市借券", tab(f"https://www.twse.com.tw/rwd/zh/marginTrading/TWT93U?date={D}&response=json", "2330"))
+go("上櫃借券", tab(f"https://www.tpex.org.tw/www/zh-tw/margin/sbl?date={S}&response=json", "6488"))
+go("上市當沖", tab(f"https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?date={D}&selectType=All&response=json", "2330"))
+go("上櫃當沖", tab(f"https://www.tpex.org.tw/www/zh-tw/intraday/stat?date={S}&type=Daily&response=json", "6488"))
+go("上市外資持股", tab(f"https://www.twse.com.tw/rwd/zh/fund/MI_QFIIS?date={D}&selectType=ALLBUT0999&response=json", "2330"))
+go("上櫃外資持股", tab(f"https://www.tpex.org.tw/www/zh-tw/insti/qfii?date={S}&response=json", "6488"))
+def td(u):
+    def f():
+        t = requests.get(u, headers=U, timeout=120).content.decode("utf-8-sig"); r = list(csv.reader(io.StringIO(t))) if "{" not in t[:5] else [list(x.values()) for x in json.loads(t)]
+        return {"列": len(r), "頭": r[:2], "台積電": [x for x in r if "2330" in [c.strip() for c in x]][:17]}
+    return f
+go("集保csv", td("https://opendata.tdcc.com.tw/getOD.ashx?id=1-5")); go("集保api", td("https://openapi.tdcc.com.tw/v1/opendata/1-5"))
+F = "https://api.finmindtrade.com/api/v4/data?dataset="
+for k, d in {"大盤法人": "TaiwanStockTotalInstitutionalInvestors&start_date=2026-12-30", "大盤融資": "TaiwanStockTotalMarginPurchaseShortSale&start_date=2026-12-30", "大盤法人歷史": "TaiwanStockTotalInstitutionalInvestors&start_date=2017-01-01", "大盤融資歷史": "TaiwanStockTotalMarginPurchaseShortSale&start_date=2017-01-01", "期貨法人": "TaiwanFuturesInstitutionalInvestors&data_id=TX&start_date=2026-12-31", "選擇權法人": "TaiwanOptionInstitutionalInvestors&data_id=TXO&start_date=2026-12-31", "夜盤": "TaiwanFuturesDaily&data_id=TX&start_date=2026-12-31"}.items():
+    def f(d=d):
+        j = js(F + d); x = j.get("data", []); return {"狀態": j.get("status"), "列": len(x), "頭": x[:1], "尾": x[-8:] if "歷史" not in k else x[-1:]}
+    go(k, f)
+def mops():
+    q = requests.get("https://mopsov.twse.com.tw/mops/web/t05sr01_1", headers=U, timeout=30); x = q.content.decode("utf-8", "replace"); i = x.find("發言日期"); return {"http": q.status_code, "列": x.count("<tr"), "html": re.sub(r"\s+", " ", x[i:i + 4500])}
+go("重大訊息", mops)
+def bea():
+    x = requests.get("https://apps.bea.gov/rss/rss.xml", headers=U, timeout=30).text; return [re.sub(r"\s+", " ", m)[:900] for m in re.findall(r"<item.*?</item>", x, re.S)[:3]]
+go("BEA", bea)
+def fed():
+    x = requests.get("https://www.federalreserve.gov/json/calendar.json", headers=U, timeout=30).content.decode("utf-8-sig"); j = json.loads(x); return [[e.get(a) for a in ("month", "day", "days", "time", "title", "type")] for e in j["events"] if "2027" in str(e.get("month")) and "FOMC" in json.dumps(e)][:40]
+go("聯準會行事曆", fed)
+def ics():
+    x = requests.get("https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics", headers=U, timeout=30).text.replace("\r\n ", "").replace("\n ", ""); return [[re.search(r"DTSTART[^:]*:(\S+)", e)[1], re.search(r"SUMMARY:(.*)", e)[1].strip()[:90]] for e in x.split("BEGIN:VEVENT")[1:] if re.search(r"DTSTART[^:]*:2027", e) and re.search("GDP \\(|Personal Income and", e)]
+go("BEA行事曆", ics)
 json.dump(out, open("news_check.json", "w"), ensure_ascii=False, indent=1)
