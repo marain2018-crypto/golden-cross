@@ -1,255 +1,1248 @@
 {
- "中央社產經": {
+ "上市借券": {
+  "鍵": [
+   "stat",
+   "date",
+   "title",
+   "hints",
+   "fields",
+   "data",
+   "groups",
+   "notes",
+   "total"
+  ],
+  "stat": "OK",
+  "date": "20261231",
+  "表0": {
+   "標題": "115年12月31日 信用額度總量管制餘額表",
+   "日期": "20261231",
+   "欄": [
+    "代號",
+    "名稱",
+    "前日餘額",
+    "賣出",
+    "買進",
+    "現券",
+    "今日餘額",
+    "次一營業日限額",
+    "前日餘額",
+    "當日賣出",
+    "當日還券",
+    "當日調整",
+    "當日餘額",
+    "次一營業日可限額",
+    "備註"
+   ],
+   "列": 1324,
+   "例": [
+    "2330",
+    "台積電",
+    "7,000",
+    "0",
+    "6,000",
+    "0",
+    "1,000",
+    "6,483,091,242",
+    "12,644,514",
+    "0",
+    "158,000",
+    "0",
+    "12,486,514",
+    "375,165",
+    " "
+   ],
+   "群": [
+    {
+     "title": "股票",
+     "span": 2
+    },
+    {
+     "title": "融券",
+     "span": 6
+    },
+    {
+     "title": "借券賣出",
+     "span": 6
+    },
+    {
+     "title": "",
+     "span": 1
+    }
+   ]
+  }
+ },
+ "上櫃借券": {
+  "鍵": [
+   "date",
+   "tables",
+   "stat"
+  ],
+  "stat": "ok",
+  "date": "20261231",
+  "表0": {
+   "標題": "信用額度總量管制餘額表",
+   "日期": "115/12/31",
+   "欄": [
+    "股票代號",
+    "股票名稱",
+    "前日餘額",
+    "賣出",
+    "買進",
+    "現券",
+    "當日餘額",
+    "限額",
+    "前日餘額",
+    "當日賣出",
+    "當日還券",
+    "當日調整數額",
+    "當日餘額",
+    "次一營業日可借券賣出限額",
+    "備註"
+   ],
+   "列": 942,
+   "例": [
+    "6488",
+    "環球晶",
+    "1,230,000",
+    "177,000",
+    "137,000",
+    "0",
+    "1,270,000",
+    "132,028,431",
+    "10,403,000",
+    "131,000",
+    "0",
+    "0",
+    "10,534,000",
+    "85,354",
+    ""
+   ],
+   "群": null
+  }
+ },
+ "上市當沖": {
+  "鍵": [
+   "stat",
+   "date",
+   "tables",
+   "selectType"
+  ],
+  "stat": "OK",
+  "date": "20261231",
+  "表0": {
+   "標題": "115年12月31日 當日沖銷交易統計資訊",
+   "日期": null,
+   "欄": [
+    "當日沖銷交易總成交股數",
+    "當日沖銷交易總成交股數占市場比重%",
+    "當日沖銷交易總買進成交金額",
+    "當日沖銷交易總買進成交金額占市場比重%",
+    "當日沖銷交易總賣出成交金額",
+    "當日沖銷交易總賣出成交金額占市場比重%"
+   ],
+   "列": 1,
+   "例": [
+    "2,156,016,000",
+    "26.94",
+    "257,922,071,940",
+    "46.88",
+    "258,790,819,340",
+    "47.04"
+   ],
+   "群": null
+  },
+  "表1": {
+   "標題": "115年12月31日 當日沖銷交易標的及成交量值",
+   "日期": null,
+   "欄": [
+    "證券代號",
+    "證券名稱",
+    "暫停現股賣出後現款買進當沖註記",
+    "當日沖銷交易成交股數",
+    "當日沖銷交易買進成交金額",
+    "當日沖銷交易賣出成交金額"
+   ],
+   "列": 1257,
+   "例": [
+    "2330",
+    "台積電",
+    "",
+    "4,741,000",
+    "10,186,170,000",
+    "10,201,780,000"
+   ],
+   "群": null
+  }
+ },
+ "上櫃當沖": {
+  "鍵": [
+   "date",
+   "tables",
+   "stat"
+  ],
+  "stat": "ok",
+  "date": "20261231",
+  "表0": {
+   "標題": "現股當沖交易統計資訊",
+   "日期": "115/12/31",
+   "欄": [
+    "當日沖銷交易總成交股數",
+    "當日沖銷交易總成交股數占市場比重",
+    "當日沖銷交易總買進成交金額",
+    "當日沖銷交易總買進成交金額占市場比重",
+    "當日沖銷交易總賣出成交金額",
+    "當日沖銷交易總賣出成交金額占市場比重"
+   ],
+   "列": 1,
+   "例": [
+    "479,027,000",
+    "29.31%",
+    "93,287,541,110",
+    "57.01%",
+    "93,531,376,610",
+    "57.16%"
+   ],
+   "群": null
+  },
+  "表1": {
+   "標題": "",
+   "日期": "115/12/31",
+   "欄": [
+    "證券代號",
+    "證券名稱",
+    "暫停現股賣出後現款買進當沖註記",
+    "當日沖銷交易成交股數",
+    "當日沖銷交易買進成交金額",
+    "當日沖銷交易賣出成交金額"
+   ],
+   "列": 864,
+   "例": [
+    "6488",
+    "環球晶",
+    " ",
+    "14,068,000",
+    "8,534,686,000",
+    "8,569,939,000"
+   ],
+   "群": null
+  }
+ },
+ "上市外資持股": {
+  "鍵": [
+   "stat",
+   "date",
+   "selectType",
+   "title",
+   "hints",
+   "fields",
+   "data",
+   "notes",
+   "total"
+  ],
+  "stat": "OK",
+  "date": "20261231",
+  "表0": {
+   "標題": "115年12月31日 外資及陸資投資持股統計",
+   "日期": "20261231",
+   "欄": [
+    "證券代號",
+    "證券名稱",
+    "國際證券編碼",
+    "發行股數",
+    "外資及陸資尚可投資股數",
+    "全體外資及陸資持有股數",
+    "外資及陸資尚可投資比率",
+    "全體外資及陸資持股比率",
+    "外資及陸資共用法令投資上限比率",
+    "陸資法令投資上限比率",
+    "與前日異動原因(註)",
+    "最近一次上市公司申報外資及陸資持股異動日期"
+   ],
+   "列": 1386,
+   "例": [
+    "2330",
+    "台積電",
+    "TW0002330008",
+    "25,932,364,970",
+    "8,462,362,171",
+    "17,470,002,799",
+    32.63,
+    67.36,
+    "100.00",
+    "100.00",
+    "",
+    "115/11/27"
+   ],
+   "群": null
+  }
+ },
+ "上櫃外資持股": {
+  "鍵": [
+   "tables",
+   "template",
+   "stat",
+   "date"
+  ],
+  "stat": "ok",
+  "date": "20261231",
+  "表0": {
+   "標題": "櫃檯買賣股票僑外資及陸資持股比例排行表",
+   "日期": "115/12/31",
+   "欄": [
+    "排行",
+    "代號",
+    "名稱",
+    "發行股數(A)",
+    "僑外資及陸資尚可投資股數B=A*F-C",
+    "僑外資及陸資持有股數(C)",
+    "僑外資及陸資尚可投資比率(D=B/A)",
+    "僑外資及陸資持股比率(E=C/A)",
+    "法令投資上限比率(F)",
+    "備註"
+   ],
+   "列": 907,
+   "例": [
+    "66",
+    "6488",
+    "環球晶",
+    "528,113,725",
+    "372,216,339",
+    "155,897,386",
+    "70.48%",
+    "29.51%",
+    "100%",
+    ""
+   ],
+   "群": null
+  }
+ },
+ "集保csv": {
+  "列": 70874,
+  "頭": [
+   [
+    "資料日期",
+    "證券代號",
+    "持股分級",
+    "人數",
+    "股數",
+    "占集保庫存數比例%"
+   ],
+   [
+    "20261231",
+    "000218",
+    "1",
+    "0",
+    "0",
+    "0.00"
+   ]
+  ],
+  "台積電": [
+   [
+    "20261231",
+    "2330  ",
+    "1",
+    "2778364",
+    "333648647",
+    "1.28"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "2",
+    "485163",
+    "928706307",
+    "3.58"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "3",
+    "55880",
+    "398609108",
+    "1.53"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "4",
+    "18235",
+    "223385700",
+    "0.86"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "5",
+    "8551",
+    "150093356",
+    "0.57"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "6",
+    "8015",
+    "196046429",
+    "0.75"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "7",
+    "3734",
+    "129695331",
+    "0.50"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "8",
+    "2099",
+    "94683454",
+    "0.36"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "9",
+    "4137",
+    "287925497",
+    "1.11"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "10",
+    "2070",
+    "290057460",
+    "1.11"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "11",
+    "1330",
+    "372861068",
+    "1.43"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "12",
+    "581",
+    "282682151",
+    "1.09"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "13",
+    "335",
+    "232073354",
+    "0.89"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "14",
+    "218",
+    "194928179",
+    "0.75"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "15",
+    "1473",
+    "21816970929",
+    "84.13"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "16",
+    "1",
+    "2000",
+    "0.00"
+   ],
+   [
+    "20261231",
+    "2330  ",
+    "17",
+    "3370185",
+    "25932364970",
+    "100.00"
+   ]
+  ]
+ },
+ "集保api": {
+  "列": 70788,
+  "頭": [
+   [
+    "000218",
+    "0.00",
+    "0",
+    "20261224",
+    "0",
+    "1"
+   ],
+   [
+    "000218",
+    "0.00",
+    "0",
+    "20261224",
+    "0",
+    "2"
+   ]
+  ],
+  "台積電": [
+   [
+    "2330  ",
+    "1.28",
+    "2790239",
+    "20261224",
+    "334485898",
+    "1"
+   ],
+   [
+    "2330  ",
+    "3.58",
+    "486218",
+    "20261224",
+    "930831235",
+    "2"
+   ],
+   [
+    "2330  ",
+    "1.53",
+    "55980",
+    "20261224",
+    "399229399",
+    "3"
+   ],
+   [
+    "2330  ",
+    "0.86",
+    "18278",
+    "20261224",
+    "223860042",
+    "4"
+   ],
+   [
+    "2330  ",
+    "0.58",
+    "8574",
+    "20261224",
+    "150535628",
+    "5"
+   ],
+   [
+    "2330  ",
+    "0.75",
+    "8039",
+    "20261224",
+    "196587915",
+    "6"
+   ],
+   [
+    "2330  ",
+    "0.50",
+    "3741",
+    "20261224",
+    "129958040",
+    "7"
+   ],
+   [
+    "2330  ",
+    "0.36",
+    "2096",
+    "20261224",
+    "94621529",
+    "8"
+   ],
+   [
+    "2330  ",
+    "1.11",
+    "4142",
+    "20261224",
+    "288138395",
+    "9"
+   ],
+   [
+    "2330  ",
+    "1.12",
+    "2074",
+    "20261224",
+    "290483375",
+    "10"
+   ],
+   [
+    "2330  ",
+    "1.44",
+    "1335",
+    "20261224",
+    "374769794",
+    "11"
+   ],
+   [
+    "2330  ",
+    "1.07",
+    "574",
+    "20261224",
+    "279612583",
+    "12"
+   ],
+   [
+    "2330  ",
+    "0.90",
+    "339",
+    "20261224",
+    "235224063",
+    "13"
+   ],
+   [
+    "2330  ",
+    "0.75",
+    "220",
+    "20261224",
+    "196677180",
+    "14"
+   ],
+   [
+    "2330  ",
+    "84.09",
+    "1467",
+    "20261224",
+    "21807355578",
+    "15"
+   ],
+   [
+    "2330  ",
+    "0.00",
+    "4",
+    "20261224",
+    "5684",
+    "16"
+   ],
+   [
+    "2330  ",
+    "100.00",
+    "3383316",
+    "20261224",
+    "25932364970",
+    "17"
+   ]
+  ]
+ },
+ "大盤法人": {
+  "狀態": 200,
+  "列": 12,
+  "頭": [
+   {
+    "buy": 9640437012,
+    "date": "2026-12-30",
+    "name": "Dealer_self",
+    "sell": 3024854067
+   }
+  ],
+  "尾": [
+   {
+    "buy": 170642924336,
+    "date": "2026-12-30",
+    "name": "Foreign_Investor",
+    "sell": 187083904999
+   },
+   {
+    "buy": 203624669312,
+    "date": "2026-12-30",
+    "name": "total",
+    "sell": 211700559522
+   },
+   {
+    "buy": 4458256025,
+    "date": "2026-12-31",
+    "name": "Dealer_self",
+    "sell": 3236134479
+   },
+   {
+    "buy": 2482059295,
+    "date": "2026-12-31",
+    "name": "Dealer_Hedging",
+    "sell": 1773619799
+   },
+   {
+    "buy": 0,
+    "date": "2026-12-31",
+    "name": "Foreign_Dealer_Self",
+    "sell": 0
+   },
+   {
+    "buy": 39601290606,
+    "date": "2026-12-31",
+    "name": "Investment_Trust",
+    "sell": 39995837163
+   },
+   {
+    "buy": 189150952278,
+    "date": "2026-12-31",
+    "name": "Foreign_Investor",
+    "sell": 210622199264
+   },
+   {
+    "buy": 235692558204,
+    "date": "2026-12-31",
+    "name": "total",
+    "sell": 255627790705
+   }
+  ]
+ },
+ "大盤融資": {
+  "狀態": 200,
+  "列": 6,
+  "頭": [
+   {
+    "TodayBalance": 8533190,
+    "YesBalance": 8497930,
+    "buy": 179683,
+    "date": "2026-12-30",
+    "name": "MarginPurchase",
+    "Return": 5085,
+    "sell": 139338
+   }
+  ],
+  "尾": [
+   {
+    "TodayBalance": 8533190,
+    "YesBalance": 8497930,
+    "buy": 179683,
+    "date": "2026-12-30",
+    "name": "MarginPurchase",
+    "Return": 5085,
+    "sell": 139338
+   },
+   {
+    "TodayBalance": 211361,
+    "YesBalance": 217803,
+    "buy": 12063,
+    "date": "2026-12-30",
+    "name": "ShortSale",
+    "Return": 3611,
+    "sell": 9232
+   },
+   {
+    "TodayBalance": 420268850000,
+    "YesBalance": 418522545000,
+    "buy": 10876745000,
+    "date": "2026-12-30",
+    "name": "MarginPurchaseMoney",
+    "Return": 250623000,
+    "sell": 8879817000
+   },
+   {
+    "TodayBalance": 8546814,
+    "YesBalance": 8533190,
+    "buy": 213425,
+    "date": "2026-12-31",
+    "name": "MarginPurchase",
+    "Return": 11917,
+    "sell": 187884
+   },
+   {
+    "TodayBalance": 211291,
+    "YesBalance": 211361,
+    "buy": 8671,
+    "date": "2026-12-31",
+    "name": "ShortSale",
+    "Return": 3360,
+    "sell": 11961
+   },
+   {
+    "TodayBalance": 421880970000,
+    "YesBalance": 420268850000,
+    "buy": 12460370000,
+    "date": "2026-12-31",
+    "name": "MarginPurchaseMoney",
+    "Return": 344170000,
+    "sell": 10504080000
+   }
+  ]
+ },
+ "大盤法人歷史": {
+  "狀態": 200,
+  "列": 14374,
+  "頭": [
+   {
+    "buy": 15966563367,
+    "date": "2017-01-03",
+    "name": "total",
+    "sell": 15077420754
+   }
+  ],
+  "尾": [
+   {
+    "buy": 235692558204,
+    "date": "2026-12-31",
+    "name": "total",
+    "sell": 255627790705
+   }
+  ]
+ },
+ "大盤融資歷史": {
+  "狀態": 200,
+  "列": 7305,
+  "頭": [
+   {
+    "TodayBalance": 8685059,
+    "YesBalance": 8700163,
+    "buy": 201738,
+    "date": "2017-01-03",
+    "name": "MarginPurchase",
+    "Return": 8294,
+    "sell": 208548
+   }
+  ],
+  "尾": [
+   {
+    "TodayBalance": 421880970000,
+    "YesBalance": 420268850000,
+    "buy": 12460370000,
+    "date": "2026-12-31",
+    "name": "MarginPurchaseMoney",
+    "Return": 344170000,
+    "sell": 10504080000
+   }
+  ]
+ },
+ "期貨法人": {
+  "狀態": 200,
+  "列": 3,
+  "頭": [
+   {
+    "futures_id": "TX",
+    "date": "2026-12-31",
+    "institutional_investors": "自營商",
+    "long_deal_volume": 3103,
+    "long_deal_amount": 24166069,
+    "short_deal_volume": 3261,
+    "short_deal_amount": 25405039,
+    "long_open_interest_balance_volume": 1495,
+    "long_open_interest_balance_amount": 11641203,
+    "short_open_interest_balance_volume": 5069,
+    "short_open_interest_balance_amount": 39426736
+   }
+  ],
+  "尾": [
+   {
+    "futures_id": "TX",
+    "date": "2026-12-31",
+    "institutional_investors": "自營商",
+    "long_deal_volume": 3103,
+    "long_deal_amount": 24166069,
+    "short_deal_volume": 3261,
+    "short_deal_amount": 25405039,
+    "long_open_interest_balance_volume": 1495,
+    "long_open_interest_balance_amount": 11641203,
+    "short_open_interest_balance_volume": 5069,
+    "short_open_interest_balance_amount": 39426736
+   },
+   {
+    "futures_id": "TX",
+    "date": "2026-12-31",
+    "institutional_investors": "投信",
+    "long_deal_volume": 450,
+    "long_deal_amount": 3509432,
+    "short_deal_volume": 804,
+    "short_deal_amount": 6254175,
+    "long_open_interest_balance_volume": 103910,
+    "long_open_interest_balance_amount": 807900250,
+    "short_open_interest_balance_volume": 3593,
+    "short_open_interest_balance_amount": 27935575
+   },
+   {
+    "futures_id": "TX",
+    "date": "2026-12-31",
+    "institutional_investors": "外資",
+    "long_deal_volume": 39618,
+    "long_deal_amount": 307947153,
+    "short_deal_volume": 38071,
+    "short_deal_amount": 296013724,
+    "long_open_interest_balance_volume": 5063,
+    "long_open_interest_balance_amount": 39368544,
+    "short_open_interest_balance_volume": 107973,
+    "short_open_interest_balance_amount": 839532390
+   }
+  ]
+ },
+ "選擇權法人": {
+  "狀態": 200,
+  "列": 6,
+  "頭": [
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "買權",
+    "institutional_investors": "自營商",
+    "long_deal_volume": 14965,
+    "long_deal_amount": 201291,
+    "short_deal_volume": 15203,
+    "short_deal_amount": 224981,
+    "long_open_interest_balance_volume": 23649,
+    "long_open_interest_balance_amount": 874704,
+    "short_open_interest_balance_volume": 17309,
+    "short_open_interest_balance_amount": 378730
+   }
+  ],
+  "尾": [
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "買權",
+    "institutional_investors": "自營商",
+    "long_deal_volume": 14965,
+    "long_deal_amount": 201291,
+    "short_deal_volume": 15203,
+    "short_deal_amount": 224981,
+    "long_open_interest_balance_volume": 23649,
+    "long_open_interest_balance_amount": 874704,
+    "short_open_interest_balance_volume": 17309,
+    "short_open_interest_balance_amount": 378730
+   },
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "買權",
+    "institutional_investors": "投信",
+    "long_deal_volume": 458,
+    "long_deal_amount": 23699,
+    "short_deal_volume": 453,
+    "short_deal_amount": 11130,
+    "long_open_interest_balance_volume": 135,
+    "long_open_interest_balance_amount": 7884,
+    "short_open_interest_balance_volume": 23003,
+    "short_open_interest_balance_amount": 1227108
+   },
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "買權",
+    "institutional_investors": "外資",
+    "long_deal_volume": 31191,
+    "long_deal_amount": 347327,
+    "short_deal_volume": 32878,
+    "short_deal_amount": 386574,
+    "long_open_interest_balance_volume": 33712,
+    "long_open_interest_balance_amount": 1112174,
+    "short_open_interest_balance_volume": 22003,
+    "short_open_interest_balance_amount": 476929
+   },
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "賣權",
+    "institutional_investors": "自營商",
+    "long_deal_volume": 19206,
+    "long_deal_amount": 236966,
+    "short_deal_volume": 20090,
+    "short_deal_amount": 279001,
+    "long_open_interest_balance_volume": 13508,
+    "long_open_interest_balance_amount": 597682,
+    "short_open_interest_balance_volume": 13214,
+    "short_open_interest_balance_amount": 471225
+   },
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "賣權",
+    "institutional_investors": "投信",
+    "long_deal_volume": 0,
+    "long_deal_amount": 0,
+    "short_deal_volume": 0,
+    "short_deal_amount": 0,
+    "long_open_interest_balance_volume": 174,
+    "long_open_interest_balance_amount": 332,
+    "short_open_interest_balance_volume": 0,
+    "short_open_interest_balance_amount": 0
+   },
+   {
+    "option_id": "TXO",
+    "date": "2026-12-31",
+    "call_put": "賣權",
+    "institutional_investors": "外資",
+    "long_deal_volume": 40998,
+    "long_deal_amount": 507324,
+    "short_deal_volume": 41015,
+    "short_deal_amount": 488443,
+    "long_open_interest_balance_volume": 14611,
+    "long_open_interest_balance_amount": 483934,
+    "short_open_interest_balance_volume": 14181,
+    "short_open_interest_balance_amount": 402583
+   }
+  ]
+ },
+ "夜盤": {
+  "狀態": 200,
+  "列": 30,
+  "頭": [
+   {
+    "date": "2026-12-31",
+    "futures_id": "TX",
+    "contract_date": "202701",
+    "open": 38425.0,
+    "max": 39205.0,
+    "min": 38424.0,
+    "close": 38870.0,
+    "spread": -320.0,
+    "spread_per": -0.82,
+    "volume": 38445,
+    "settlement_price": 38875.0,
+    "open_interest": 122518,
+    "trading_session": "position",
+    "best_bid": 38868.0,
+    "best_ask": 38871.0
+   }
+  ],
+  "尾": [
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202702",
+    "open": 38879.0,
+    "max": 39134.0,
+    "min": 38250.0,
+    "close": 38419.0,
+    "spread": -599.0,
+    "spread_per": -1.54,
+    "volume": 59,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 38488.0,
+    "best_ask": 38524.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202703",
+    "open": 38540.0,
+    "max": 38540.0,
+    "min": 38540.0,
+    "close": 38540.0,
+    "spread": -584.0,
+    "spread_per": -1.49,
+    "volume": 1,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 38598.0,
+    "best_ask": 38641.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202706",
+    "open": 0.0,
+    "max": 0.0,
+    "min": 0.0,
+    "close": 0.0,
+    "spread": 0.0,
+    "spread_per": 0.0,
+    "volume": 0,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 38954.0,
+    "best_ask": 39008.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202709",
+    "open": 38800.0,
+    "max": 38800.0,
+    "min": 38800.0,
+    "close": 38800.0,
+    "spread": -637.0,
+    "spread_per": -1.62,
+    "volume": 1,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 38867.0,
+    "best_ask": 38932.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202712",
+    "open": 0.0,
+    "max": 0.0,
+    "min": 0.0,
+    "close": 0.0,
+    "spread": 0.0,
+    "spread_per": 0.0,
+    "volume": 0,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 39249.0,
+    "best_ask": 39304.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202701/202702",
+    "open": 0.0,
+    "max": 0.0,
+    "min": 0.0,
+    "close": 0.0,
+    "spread": 0.0,
+    "spread_per": 0.0,
+    "volume": 0,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 151.0,
+    "best_ask": 156.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202701/202703",
+    "open": 0.0,
+    "max": 0.0,
+    "min": 0.0,
+    "close": 0.0,
+    "spread": 0.0,
+    "spread_per": 0.0,
+    "volume": 0,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 261.0,
+    "best_ask": 273.0
+   },
+   {
+    "date": "2027-01-04",
+    "futures_id": "TX",
+    "contract_date": "202701/202709",
+    "open": 0.0,
+    "max": 0.0,
+    "min": 0.0,
+    "close": 0.0,
+    "spread": 0.0,
+    "spread_per": 0.0,
+    "volume": 0,
+    "settlement_price": 0.0,
+    "open_interest": 0,
+    "trading_session": "after_market",
+    "best_bid": 530.0,
+    "best_ask": 564.0
+   }
+  ]
+ },
+ "重大訊息": {
   "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 105,
-  "24小時內": 20,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "川普海湖俱樂部跨年冠蓋雲集 韓媒：台灣金寶董事長出席"
+  "列": 36,
+  "html": "發言日期</th> <th nowrap>發言時間</th> <th nowrap>主旨</th> <th nowrap>&nbsp;</th> </tr> <tr class='even'> <td>6264</td> <td style='text-align:left !important;' nowrap>富裔</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>21:46:41</td> <td style='text-align:left !important;'>公告本公司擬處分不動產予子公司快意管理顧問(股)公司， 並以不動產作價抵繳增資股款</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='2';document.fm_t05sr01_1.SPOKE_TIME.value='214641';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='6264';document.fm_t05sr01_1.skey.value='6264202701012';openWindow(this.form ,'');\"> </td></tr> <tr class='odd'> <td>6264</td> <td style='text-align:left !important;' nowrap>富裔</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>21:45:27</td> <td style='text-align:left !important;'>公告本公司擬處分不動產予子公司富永營造(股)公司， 並以不動產作價抵繳增資股款案。</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='1';document.fm_t05sr01_1.SPOKE_TIME.value='214527';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='6264';document.fm_t05sr01_1.skey.value='6264202701011';openWindow(this.form ,'');\"> </td></tr> <tr class='even'> <td>6446</td> <td style='text-align:left !important;' nowrap>藥華藥</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>20:30:09</td> <td style='text-align:left !important;'>本公司已向美國FDA申請進行PD-1-IL-2v雙特異性抗體 融合蛋白PEC3001用於治療末期實體腫瘤患者之第一期臨床 試驗（IND）</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='1';document.fm_t05sr01_1.SPOKE_TIME.value='203009';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='6446';document.fm_t05sr01_1.skey.value='6446202701011';openWindow(this.form ,'');\"> </td></tr> <tr class='odd'> <td>2402</td> <td style='text-align:left !important;' nowrap>毅嘉</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>18:39:04</td> <td style='text-align:left !important;'>公告本公司自行結算115年12月合併營收約新台幣11.53億元。</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='2';document.fm_t05sr01_1.SPOKE_TIME.value='183904';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='2402';document.fm_t05sr01_1.skey.value='2402202701012';openWindow(this.form ,'');\"> </td></tr> <tr class='even'> <td>5227</td> <td style='text-align:left !important;' nowrap>立凱-KY</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>18:36:50</td> <td style='text-align:left !important;'>公告本公司暨子公司立凱電台灣與美國策略夥伴 簽署合資框架協議-修正</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='4';document.fm_t05sr01_1.SPOKE_TIME.value='183650';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='5227';document.fm_t05sr01_1.skey.value='5227202701014';openWindow(this.form ,'');\"> </td></tr> <tr class='odd'> <td>5227</td> <td style='text-align:left !important;' nowrap>立凱-KY</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>17:41:46</td> <td style='text-align:left !important;'>公告本公司暨子公司立凱電台灣與美國策略夥伴 簽署合資框架協議</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='1';document.fm_t05sr01_1.SPOKE_TIME.value='174146';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='5227';document.fm_t05sr01_1.skey.value='5227202701011';openWindow(this.form ,'');\"> </td></tr> <tr class='even'> <td>3276</td> <td style='text-align:left !important;' nowrap>宇環</td> <td style='text-align:left !important;'>116/01/01</td> <td style='text-align:left !important;'>16:55:30</td> <td style='text-align:left !important;'>代重要子公司志昱科技股份有限公司公告 法人董事代表人胡秀杏辭職</td> <td><input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='6';document.fm_t05sr01_1.SPOKE_TIME.value='165530';document.fm_t05sr01_1.SPOKE_DATE.value='20270101';document.fm_t05sr01_1.COMPANY_ID.value='3276';document.fm_t05sr01_1.skey.value='3276202612306';openWindow(this.form ,'');\"> </td></tr> <tr class='odd'> <td>3276</td> <td style='text-align:left !important;' nowrap>宇環</td> <td style='text-align:left !important;'>116/01/01</td> <"
  },
- "中央社國際": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 55,
-  "24小時內": 20,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "「粉紅戰士」女駭客打擊偷拍網站 7.5萬部影片換成自己坐馬桶"
- },
- "中央社兩岸": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 108,
-  "24小時內": 17,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "安徽衛視跨年晚會 主持人、演員、觀眾全AI生成"
- },
- "中央社科技": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 465,
-  "24小時內": 2,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "研究：駭客武器提升 3.5億支iPhone不更新iOS恐遭駭"
- },
- "中央社政治": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 48,
-  "24小時內": 20,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "歐盟關切中國侵擾台灣東部海域 吳釗燮：理應被點名譴責"
- },
- "經濟日報要聞": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 0,
-  "24小時內": 21,
-  "CORS": null,
-  "快取": null,
-  "最新": "比利時台僑元旦升旗 謝志偉感謝心繫台灣齊祝福"
- },
- "經濟日報國際": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 5,
-  "24小時內": 21,
-  "CORS": null,
-  "快取": null,
-  "最新": "法國2026年底網攻驟增 專家：AI降低攻擊難度與成本"
- },
- "經濟日報證券": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 0,
-  "24小時內": 21,
-  "CORS": null,
-  "快取": null,
-  "最新": "SpaceX 火箭與衛星換代期 法人看好2027年中後重啟成長"
- },
- "經濟日報產業": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 0,
-  "24小時內": 21,
-  "CORS": null,
-  "快取": null,
-  "最新": "大樂透第116001期開獎"
- },
- "經濟日報兩岸": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 0,
-  "24小時內": 21,
-  "CORS": null,
-  "快取": null,
-  "最新": "澳門博彩收入 2026年增幅創疫情後最低"
- },
- "自由財經": {
-  "http": 200,
-  "則": 40,
-  "最新幾分鐘前": 3,
-  "24小時內": 41,
-  "CORS": null,
-  "快取": "max-age=180",
-  "最新": "多聽鳥叫比加薪更開心？住家多14種鳥 幸福感竟不輸收入增10％"
- },
- "自由國際": {
-  "http": 200,
-  "則": 40,
-  "最新幾分鐘前": 3,
-  "24小時內": 39,
-  "CORS": null,
-  "快取": "max-age=180",
-  "最新": "像極了煙火秀！美攝影師疊合27張火箭升空照 獲選NASA賀年照"
- },
- "ETtoday財經": {
-  "http": 200,
-  "則": 50,
-  "最新幾分鐘前": 77,
-  "24小時內": 12,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "港口擁擠反覆出現 上海、青島與鹽田萬箱級貨櫃船候港時間逾4天"
- },
- "Yahoo台股": {
-  "http": 200,
-  "則": 50,
-  "最新幾分鐘前": 23,
-  "24小時內": 50,
-  "CORS": null,
-  "快取": "max-age=30",
-  "最新": "2026台股「平均每人大賺222萬」？專家吐槽算法：也可以說每人蒸發249萬"
- },
- "Yahoo國際": {
-  "http": 200,
-  "則": 50,
-  "最新幾分鐘前": 66,
-  "24小時內": 50,
-  "CORS": null,
-  "快取": "max-age=30",
-  "最新": "輝達投資的Starcloud太空資料中心獲FCC批准！最多可部署8.8萬顆運算衛星"
- },
- "CNBC頭條": {
-  "http": 200,
-  "則": 30,
-  "最新幾分鐘前": 12,
-  "24小時內": 17,
-  "CORS": "*",
-  "快取": "max-age=15",
-  "最新": "Trump hikes Canada auto tariffs to 35%"
- },
- "CNBC經濟": {
-  "http": 200,
-  "則": 30,
-  "最新幾分鐘前": 2055,
-  "24小時內": 0,
-  "CORS": "*",
-  "快取": "max-age=15",
-  "最新": "China&apos;s factory activity contracts for a third straight"
- },
- "MarketWatch": {
-  "http": 200,
-  "則": 10,
-  "最新幾分鐘前": 60,
-  "24小時內": 10,
-  "CORS": "*",
-  "快取": null,
-  "最新": "My financial adviser is targeting a double-digit return in m"
- },
- "BBC商業": {
-  "http": 200,
-  "則": 51,
-  "最新幾分鐘前": 153,
-  "24小時內": 10,
-  "CORS": null,
-  "快取": "public, max-age=1",
-  "最新": "Energy bills rise for millions as price cap jumps by 26%"
- },
- "BBC世界": {
-  "http": 200,
-  "則": 38,
-  "最新幾分鐘前": 59,
-  "24小時內": 18,
-  "CORS": null,
-  "快取": "public, max-age=1",
-  "最新": "More than 40 dead and dozens missing in Kashmir avalanche th"
- },
- "聯準會": {
-  "http": 200,
-  "則": 20,
-  "最新幾分鐘前": 2536,
-  "24小時內": 0,
-  "CORS": null,
-  "快取": null,
-  "最新": "Minutes of the Federal Open Market Committee, December 8-9, "
- },
- "BLS": {
-  "http": 403,
-  "則": 0,
-  "最新幾分鐘前": null,
-  "24小時內": 0,
-  "CORS": null,
-  "快取": "no-cache, no-store, must-revalidate",
-  "最新": ""
- },
- "BEA": {
-  "http": 200,
-  "則": 52,
-  "最新幾分鐘前": 12946,
-  "24小時內": 0,
-  "CORS": null,
-  "快取": null,
-  "最新": "Personal Income and Outlays, November 2026"
- },
- "白宮": {
-  "http": 404,
-  "則": 0,
-  "最新幾分鐘前": null,
-  "24小時內": 0,
-  "CORS": null,
-  "快取": "public, must-revalidate, max-age=1800",
-  "最新": ""
- },
- "Google商業": {
-  "http": 200,
-  "則": 70,
-  "最新幾分鐘前": 124,
-  "24小時內": 34,
-  "CORS": null,
-  "快取": "no-cache, no-store, max-age=0, must-revalidate",
-  "最新": "2026台股每戶帳面賺222萬？葉育碩從高點試算揭驚人數據：全民大賺變全民套牢 - Yahoo股市"
- },
- "公開資訊即時重訊": {
-  "http": 200,
-  "kb": 27,
-  "片段": "發言日期   發言時間   主旨   &nbsp;       6446   藥華藥   116/01/01   20:30:09   本公司已向美國FDA申請進行PD-1-IL-2v雙特異性抗體 融合蛋白PEC3001用於治療末期實體腫瘤患者之第一期臨床 試驗（IND）           2402   毅嘉   116/01/01   18:39:04   公告本公司自行結算115年12月合併營收約新台幣11.53億元。           5227   立凱-KY   116/01/01   18:36:50   公告本公司暨子公司立凱電台灣與美國策略夥伴 簽署合資框架協議-修正   <input type='button' value='詳細資料' onclick=\"document.fm_t05sr01_1.SEQ_NO.value='4';document.fm_t05sr01"
- },
- "公開資訊新版": {
-  "http": 200,
-  "kb": 0,
-  "片段": "                  公開資訊觀測站                window.dataLayer = window.dataLayer || []; function gtag(arguments) { dataLayer.push(arguments); }; gtag('js', new Date()); if(location.href.match(\"mopsplus.tw"
- },
- "BLS API": {
-  "http": 200,
-  "CORS": "*",
-  "更新": null,
-  "快取": "max-age=0, no-cache, no-store"
- },
- "FinMind": {
-  "http": 200,
-  "CORS": "*",
-  "更新": null,
-  "快取": null
- },
- "FF": {
-  "http": 200,
-  "CORS": null,
-  "更新": "Fri, 01 Jan 2027 12:42:15 GMT",
-  "快取": "public, max-age=60"
- }
+ "BEA": [],
+ "聯準會行事曆": [],
+ "BEA行事曆": [
+  [
+   "20270128T133000Z",
+   "GDP (Advance Estimate)\\, 4th Quarter and Year 2026"
+  ],
+  [
+   "20270128T133000Z",
+   "Personal Income and Outlays\\, December 2026"
+  ],
+  [
+   "20270225T133000Z",
+   "GDP (Second Estimate)\\, 4th Quarter and Year 2026"
+  ],
+  [
+   "20270225T133000Z",
+   "Personal Income and Outlays\\, January 2027"
+  ],
+  [
+   "20270331T123000Z",
+   "GDP (Third Estimate)\\, Industries\\, Corporate Profits\\, State GDP\\, and State Personal Inc"
+  ],
+  [
+   "20270331T123000Z",
+   "Personal Income and Outlays\\, February 2027"
+  ],
+  [
+   "20270429T123000Z",
+   "GDP (Advance Estimate)\\, 1st Quarter 2027"
+  ],
+  [
+   "20270429T123000Z",
+   "Personal Income and Outlays\\, March 2027"
+  ],
+  [
+   "20270527T123000Z",
+   "GDP (Second Estimate) and Corporate Profits\\, 1st Quarter 2027"
+  ],
+  [
+   "20270527T123000Z",
+   "Personal Income and Outlays\\, April 2027"
+  ],
+  [
+   "20270625T123000Z",
+   "GDP (Third Estimate)\\, Industries\\, Corporate Profits\\, State GDP\\, and State Personal Inc"
+  ],
+  [
+   "20270625T123000Z",
+   "Personal Income and Outlays\\, May 2027"
+  ],
+  [
+   "20270729T123000Z",
+   "GDP (Advance Estimate)\\, 2nd Quarter 2027"
+  ],
+  [
+   "20270729T123000Z",
+   "Personal Income and Outlays\\, June 2027"
+  ],
+  [
+   "20270825T123000Z",
+   "GDP (Second Estimate) and Corporate Profits\\, 2nd Quarter 2027"
+  ],
+  [
+   "20270825T123000Z",
+   "Personal Income and Outlays\\, July 2027"
+  ],
+  [
+   "20270930T123000Z",
+   "GDP (Third Estimate)\\, Industries\\, Corporate Profits\\, State GDP\\, and State Personal Inc"
+  ],
+  [
+   "20270930T123000Z",
+   "Personal Income and Outlays\\, August 2027"
+  ],
+  [
+   "20271028T123000Z",
+   "GDP (Advance Estimate)\\, 3rd Quarter 2027"
+  ],
+  [
+   "20271028T123000Z",
+   "Personal Income and Outlays\\, September 2027"
+  ],
+  [
+   "20271124T133000Z",
+   "GDP (Second Estimate) and Corporate Profits\\, 3rd Quarter 2027"
+  ],
+  [
+   "20271124T133000Z",
+   "Personal Income and Outlays\\, October 2027"
+  ],
+  [
+   "20271222T133000Z",
+   "GDP (Third Estimate)\\, Industries\\, Corporate Profits\\, State GDP\\, and State Personal Inc"
+  ],
+  [
+   "20271222T133000Z",
+   "Personal Income and Outlays\\, November 2027"
+  ]
+ ]
 }
