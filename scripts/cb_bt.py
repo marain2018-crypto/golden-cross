@@ -33,9 +33,9 @@ def build(R, P):
     same = []
     for k, j in enumerate(own):
         if j >= 0:
-            a, b = B["stk"][:, k], P.C[:, j]; m = ~np.isnan(a) & ~np.isnan(b); q = np.median(np.abs(a[m] / b[m] - 1)) if m.sum() > 5 else 1; same.append(q)
-            if q > .02: own[k] = -1
-    return B, codes, own, np.array(end), np.array(start), put, {"可轉債檔數": n, "對到股票": int((own >= 0).sum()), "股價對不上": int(sum(q > .02 for q in same))}
+            a, b = B["stk"][:, k], P.C[:, j]; m = ~np.isnan(a) & ~np.isnan(b); ra, rb = np.diff(a[m]) / a[m][:-1], np.diff(b[m]) / b[m][:-1]; q = float((np.abs(ra - rb) > .004).mean()) if m.sum() > 5 else 1; same.append(q)      # 股價來源會往回調整配股和減資，所以比每天漲跌幅
+            if q > .1: own[k] = -1
+    return B, codes, own, np.array(end), np.array(start), put, {"可轉債檔數": n, "對到股票": int((own >= 0).sum()), "股價對不上": int(sum(q > .1 for q in same))}
 
 def fwd_max(A, h, fn="max"):
     x = pd.DataFrame(A[::-1]); r = getattr(x.rolling(h, min_periods=1), fn)().to_numpy()[::-1]; out = np.full(A.shape, np.nan); out[:-1] = r[1:]; out[len(A) - h:] = np.nan; return out
