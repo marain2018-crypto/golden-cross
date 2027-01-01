@@ -102,14 +102,19 @@ def tpex(day, get=get):
     return out
 
 
+ALIAS = {"緯軟": "4953", "藏壽司": "2754"}      # 權證用的簡稱和官方簡稱不同的
+
+
 def lookup(names):
-    """櫃買行情沒有標的代號，用權證名稱反查：標的簡稱＋發行商2字＋到期2字＋購/售＋序號2字。"""
+    """用權證名稱反查標的代號：標的簡稱＋發行商2字＋到期2字＋購/售＋序號2字。對不準的寧可留空。"""
     norm = lambda s: re.sub(r"(-KY|-DR|-創|[*\s])", "", s)
     full = {norm(n): c for c, n in names.items()}
+    memo = {}
     def find(name):
         u = norm(name[:-7])
-        if u in full:
-            return full[u]
-        hit = [c for n, c in full.items() if len(u) >= 2 and (n.startswith(u) or u.startswith(n) and len(n) >= 2)]
-        return hit[0] if len(hit) == 1 else ""
+        if u not in memo:
+            a = [c for n, c in full.items() if n.startswith(u)] if len(u) >= 2 else []
+            b = [c for n, c in full.items() if len(n) >= 2 and u.startswith(n)] if not a else []
+            memo[u] = full.get(u) or ALIAS.get(u) or (a[0] if len(a) == 1 else b[0] if len(b) == 1 and len(u) >= 4 else "")
+        return memo[u]
     return find
