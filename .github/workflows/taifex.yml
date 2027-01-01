@@ -5,6 +5,9 @@ on:
     paths: [scripts/taifex_check.py]
 permissions:
   contents: write
+concurrency:
+  group: taifex
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest

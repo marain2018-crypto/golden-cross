@@ -17,12 +17,14 @@ def years(ds, code, y0, y1=2026):
         time.sleep(1)
     d = pd.concat(r, ignore_index=True) if r else pd.DataFrame(); out["來源"][f"{ds} {code}"] = [len(d), str(d.date.min()) if len(d) else None, list(d.columns)]
     return d
+END = time.time() + 14 * 60; miss = 0
 def tx(path, data):
-    for k in range(3):
-        try:
-            q = requests.post("https://www.taifex.com.tw/cht/3/" + path, data=data, headers=UA, timeout=60); q.raise_for_status(); t = q.content.decode("cp950", "replace"); time.sleep(1.5); return t
-        except Exception as e: err = e; time.sleep(6 * (k + 1))
-    raise err
+    global miss
+    if time.time() > END or miss >= 4: raise TimeoutError("略過")
+    try:
+        t0 = time.time(); q = requests.post("https://www.taifex.com.tw/cht/3/" + path, data=data, headers={**UA, "Referer": "https://www.taifex.com.tw/cht/3/" + path}, timeout=25); q.raise_for_status(); t = q.content.decode("cp950", "replace")
+        out["來源"].setdefault("期交所回應", [path, q.status_code, round(time.time() - t0, 1), q.headers.get("content-type"), t[:120]]); miss = 0; time.sleep(1.2); return t
+    except Exception: miss += 1; raise
 idx = years("TaiwanStockPrice", "TAIEX", 2017); idx.index = pd.to_datetime(idx.date); I = idx[["open", "close"]].astype(float); I = I[~I.index.duplicated()]
 D = I.index; S = {}
 # 1 期貨日資料：未平倉、價差、夜盤
@@ -51,15 +53,18 @@ if len(d):
     cp = d.call_put.astype(str); C = cp.str.contains("買") | cp.str.lower().str.contains("call")
     for nm, k in (("外資", w), ("自營", dl)):
         x = d.institutional_investors == k; a = d[x & C].groupby("d").n.sum().reindex(D) - d[x & ~C].groupby("d").n.sum().reindex(D); S[f"{nm}選擇權偏多"] = a; S[f"{nm}選擇權5天轉多"] = a.diff(5)
+for nm in ("OpenInterestOfLargeTradersFutures", "PutCallRatio", "DailyMarketReportFut", "MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate"):
+    try: t0 = time.time(); q = requests.get("https://openapi.taifex.com.tw/v1/" + nm, headers=UA, timeout=25); j = q.json(); out["來源"]["開放資料 " + nm] = [q.status_code, len(j), list(j[0])[:12], round(time.time() - t0, 1)]
+    except Exception as e: out["來源"]["開放資料 " + nm] = repr(e)[:120]
 # 4 期交所網站：賣買權比、大額交易人
 r = []
-for m in pd.period_range("2018-01", "2026-12", freq="M"):
+for m in pd.period_range("2018-01", "2026-12", freq="M")[::-1]:
     try:
         x = tx("pcRatioDown", {"queryStartDate": m.start_time.strftime("%Y/%m/%d"), "queryEndDate": m.end_time.strftime("%Y/%m/%d")}); L = [l.split(",") for l in x.splitlines() if re.match(r"\d{4}/", l)]; r += [(l[0], float(l[6])) for l in L if len(l) > 6]
     except Exception as e: out["來源"]["賣買權比 " + str(m)] = repr(e)[:80]
 if r: p = pd.Series(dict(r)); p.index = pd.to_datetime(p.index); S["賣買權未平倉比高"] = p.reindex(D); out["來源"]["賣買權比"] = [len(p), str(p.index.min().date())]
 B = []
-for m in pd.period_range("2018-01", "2026-12", freq="M"):
+for m in pd.period_range("2018-01", "2026-12", freq="M")[::-1]:
     try:
         x = tx("largeTraderFutDown", {"queryStartDate": m.start_time.strftime("%Y/%m/%d"), "queryEndDate": m.end_time.strftime("%Y/%m/%d")}); L = [l.strip().rstrip(",").split(",") for l in x.splitlines()]
         if "大額欄位" not in out: out["大額欄位"] = L[0][:12]; out["大額開頭"] = [x[:60] for x in x.splitlines()[:3]]
