@@ -19,18 +19,18 @@ for c, n in zip(info.code.astype(str), info.name.astype(str)):
     m = re.fullmatch(r"(.+?)期貨", n.strip())
     if re.fullmatch(r"[A-Z][A-Z0-9]F", c) and m and not m[1].startswith("小型") and norm(m[1]) in by: M.setdefault(by[norm(m[1])], c)
 out["來源"]["對到股票的期貨"] = len(M); out["來源"]["名稱例"] = info.name.head(12).tolist(); print(out, flush=True)
-t0, bad = time.time(), 0
+t0, bad, errs = time.time(), 0, Counter()
 for s, c in M.items():
     p = H / f"{s}.json.gz"
     if p.exists(): continue
-    if time.time() - t0 > 95 * 60 or bad > 8: break
+    if time.time() - t0 > 95 * 60 or bad > 40: break
     try:
         d = fm(dataset="TaiwanFuturesDaily", data_id=c, start_date="2022-01-01", end_date="2026-12-31"); d = d[(d.trading_session == "position") & d.contract_date.astype(str).str.fullmatch(r"\d{6}")]
         g = d.sort_values(["date", "contract_date"]); near = g[g.close > 0].groupby("date").first(); r = pd.DataFrame({"oi": g.groupby("date").open_interest.sum(), "vol": g.groupby("date").volume.sum(), "near": near.close, "ct": near.contract_date})
         p.write_bytes(gzip.compress(json.dumps([[i, int(a), int(b), None if pd.isna(x) else float(x), str(k)] for i, a, b, x, k in r.reset_index().itertuples(index=False)]).encode()))
-    except Exception as e: bad += 1; print(s, repr(e)[:100], flush=True)
+    except Exception as e: bad += 1; errs[repr(e)[:70]] += 1; print(s, repr(e)[:100], flush=True)
     time.sleep(12.3)
-F = {p.name[:4]: json.loads(gzip.decompress(p.read_bytes())) for p in H.glob("*.json.gz")}; out["來源"]["抓到"] = len(F)
+F = {p.name[:4]: json.loads(gzip.decompress(p.read_bytes())) for p in H.glob("*.json.gz")}; out["來源"]["抓到"] = len(F); out["來源"]["錯誤"] = dict(errs.most_common(6))
 data = update.download([t for t in names if names[t][0] in F or hash(t) % 1 == 0]); day = Counter(x.index[-1] for x in data.values()).most_common(1)[0][0]; prof, idx, sig = chip.profile({}, names), chip.indexes(day), {}
 for t, x in data.items():
     x = x[x.index <= day]; data[t] = x = x[(x.c > 0) & (x.h > 0) & (x.l > 0)].dropna()
