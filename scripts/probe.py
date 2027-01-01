@@ -1,83 +1,48 @@
-"""只測試權證資料來源抓不抓得到：輸出筆數與欄位，不含任何股票代號。"""
+"""估算權證淨買金額的規模：只輸出檔數，不含任何股票代號。"""
 import json, re, time, requests
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
-out = {}
-n = lambda s: float(re.sub(r"[,\s]", "", str(s)) or 0) if re.fullmatch(r"[-\d.,\s]*", str(s)) else 0.0
-def go(key, url, fn):
-    t = time.time()
-    for k in range(3):
+def n(s):
+    s = re.sub(r"[,\s]", "", str(s))
+    try: return float(s)
+    except ValueError: return 0.0
+def get(u):
+    for k in range(4):
         try:
-            q = requests.get(url, headers=UA, timeout=90)
-            r = {"http": q.status_code, "kb": len(q.content) // 1024, "sec": round(time.time() - t, 1)}
-            try:
-                r.update(fn(q.json()))
-            except Exception as e:
-                r["err"] = repr(e)[:160]; r["head"] = q.text[:80]
-            out[key] = r
-            if "err" not in r: break
-        except Exception as e:
-            out[key] = {"err": repr(e)[:160]}
-        time.sleep(6)
-    print(key, json.dumps(out[key], ensure_ascii=False)); time.sleep(5)
-W = {}
-def t86(tag):
-    def f(j):
-        d = j.get("data") or []
-        net = [n(r[17]) for r in d]
-        oth = sum(1 for r in d if n(r[18]) != n(r[17]))
-        if tag: W[tag] = {r[0].strip(): (r[1].strip(), n(r[17])) for r in d}
-        return {"stat": j.get("stat"), "rows": len(d), "投資人淨買": sum(x < 0 for x in net), "投資人淨賣": sum(x > 0 for x in net), "非避險列": oth, "fields": len(j.get("fields") or [])}
-    return f
-T = "https://www.twse.com.tw/rwd/zh/"
-go("T86 認購 20261231", T + "fund/T86?date=20261231&selectType=0999&response=json", t86("c"))
-go("T86 認售 20261231", T + "fund/T86?date=20261231&selectType=0999P&response=json", t86("p"))
-for d in ("20210104", "20190103", "20150105"):
-    go("T86 認購 " + d, T + f"fund/T86?date={d}&selectType=0999&response=json", t86(None))
-Q = {}
-def mi(tag):
-    def f(j):
-        ts = [t for t in (j.get("tables") or []) if t.get("data")]
-        t = max(ts, key=lambda t: len(t["data"])) if ts else {}
-        F = t.get("fields") or []
-        if tag and F:
-            Q[tag] = {r[0].strip(): r for r in t["data"]}; Q[tag + "F"] = F
-        return {"stat": j.get("stat"), "title": t.get("title"), "rows": len(t.get("data") or []), "fields": F}
-    return f
-go("MI_INDEX 認購 20261231", T + "afterTrading/MI_INDEX?date=20261231&type=0999&response=json", mi("c"))
-go("MI_INDEX 認售 20261231", T + "afterTrading/MI_INDEX?date=20261231&type=0999P&response=json", mi("p"))
-go("MI_INDEX 認購 20210104", T + "afterTrading/MI_INDEX?date=20210104&type=0999&response=json", mi(None))
-def tp(j):
-    t = (j.get("tables") or [{}])[0]; d = t.get("data") or []
-    w = [r for r in d if re.fullmatch(r"7\d{4}[\dA-Z]", str(r[0]).strip())]
-    return {"date": t.get("date"), "rows": len(d), "權證列": len(w), "購": sum("購" in r[1] for r in w), "售": sum("售" in r[1] for r in w), "fields": t.get("fields")}
-P = "https://www.tpex.org.tw/www/zh-tw/"
-for s in ("AL", "WW"):
-    go("櫃買法人 " + s, P + f"insti/dailyTrade?type=Daily&sect={s}&date=2026%2F12%2F31&response=json", tp)
-go("櫃買法人 AL 2021", P + "insti/dailyTrade?type=Daily&sect=AL&date=2021%2F01%2F04&response=json", tp)
-go("櫃買行情 20261231", P + "afterTrading/dailyQuotes?date=2026%2F12%2F31&id=&response=json", tp)
-go("櫃買行情 2021", P + "afterTrading/dailyQuotes?date=2021%2F01%2F04&id=&response=json", tp)
-B = {}
-def oa(tag):
-    def f(j):
-        if tag: B[tag] = j
-        return {"rows": len(j), "keys": list(j[0])[:30]}
-    return f
-O, X = "https://openapi.twse.com.tw/v1/opendata/", "https://www.tpex.org.tw/openapi/v1/mopsfin_"
-go("權證基本資料 上市", O + "t187ap37_L", oa("L")); go("權證基本資料 上櫃", X + "t187ap37_O", oa("O"))
-go("權證每日成交 上市", O + "t187ap42_L", oa("dL")); go("權證每日成交 上櫃", X + "t187ap42_O", oa("dO"))
-try:
-    k = [x for x in B["L"][0] if "代號" in x][0]; u = [x for x in B["L"][0] if "標的證券" in x][0]
-    m = {r[k].strip(): r[u].strip() for r in B["L"]}
-    w = W["c"]; hit = [c for c in w if m.get(c)]
-    out["對到標的"] = {"認購": len(w), "有標的": len(hit), "標的數": len({m[c] for c in hit})}
-    F = Q["cF"]; ci = [i for i, f in enumerate(F) if f.startswith("收盤")][0]; vi = [i for i, f in enumerate(F) if "成交金額" in f][0]
-    amt = {}
-    for c in hit:
-        r = Q["c"].get(c)
-        if r: amt[m[c]] = amt.get(m[c], 0) - w[c][1] * n(r[ci])
-    a = sorted(amt.values())
-    out["估算"] = {"有價格": sum(c in Q["c"] for c in hit), "全部認購成交額億": round(sum(n(r[vi]) for r in Q["c"].values()) / 1e8, 2),
-                 "淨買超過500萬的標的": sum(x > 5e6 for x in a), "超過1000萬": sum(x > 1e7 for x in a), "淨賣超過500萬": sum(x < -5e6 for x in a), "最大淨買萬": round(a[-1] / 1e4)}
-except Exception as e:
-    out["估算"] = repr(e)[:200]
+            q = requests.get(u, headers=UA, timeout=90); q.raise_for_status(); j = q.json(); time.sleep(4); return j
+        except Exception as e: err = e; time.sleep(8 + 8 * k)
+    raise err
+T, P = "https://www.twse.com.tw/rwd/zh/", "https://www.tpex.org.tw/www/zh-tw/"
+days = ["20261224", "20261228", "20261229", "20261230", "20261231"]
+B = get("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap37_O")
+und = {r["權證代號"].strip(): r["標的證券/指數"].strip() for r in B}
+out = {"櫃買標的寫法": sorted({re.sub(r"\d", "9", re.sub(r"[\u4e00-\u9fff]+", "中", v)) for v in und.values()})[:12]}
+for d in days:
+    try:
+        S, tot, miss, rowsn = {}, 0, 0, 0
+        for kind, sg in (("0999", 1), ("0999P", -1)):
+            t = get(T + f"fund/T86?date={d}&selectType={kind}&response=json")
+            if t.get("stat") != "OK": raise ValueError("休市 " + str(t.get("stat")))
+            m = max((x for x in get(T + f"afterTrading/MI_INDEX?date={d}&type={kind}&response=json")["tables"] if x.get("data")), key=lambda x: len(x["data"]))
+            F = m["fields"]; c, v, a, u, cl = (F.index(x) for x in ("證券代號", "成交股數", "成交金額", "標的代號", "收盤價"))
+            M = {r[c].strip(): r for r in m["data"]}; tot += sum(n(r[a]) for r in m["data"])
+            for r in t["data"]:
+                q = M.get(r[0].strip()); rowsn += 1
+                if not q or not n(q[v]): miss += 1; continue
+                S.setdefault(q[u].strip(), [0, 0])[0 if sg > 0 else 1] += -n(r[17]) * n(q[a]) / n(q[v])
+        dd = f"{d[:4]}%2F{d[4:6]}%2F{d[6:]}"
+        t = get(P + f"insti/dailyTrade?type=Daily&sect=WW&date={dd}&response=json")["tables"][0]
+        m = get(P + f"afterTrading/dailyQuotes?date={dd}&id=&response=json")["tables"][0]
+        F = m["fields"]; v, a = F.index("成交股數"), F.index("成交金額(元)")
+        M = {str(r[0]).strip(): r for r in m["data"]}; ot = 0
+        for r in t["data"]:
+            k = str(r[0]).strip(); q = M.get(k); rowsn += 1
+            if not q or not n(q[v]) or k not in und: miss += 1; continue
+            ot += n(q[a])
+            # 避險買賣超在第 17~19 欄（自行買賣 14~16、避險 17~19、合計 20~22）
+            S.setdefault(und[k], [0, 0])[1 if "售" in r[1] else 0] += -n(r[19]) * n(q[a]) / n(q[v])
+        x = sorted(s[0] for s in S.values())
+        out[d] = {"權證列": rowsn, "沒對到": miss, "標的": len(S), "上市權證成交億": round(tot / 1e8, 1), "上櫃億": round(ot / 1e8, 1),
+                  "認購淨買>300萬": sum(i > 3e6 for i in x), ">500萬": sum(i > 5e6 for i in x), ">1000萬": sum(i > 1e7 for i in x), ">3000萬": sum(i > 3e7 for i in x), "最大(萬)": round(x[-1] / 1e4), "中位(萬)": round(x[len(x) // 2] / 1e4, 1), "<-500萬": sum(i < -5e6 for i in x)}
+    except Exception as e: out[d] = repr(e)[:200]
+    print(d, out[d])
 json.dump(out, open("probe.json", "w"), ensure_ascii=False, indent=1)
