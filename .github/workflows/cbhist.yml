@@ -1,0 +1,41 @@
+name: 可轉債歷史（背景抓資料，不影響網站）
+on:
+  push:
+    branches: [s5-backtest]
+    paths: [scripts/cb_hist.py]
+permissions:
+  contents: read
+concurrency:
+  group: cb-hist
+  cancel-in-progress: true
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {y: [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - uses: actions/cache/restore@v4
+        with: {path: cbh, key: "cbh-${{ matrix.y }}-none", restore-keys: "cbh-${{ matrix.y }}-"}
+      - run: python -u scripts/cb_hist.py ${{ matrix.y }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: cbh, key: "cbh-${{ matrix.y }}-${{ github.run_id }}-${{ github.run_attempt }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: "cb-${{ matrix.y }}", path: "cbh/*.json.gz", retention-days: 3}
+  pack:
+    needs: year
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "cb-*", path: cball, merge-multiple: true}
+      - run: ls -la cball
+      - uses: actions/cache/save@v4
+        with: {path: cball, key: "cball-${{ github.run_id }}-${{ github.run_attempt }}"}
