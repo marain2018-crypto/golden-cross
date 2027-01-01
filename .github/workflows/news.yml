@@ -1,7 +1,7 @@
 name: 即時消息更新（策略九）
 on:
   schedule:
-    - cron: "3-59/10 * * * *"      # 每 10 分鐘；GitHub 忙的時候會延後
+    - cron: "3-59/10 * * * *"      # 排得密，但 GitHub 實際常常很久才啟動一次，所以每次啟動連續更新 3 次（見下面）
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,23 +22,29 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - name: 讀回上一份與每日分析
-        run: |
-          mkdir -p /tmp/out
-          git fetch -q --depth 1 origin live && git show FETCH_HEAD:news.json > /tmp/old.json || rm -f /tmp/old.json
-          git fetch -q --depth 1 origin notes && git show FETCH_HEAD:note.json > /tmp/note.json || rm -f /tmp/note.json
-      - run: python scripts/news.py /tmp/old.json /tmp/out/news.json /tmp/note.json
+      - name: 連續更新（白天和晚上 3 次、間隔 10 分鐘；台灣時間 1 點到 6 點只更新 1 次）
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
-      - name: 放到 live 分支（只有一個加密檔，每次覆蓋）
-        env:
           TOKEN: ${{ github.token }}
         run: |
-          cd /tmp/out
-          git init -q -b live
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          printf '策略九的即時資料，每 10 分鐘由程式覆蓋。內容已加密。\n' > README.md
-          git add news.json README.md
-          git commit -q -m "即時消息"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:live
+          mkdir -p /tmp/out && cd "$GITHUB_WORKSPACE"
+          git fetch -q --depth 1 origin live && git show FETCH_HEAD:news.json > /tmp/old.json || rm -f /tmp/old.json
+          ok=0
+          for i in 1 2 3; do
+            git fetch -q --depth 1 origin notes && git show FETCH_HEAD:note.json > /tmp/note.json || rm -f /tmp/note.json
+            if python scripts/news.py /tmp/old.json /tmp/new.json /tmp/note.json; then
+              cp /tmp/new.json /tmp/old.json
+              # live 分支只有一個加密檔，每次覆蓋、不留歷史
+              ( cd /tmp/out && rm -rf .git && cp /tmp/new.json news.json
+                printf '策略九的即時資料，由程式定時覆蓋。內容已加密。\n' > README.md
+                git init -q -b live
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git add news.json README.md && git commit -q -m "即時消息"
+                git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:live ) && ok=1
+            fi
+            h=$(TZ=Asia/Taipei date +%-H)
+            if [ "$i" = 3 ] || { [ "$h" -ge 1 ] && [ "$h" -lt 6 ]; }; then break; fi
+            sleep 590
+          done
+          [ "$ok" = 1 ]
