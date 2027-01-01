@@ -15,16 +15,25 @@ HS = (1, 3, 5, 10, 20)
 def load(folder, P, names):
     """讀每天每檔權證，加總成「日期 × 股票」：認購淨買、認購成交、認售淨買、認售成交（萬元）、被淨買的權證檔數、最大一檔占比。"""
     at, col = {d: i for i, d in enumerate(P.ds)}, {c: j for j, c in enumerate(P.code)}
-    find = warrant.lookup(names)
+    look, learn, files = warrant.lookup(names), {}, sorted(Path(folder).glob("*.json.gz"))
+    read = lambda f: json.loads(gzip.decompress(f.read_bytes()))
+    # 近期的上市權證有官方標的代號：先學會「權證簡稱→代號」，再用在沒有代號的舊資料
+    for f in files:
+        if f.name[:2] == "上市":
+            for x in read(f):
+                if len(x[2]) == 4 and x[2].isdigit():
+                    learn.setdefault(x[1][:-7].strip(), Counter())[x[2]] += 1
+    learn = {k: v.most_common(1)[0][0] for k, v in learn.items()}
+    find = lambda n: learn.get(n[:-7].strip()) or look(n)
     W = np.zeros((6, P.T, P.n)); have = np.zeros((P.T, 2), bool)
     q = Counter()
-    for f in sorted(Path(folder).glob("*.json.gz")):
+    for f in files:
         m, d = f.name[:2], f.name[3:13]
         if d not in at:
             continue
         i = at[d]; have[i, 0 if m == "上市" else 1] = True
         top = {}
-        for code, name, und, side, net, oth, vol, amt, cnt, close in json.loads(gzip.decompress(f.read_bytes())):
+        for code, name, und, side, net, oth, vol, amt, cnt, close in read(f):
             by = find(name)
             if und[:1] not in ("?", "") and m == "上市" and len(und) == 4:
                 q["核對"] += 1; q["核對錯"] += bool(by) and by != und; q["核對空白"] += not by
@@ -33,7 +42,7 @@ def load(folder, P, names):
             q["列"] += 1
             j = col.get(und)
             if j is None:
-                q["不是這次的股票"] += 1; q["成交額外"] += amt
+                q["不是這次的股票"] += 1; q["成交額外"] += amt; q["名稱找不到"] += not und or und[0] == "?"; q["名稱找不到成交額"] += amt * (not und or und[0] == "?")
                 continue
             q["成交額內"] += amt
             v = net * (amt / vol if vol else close) / 1e4
