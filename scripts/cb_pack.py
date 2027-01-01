@@ -3,7 +3,7 @@ import gzip, json, os, time, requests, numpy as np, pandas as pd
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-import cb_bt, chip, update
+import cb_bt, cb, chip, update
 PUB = b"""-----BEGIN PUBLIC KEY-----
 MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAoAjq1/WnXfwBeB9JdlcY
 qtFRZPLfWB5eoGIzmfIjK9JOB3J6KoY8S7gmYAqRx2w582d0rgHp6Z9Y9798C1Ch
@@ -28,7 +28,8 @@ for c in need:
     if x is None or len(x) < 30: continue
     a = x.a; amt = (x.c * x.v / 1e8).rolling(20).mean(); m60, m240 = x.c.rolling(60).mean(), x.c.rolling(240).mean(); stk[c] = [by[c][1], by[c][2], (prof.get(c) or [""])[0], round(float(x.c.iloc[-1]), 2), round(float(x.c.iloc[-1] / x.c.iloc[-2] - 1) * 100, 2), round(float(amt.iloc[-1]), 2), None if m60.isna().iloc[-1] else round(float(m60.iloc[-1]), 2), None if m240.isna().iloc[-1] else round(float(m240.iloc[-1]), 2), x.index[-1].strftime("%Y-%m-%d"), round(float(x.v.iloc[-5:].mean() / max(1, x.v.iloc[-25:-5].mean())), 2), (prof.get(c) or [0, 0])[1]]
 ser = {c: [[f((R[d]["i"].get(c) or [None] * 17)[k]) for d in win] for k in (3, 14, 15)] + [[((R[d].get("t") or {}).get(c) or [None] * 6)[4] for d in win]] for c in live}
-out = json.dumps({"day": last, "days": win, "live": live, "t": R[last].get("t"), "iss": iss, "stk": stk, "ser": ser}, ensure_ascii=False, separators=(",", ":")).encode()
+ADJ_ = {c: v for c, v in cb.adjust(range(2018, 2028)).items()}; print("公告", len(ADJ_), sum(map(len, ADJ_.values())))
+out = json.dumps({"day": last, "days": win, "live": live, "t": R[last].get("t"), "iss": iss, "stk": stk, "ser": ser, "adj": ADJ_}, ensure_ascii=False, separators=(",", ":")).encode()
 key, nonce = os.urandom(32), os.urandom(12); pub = serialization.load_pem_public_key(PUB); ek = pub.encrypt(key, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
 open("cb_now.bin", "wb").write(ek + nonce + AESGCM(key).encrypt(nonce, gzip.compress(out, 9), None)); print("完成", last, len(live), "檔", len(iss), len(stk), os.path.getsize("cb_now.bin"))
 # 1798825292

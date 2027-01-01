@@ -3,7 +3,7 @@ import gzip, json, sys, time, warnings
 from collections import Counter
 from pathlib import Path
 import numpy as np, pandas as pd
-import chip
+import cb as live, chip
 warnings.filterwarnings("ignore"); COST = chip.COST / 100; HS = (20, 60, 120, 250)
 I = dict(name=0, cs=1, ce=2, conv=3, eff=4, ps=5, pe=6, pp=7, rs=8, re=9, rp=10, off=11, orig=12, bal=13, cb=14, stk=15, halt=16)
 
@@ -12,16 +12,19 @@ def read(folder):
     for f in sorted(Path(folder).glob("*.json.gz")): R.update({k: v for k, v in json.loads(gzip.decompress(f.read_bytes())).items() if v})
     return dict(sorted(R.items()))
 
-def build(R, P):
+def build(R, P, adj=None):
     """每檔可轉債 × 每天：轉換價值比（股價/轉換價）、可轉債價、餘額比、成交張數。日期對齊股票的交易日。"""
     ds = P.ds; at = {d: i for i, d in enumerate(ds)}; codes = sorted({c for v in R.values() for c in v["i"]}); K = {c: k for k, c in enumerate(codes)}; T, n = len(ds), len(codes)
     B = {k: np.full((T, n), np.nan) for k in ("par", "cb", "bal", "conv", "stk", "vol", "orig")}; end, start, put = [""] * n, [""] * n, {}
     f = lambda x: x if isinstance(x, (int, float)) else np.nan
+    fix = [0, 0]
     for d, v in R.items():
         i = at.get(d)
         if i is None: continue
         for c, x in v["i"].items():
             k = K[c]; conv, stk = f(x[I["conv"]]), f(x[I["stk"]])
+            if adj and adj.get(c) and conv > 0:
+                true = live.price(adj[c], conv, live.iso(str(x[I["eff"]] or "")), d); fix[0] += abs(true / conv - 1) > .002; fix[1] += 1; conv = true
             if conv > 0 and stk > 0: B["par"][i, k] = stk / conv; B["conv"][i, k] = conv; B["stk"][i, k] = stk
             cb = f(x[I["cb"]]); B["cb"][i, k] = cb if cb > 0 else np.nan; o = f(x[I["orig"]]); B["orig"][i, k] = o / 1e8; b = f(x[I["bal"]]); B["bal"][i, k] = b / o if o > 0 and b == b else np.nan
             end[k], start[k] = x[I["ce"]] or "", x[I["cs"]] or ""
@@ -35,7 +38,7 @@ def build(R, P):
         if j >= 0:
             a, b = B["stk"][:, k], P.C[:, j]; m = ~np.isnan(a) & ~np.isnan(b); ra, rb = np.diff(a[m]) / a[m][:-1], np.diff(b[m]) / b[m][:-1]; q = float((np.abs(ra - rb) > .004).mean()) if m.sum() > 5 else 1; same.append(q)      # 股價來源會往回調整配股和減資，所以比每天漲跌幅
             if q > .1: own[k] = -1
-    return B, codes, own, np.array(end), np.array(start), put, {"可轉債檔數": n, "對到股票": int((own >= 0).sum()), "股價對不上": int(sum(q > .1 for q in same))}
+    return B, codes, own, np.array(end), np.array(start), put, {"可轉債檔數": n, "對到股票": int((own >= 0).sum()), "股價對不上": int(sum(q > .1 for q in same)), "轉換價用公告修正的比例": round(fix[0] / max(1, fix[1]) * 100, 1)}
 
 def fwd_max(A, h, fn="max"):
     x = pd.DataFrame(A[::-1]); r = getattr(x.rolling(h, min_periods=1), fn)().to_numpy()[::-1]; out = np.full(A.shape, np.nan); out[:-1] = r[1:]; out[len(A) - h:] = np.nan; return out
@@ -110,8 +113,8 @@ def port(P, ent, parS, rule, i0):
         age = np.where(out, 0, np.where(h, age + 1, 0)); new = ent[i] & (age == 0) & ~out & (a > 0); age = np.where(new, 1, age); cost, peak = np.where(new, a, cost), np.where(new, a, peak); on[i] = age
     v, m = chip.curve(P, on, i0); return [round((v[-1] - 1) * 100, 1), chip.fall(v), round(float((on[i0:] > 0).sum(1).mean()), 1)], [round((m[-1] - 1) * 100, 1), chip.fall(m)]
 
-def run(P, R):
-    B, codes, own, end, start, put, info = build(R, P); T, n = P.T, P.n; out = {"對應": info, "範圍": {"從": P.ds[0], "到": P.ds[-1], "可轉債資料天數": int((~np.isnan(B["par"])).any(1).sum())}}; O = Out(P); par = B["par"]; has = (~np.isnan(par)).any(1); first = int(np.flatnonzero(has)[0])
+def run(P, R, adj=None):
+    B, codes, own, end, start, put, info = build(R, P, adj); T, n = P.T, P.n; out = {"對應": info, "範圍": {"從": P.ds[0], "到": P.ds[-1], "可轉債資料天數": int((~np.isnan(B["par"])).any(1).sum())}}; O = Out(P); par = B["par"]; has = (~np.isnan(par)).any(1); first = int(np.flatnonzero(has)[0])
     onP = lambda M, how: np.stack([how(M[:, own == j]) if (own == j).any() else np.full(T, np.nan) for j in range(n)], 1)
     liquid = P.traded & (P.amt20 >= .1); alive = np.zeros((T, n), bool); parS = np.full((T, n), np.nan)
     for k, j in enumerate(own):
@@ -149,6 +152,20 @@ def run(P, R):
             i = at[d]; w = par[max(0, i - 60):i + 1, k]; w = w[~np.isnan(w)]; e = np.flatnonzero(ev[:i, k])
             if len(w) > 20: call.append([w[-1], np.median(w[-30:]), (w[-45:] > 1.3).mean(), (w[-45:] > 1.5).mean(), i - e[-1] if len(e) else np.nan, par[:i + 1, k][~np.isnan(par[:i + 1, k])].max()])
     if call: call = np.array(call, float); out["強制贖回"] = {"檔數": len(call), "公告時轉換價值中位": round(np.median(call[:, 0]) * 100, 1), "公告前30天中位": round(np.median(call[:, 1]) * 100, 1), "多數日子高於130的比例": round(float((call[:, 2] > .6).mean()) * 100, 1), "多數日子高於150的比例": round(float((call[:, 3] > .6).mean()) * 100, 1), "公告前不曾到200的比例": round(float((call[:, 5] < 2).mean()) * 100, 1), "站上到公告天數中位": float(np.nanmedian(call[:, 4]))}
+    Tz = ((1, 1.05), (1.05, 1.1), (1.1, 1.2), (1.2, 1.35), (1.35, 1.5), (1.5, 1.75), (1.75, 2)); Y = parS; out["目標"] = {}
+    def goal(M, step=10, h=250):
+        c = Counter(); days_, who = [], set()
+        for j in range(n):
+            last_ = -99
+            for i in np.flatnonzero(M[:, j]):
+                if i - last_ < step or i + h >= T: continue
+                last_ = i; z = Y[i + 1:i + 1 + h, j]; a, b = np.flatnonzero(z >= 2), np.flatnonzero(z < .9); a, b = a[0] if len(a) else 9999, b[0] if len(b) else 9999
+                c["到"] += a < 9999; c["先到目標"] += a < b; c["先跌破"] += b < a; c["n"] += 1; who.add(j)
+                if a < 9999: days_.append(int(a) + 1)
+        k = c["n"]; return {"n": k, "幾檔股票": len(who), **({q: round(c[q] / k * 100, 1) for q in ("到", "先到目標", "先跌破")} if k >= 30 else {}), "花幾天": int(np.median(days_)) if len(days_) > 9 else None}
+    half = np.arange(T)[:, None] < mid
+    for a, b in Tz: m = (Y >= a) & (Y < b) & base; m[:first] = False; out["目標"][f"{int(a * 100)}~{int(b * 100)}"] = {**goal(m), "前半": goal(m & half).get("先到目標"), "後半": goal(m & ~half).get("先到目標")}
+    m = (Y > 1) & (Y < 2) & base; m[:first] = False; out["目標"]["全部站上的"] = goal(m); out["目標"]["剛站上"] = goal(S, 1); out["目標"]["剛站上＋沒爆量"] = goal(lift(ev, calm), 1); out["目標"]["剛站上＋發行10億以上"] = goal(lift(ev, big), 1); bm = lift(full & big); out["目標"]["全部站上的＋發行10億以上"] = goal(m & bm)
     out["買可轉債"] = {"全部站上": bond(B, ev), "可轉債價115以下": bond(B, ev & (B["cb"] <= 115)), "115~130": bond(B, ev & (B["cb"] > 115) & (B["cb"] <= 130)), "130以上": bond(B, ev & (B["cb"] > 130)), "溢價10%以下": bond(B, ev & (prem < .1)), "溢價10%以上": bond(B, ev & (prem >= .1)), "60MA在上": bond(B, ev & ma), "發行10億以上": bond(B, ev & (B["orig"] >= 10)), "沒爆量": bond(B, ev & (vx < 1.5))}
     near = full & (par >= .85) & (par < 1) & (B["cb"] <= 110); e2 = near & ~np.r_[np.zeros((20, len(codes)), bool), pd.DataFrame(near.astype(float)).rolling(20, min_periods=1).max().to_numpy()[:-20] > 0] & ~np.r_[np.zeros((1, len(codes)), bool), near[:-1]]; out["買可轉債"]["還沒站上：轉換價值85~100而且110以下"] = bond(B, e2)
     lo = full & (B["cb"] <= 100) & (par < .85); e3 = lo & ~np.r_[np.zeros((1, len(codes)), bool), lo[:-1]]; out["買可轉債"]["跌破面額100"] = bond(B, e3)
@@ -170,6 +187,7 @@ if __name__ == "__main__":
         x = x[x.index <= day]; data[t] = x = x[(x.c > 0) & (x.h > 0) & (x.l > 0)].dropna()
         if len(x) >= 30: sig[t] = surge.compute(x)["d"].to_numpy()
     P = chip.Panel(names, data, idx, prof, day, sig, years=6, windows=(60,))
-    try: res = run(P, R)
+    adj = live.adjust(range(2018, 2028))
+    try: res = run(P, R, adj)
     except Exception: import traceback; res = {"錯誤": traceback.format_exc()[-1500:]}
     res["資料天數"] = [len(R), min(R), max(R)]; res["秒"] = round(time.time() - t0); json.dump(res, open("cb_bt.json", "w"), ensure_ascii=False, indent=1, default=float); print(json.dumps({k: res.get(k) for k in ("對應", "範圍", "事件", "錯誤", "秒")}, ensure_ascii=False))
