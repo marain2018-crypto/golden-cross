@@ -26,6 +26,7 @@
     python -m http.server -d docs     # 開啟 http://localhost:8000
 
 ## 資料來源與限制
+- 策略七（`scripts/world.py`）：台股加權與櫃買指數來自 FinMind（Yahoo 備援），其他國家指數來自 Yahoo Finance，約 10 年。都是價格指數，不含股息、不換算匯率。還沒收盤的當天不採用；單一市場抓不到時沿用上一份並在頁面註明。漲跌幅在瀏覽器裡用選到的起點重算。
 - 策略六（`scripts/warrant.py`）：每檔權證的發行商避險買賣超來自證交所 T86 與櫃買中心三大法人，成交與標的來自兩邊的每日行情，履約價與到期日來自權證基本資料。投資人淨買＝發行商避險買賣超的相反數，是估計值。歷史存在 `wrhist.json`（150 個交易日，加密），每次只補缺的日子；`seed/wrhist.json` 是第一次上線用的加密歷史。規則改 `scripts/warrant.py` 時，`docs/index.html` 的策略六也要一起改。失敗時只有策略六顯示原因，不影響其他策略。
 - 策略五（`scripts/chip.py`）：族群用證交所、櫃買中心的官方產業分類，處置股與注意股也來自這兩個單位；大盤指數與含息指數來自 FinMind。`chip.json` 是給網頁重算用的原料，名單在瀏覽器裡用目前條件算，所以規則改 `scripts/chip.py` 時，`docs/index.html` 的策略五也要一起改。`chiphist.json` 存法人歷史，`chiplog.json` 存每天的真實名單。建議條件是用 2020/12～2026/12 的股價回測後選的；回測只含現在還在交易的股票，結果會偏樂觀。
 - 策略四（`scripts/margin.py`）：融資融券來自證交所 MI_MARGN 與櫃買中心。第一次補 80 個交易日。判定門檻在檔案最上方。

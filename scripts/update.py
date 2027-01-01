@@ -16,6 +16,7 @@ import inst
 import margin
 import opt
 import warrant
+import world
 from indicators import analyse
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
@@ -222,6 +223,24 @@ def warrants(vault, is_demo, names, data, day):
         return {}, None
 
 
+def worlds(vault, is_demo, day):
+    """策略七。個別市場抓不到時沿用上一份；全部失敗就保留上一份並標日期。回傳資料日期。"""
+    old = {} if is_demo else load_old(vault, "world.json")
+    try:
+        if is_demo:
+            res, bad = world.demo(day), {}
+        else:
+            res, bad = world.fetch(world.back(old))
+        page = world.page(res, bad)
+        late = {m["n"]: m["last"][5:] for m in page["m"] if (pd.Timestamp(page["date"]) - pd.Timestamp(m["last"])).days > 6}
+        world.note("warning" if bad or late else "notice", f"{page['date']} 共 {len(page['m'])} 個市場、{len(page['days'])} 天" + (f"，沒抓到 {bad}" if bad else "") + (f"，較舊 {late}" if late else ""))
+    except Exception as e:
+        world.note("error", f"{type(e).__name__} {e}")
+        page = old if old.get("m") else {"fail": f"全球股市資料這次沒有抓到，請等下一次更新。原因：{type(e).__name__} {str(e)[:200]}"}
+    vault.write(OUT / "world.json", page)
+    return page.get("date")
+
+
 def demo():
     """產生虛構股票，挑出近期黃金交叉者。"""
     rng = np.random.default_rng(60240)
@@ -317,10 +336,11 @@ def main():
     for x in everything:
         x["cs"], x["wa"] = each.get(x["code"]), wr.get(x["code"])
     vault.write(OUT / "all.json", everything)
+    world_date = worlds(vault, is_demo, day)
     meta = {"date": day.strftime("%Y-%m-%d"), "updated": datetime.now(TPE).strftime("%Y-%m-%d %H:%M:%S"),
             "demo": is_demo, "adjusted": ADJUST, "scanned": scanned, "stocks": rows, "study": study.result(),
             "dates": {"股價": day.strftime("%Y-%m-%d"), "法人": max((d for v in flows.values() for d in v), default=None),
-                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date}}
+                      "上市券資比": max(credit["上市"], default=None), "上櫃券資比": max(credit["上櫃"], default=None), "選擇權": opt_date, "強勢族群": chip_date, "權證": wr_date, "全球股市": world_date}}
     vault.write(OUT / "latest.json", meta)
     print(f"{meta['date']} 掃描 {scanned} 檔，近 20 日黃金交叉 {len(rows)} 檔")
 
