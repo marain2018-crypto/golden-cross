@@ -31,3 +31,4 @@ ser = {c: [[f((R[d]["i"].get(c) or [None] * 17)[k]) for d in win] for k in (3, 1
 out = json.dumps({"day": last, "days": win, "live": live, "t": R[last].get("t"), "iss": iss, "stk": stk, "ser": ser}, ensure_ascii=False, separators=(",", ":")).encode()
 key, nonce = os.urandom(32), os.urandom(12); pub = serialization.load_pem_public_key(PUB); ek = pub.encrypt(key, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
 open("cb_now.bin", "wb").write(ek + nonce + AESGCM(key).encrypt(nonce, gzip.compress(out, 9), None)); print("完成", last, len(live), "檔", len(iss), len(stk), os.path.getsize("cb_now.bin"))
+# 1798825292
