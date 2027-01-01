@@ -1,22 +1,15 @@
-"""試查「轉換(附認股權)公司債公告彙總表」。"""
-import json, re, time, html, requests
+"""試查「轉換(附認股權)公司債公告彙總表」：記錄表單欄位、各區塊標題與轉換價調整的寫法。"""
+import json, re, time, html, traceback, requests
 S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"; out = {}; M = "https://mopsov.twse.com.tw/mops/web/"
-txt = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<(script|style).*?</\1>|<!--.*?-->|<[^>]+>", " ", h, flags=re.S))).strip()
-for p in ("t108sb08_1_q2", "t108sb08"):
-    h = S.get(M + p, timeout=40).content.decode("utf-8", "replace"); f = [x for x in re.findall(r"<form.*?</form>", h, re.S) if "autoComplete" not in x]; out["表單 " + p] = [re.sub(r"\s+", " ", re.sub(r"<!--.*?-->|style=\"[^\"]*\"|<option.*?</option>", "", x, flags=re.S))[:3800] for x in f]; time.sleep(3)
-    act = [re.search(r'action=[\'"]([^\'"]+)', x)[1] for x in f]; out["動作 " + p] = act
-    for x in f[:1]:
-        inp = {}
-        for t in re.findall(r"<input[^>]+>", x):
-            n, v = re.search(r'name\s*=\s*[\'"]?([^\'"\s>]+)', t), re.search(r'value\s*=\s*[\'"]([^\'"]*)', t)
-            if n and "button" not in t: inp[n[1]] = v[1] if v else ""
-        for s in re.findall(r'<select[^>]*name\s*=\s*[\'"]?([^\'"\s>]+)', x): inp.setdefault(s, "")
-        out["欄位 " + p] = inp
-        for mk in ("sii", "otc"):
-            d = {**inp, "TYPEK": mk, "year": "115", "month": "08"}
-            r = S.post("https://mopsov.twse.com.tw" + re.search(r'action=[\'"]([^\'"]+)', x)[1], data=d, timeout=60); t = r.content.decode("utf-8", "replace"); out[f"查詢 {p} {mk}"] = {"長度": len(t), "文字": txt(t)[:3000], "原始": t[:200] + " … " + t[3000:5500]}
-            for c in ("4760", "4581", "4714", "4749", "1727", "1316"):
-                k = [m.start() for m in re.finditer(r">\s*" + c + r"\s*<", t)]
-                if k: out[f"{p} {mk} {c}"] = [re.sub(r"\s+", " ", t[i:i + 1500]) for i in k[:3]]
-            time.sleep(4)
+txt = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>|<!--.*?-->", " ", h, flags=re.S)))).strip()
+try:
+    h = S.get(M + "t108sb08_1_q2", timeout=40).content.decode("utf-8", "replace")
+    i = h.find("ajax_t108sb08"); out["表單"] = [re.sub(r"\s+", " ", t)[:220] for t in re.findall(r"<(?:input|select|form)[^>]+>", h[max(0, i - 300):]) if "onKey" not in t][:60]; time.sleep(3)
+    for mk, y, m in (("otc", 115, "08"), ("otc", 115, "12"), ("sii", 115, "08"), ("otc", 110, "08")):
+        d = {"encodeURIComponent": 1, "step": 1, "firstin": 1, "off": 1, "TYPEK": mk, "co_id_1": "", "co_id_2": "", "year": y, "month": m, "b_date": "", "e_date": ""}
+        r = S.post(M + "ajax_t108sb08_1_q2", data=d, timeout=90); t = r.content.decode("utf-8", "replace"); rows = [[txt(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", x, re.S)] for x in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S)]
+        adj = [x for x in rows if any("調整為" in c or "重設" in c or "調整" in c for c in x)]
+        out[f"{mk}{y}{m}"] = {"狀態": r.status_code, "長度": len(t), "標題": [txt(x) for x in re.findall(r"<(?:center|font|h\d|b|span|div)[^>]*>([^<]*公告[^<]*)<", t)][:60], "列": len(rows), "調整": len(adj), "調整樣本": [a[:-1] for a in adj[:25]], "其他樣本": [a[:-1] for a in rows if a and not any("停止受理" in c or "調整" in c or "公司代號" in c or "開始之轉換" in c or "開始上市" in c for c in a)][:30], "開頭": txt(t)[:200]}
+        time.sleep(5)
+except Exception: out["錯誤"] = traceback.format_exc()[-1500:]
 json.dump(out, open("cb_check.json", "w"), ensure_ascii=False, indent=1)
