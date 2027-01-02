@@ -94,7 +94,7 @@ def stock(x, ref, wend, mend):
     i = np.arange(T)
     with np.errstate(invalid="ignore"):
         x_ = np.flatnonzero((W["k"] > W["d"]) & (W["k0"] <= W["d0"]) & (we | (i == T - 1)) & (W["b"] > KD_N - 1) & (i >= T - BACK))
-        dead = np.flatnonzero((M["k"] < M["d"]) & (M["k0"] >= M["d0"]) & me)
+        dead = np.flatnonzero((M["k"] < M["d"]) & (M["k0"] >= M["d0"]) & me & (M["b"] > KD_N - 1))      # 剛上市、第一個月KD 沒有上一期可比，不算交叉
         mb, conf, hz = M["k"] > M["d"], M["k0"] > M["d0"], M["osc"] > 0
     at = ref["i"].reindex(x.index).to_numpy()
     p = lambda j: [int(at[j]), round(float(o[j + 1]), 2) if j + 1 < T else 0]
