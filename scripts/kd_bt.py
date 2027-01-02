@@ -125,4 +125,30 @@ if __name__ == "__main__":
                 on[i] = s
             R.append(chip.curve(P, on, i0)[0][-1] - 1)
         out["最多10檔，隨機挑"][a] = [round(float(z) * 100) for z in np.percentile(R, (10, 50, 90))] + [round(float((np.array(R) > m[-1] - 1).mean()) * 100)]
+    # ---------- 第二輪：月KD 要確認多久、每個條件各自有沒有貢獻、怎麼賣 ----------
+    Z = out["第二輪"] = {}
+    with np.errstate(all="ignore"):
+        we = b(W["end"]) & elig; age = np.where(mb, np.nan_to_num(M["ago"], nan=999), 999); conf = mb & (M["k0"] > M["d0"]); U = P.up; z = W["dif"] > 0; hz = M["osc"] > 0
+        Z["月多頭多久了"] = {k: J.all(wx & v, HS) for k, v in {"這個月才交叉（還沒確認）": mb & ~conf, "上個月底已確認": conf, "確認滿1個月": conf & (age == 1), "2～3個月": conf & (age >= 2) & (age <= 3), "4～6個月": conf & (age >= 4) & (age <= 6), "7～12個月": conf & (age >= 7) & (age <= 12), "超過12個月": conf & (age > 12) & (age < 999)}.items()}
+        Z["每個條件的貢獻（每週最後一天）"] = {k: J.all(we & v, HS) for k, v in {"什麼都不看，只要60MA在上": U, "只要月KD確認多頭": conf, "60MA在上＋月KD多頭": U & conf, "60MA在上＋月KD空頭": U & ~mb, "60MA在上＋月KD多頭＋本週周KD交叉": U & conf & b(W["x"]), "60MA在上＋月KD多頭＋周KD多頭但沒交叉": U & conf & wbull & ~b(W["x"]), "60MA在上＋月KD多頭＋周KD空頭": U & conf & ~wbull, "60MA在上＋月KD空頭＋本週周KD交叉": U & ~mb & b(W["x"]), "60MA在下＋月KD多頭＋本週周KD交叉": ~U & conf & b(W["x"])}.items()}
+        core = wx & conf & U
+        Z["核心再加"] = {k: {"有": J.all(core & f, HS), "沒有": J.all(core & ~f, HS)} for k, f in {**{k: F[k] for k in ("日MACD柱>0", "日MACD線>0", "周MACD柱>0", "周MACD線>0", "周MACD柱變大", "月MACD柱>0", "股價在60MA上", "量放大1.5倍", "近5天策略二", "大盤在240MA上", "成交3億以上")}, "月K50以上": M["k"] >= 50, "月K80以上": M["k"] >= 80, "周K80以上": W["k"] >= 80, "周K50以下": W["k"] < 50, "離60MA超過20%": P.d60 > .2}.items()}
+        sets = {"核心": core, "核心＋周MACD線>0": core & z, "核心＋月MACD柱>0": core & hz, "核心＋月K50以上": core & (M["k"] >= 50), "核心（不看60MA）": wx & conf, "核心（不看60MA）＋周MACD線>0": wx & conf & z}
+        ma60 = pd.DataFrame(P.A).rolling(60).mean().to_numpy(); under = P.A < ma60; gone = ~U & ~np.isnan(P.ma_s)
+    Z["組合"] = {}
+    for a, e in sets.items():
+        for q, on in (("周死亡交叉賣", keep(e, wd)), ("月死亡交叉賣", keep(e, md)), ("抱60天", wb.hold(e, 60)), ("抱120天", wb.hold(e, 120)), ("跌破60MA賣", keep(e, under)), ("60MA跌破240MA賣", keep(e, gone)), ("月死亡交叉賣，停損10%", stop(e, md, P, .1)), ("月死亡交叉賣，停損20%", stop(e, md, P, .2))):
+            on[:i0] = 0; c, m = chip.curve(P, on, i0); Z["組合"][f"{a}｜{q}"] = {"總報酬": round((c[-1] - 1) * 100), "最大跌幅": chip.fall(c), "平均持股": round(float((on[i0:] > 0).sum(1).mean())), "最後持股": int((on[-1] > 0).sum()), "每年": year(c), **trades(P, on, i0)}
+    fri = b(W["end"]).any(1); Z["每週新訊號"] = {k: {"平均": round(float(e[i0:][fri[i0:]].sum(1).mean()), 1), "中位": float(np.median(e[i0:][fri[i0:]].sum(1))), "最近8週": [int(x) for x in e[fri].sum(1)[-8:]]} for k, e in sets.items()}
+    Z["最多10檔，隨機挑"] = {}
+    for a, e, x in (("核心｜月死亡交叉賣", core, md), ("核心｜周死亡交叉賣", core, wd), ("核心（不看60MA）｜月死亡交叉賣", wx & conf, md), ("隨便買（60MA在上）｜月死亡交叉賣", we & U, md), ("隨便買（全部）｜月死亡交叉賣", we, md)):
+        R, D_ = [], []
+        for _ in range(60):
+            on, s = np.zeros((T, n), int), np.zeros(n, bool)
+            for i in range(i0, T):
+                s &= ~x[i]; q = np.flatnonzero(e[i] & ~s & ~x[i]); k = 10 - int(s.sum())
+                if k > 0 and len(q): s[g.permutation(q)[:k]] = True
+                on[i] = s
+            c = chip.curve(P, on, i0)[0]; R.append(c[-1] - 1); D_.append(chip.fall(c))
+        Z["最多10檔，隨機挑"][a] = {"總報酬（差10%、中間、好10%）": [round(float(v) * 100) for v in np.percentile(R, (10, 50, 90))], "贏大盤的比例": round(float((np.array(R) > m[-1] - 1).mean()) * 100), "最大跌幅中位": round(float(np.median(D_)), 1)}
     json.dump(out, open("kd_bt.json", "w"), ensure_ascii=False, indent=1, default=float); print("完成", out["範圍"])
