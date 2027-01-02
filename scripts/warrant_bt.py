@@ -160,7 +160,9 @@ def run(P, W, have):
     # 組合淨值
     i0 = int(np.flatnonzero(full)[0]); res["組合"] = {}
     P2 = P
-    rules = {"500萬3倍": hot, "500萬3倍＋漲不到10%": hot & (own5 < .1), "1000萬3倍": (net >= 1000) & (x >= 3), "500萬3倍＋60MA在上": hot & P.up, "500萬3倍＋60MA＋大量區": hot & P.up & (P.pos[60] == 1), "連續買": st == 2}
+    rules = {"500萬3倍": hot, "500萬3倍＋漲不到10%": hot & (own5 < .1), "1000萬3倍": (net >= 1000) & (x >= 3), "500萬3倍＋60MA在上": hot & P.up, "500萬3倍＋60MA＋大量區": hot & P.up & (P.pos[60] == 1), "連續買": st == 2,
+             "500萬3倍＋飆股訊號": hot & G["近5天有飆股訊號"], "500萬3倍＋5億以上": hot & (P.amt20 >= 5), "500萬3倍＋飆股訊號＋5億以上": hot & G["近5天有飆股訊號"] & (P.amt20 >= 5), "只有飆股訊號（沒爆買）": (P.sig > 0) & ~hot, "只有飆股訊號＋5億以上": (P.sig > 0) & ~hot & (P.amt20 >= 5)}
+    res["加條件"] = {k: J.all(rules[k], (1, 5, 10, 20)) for k in list(rules)[-5:]}
     for t, e in rules.items():
         for h in (5, 10, 20):
             v, m = chip.curve(P2, np.where(ok[:, None], hold(e & J.elig, h), 0), i0)
