@@ -268,7 +268,7 @@ def state(net, x):
 b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 
 
-def page(hist, names, data, err=None):
+def page(hist, names, data, err=None, sig=None):
     """給網頁的資料，以及每檔股票的摘要。"""
     days, code, X = table(hist)
     if len(days) < NEED:
@@ -277,13 +277,15 @@ def page(hist, names, data, err=None):
     use = [j for j, c in enumerate(code) if c in tick]
     code, X = [code[j] for j in use], X[:, :, use]
     x, d = times(X[0]), np.datetime64(days[-1])
-    st, chg = state(X[0], x), []
+    st, chg, sg = state(X[0], x), [], []
     for c in code:
         df = data[tick[c]]
         a = (df["a"] if "a" in df else df["c"])[:d].to_numpy()
         chg.append(round(float(a[-1] / a[-6] - 1) * 100, 2) if len(a) > 5 and a[-6] > 0 and df.index[df.index <= d][-1] == d else None)
+        y = (sig or {}).get(tick[c])                                         # 策略二「兩欄都亮」近 5 天有沒有出現過
+        sg.append(int(y is not None and bool(np.any(y[max(0, len(a) - 5):len(a)]))))
     det = hist.get("det") or {}
-    res = {"date": days[-1], "days": days, "code": code, "chg": chg, "st": st, "s": SHORT,
+    res = {"date": days[-1], "days": days, "code": code, "chg": chg, "sg": sg, "st": st, "s": SHORT,
            "n": b64(X[0].T.astype("<i4")), "a": b64(X[1][-SHORT:].T.astype("<i4")), "p": b64(X[2][-SHORT:].T.astype("<i4")),
            "det": det.get("v", {}) if det.get("date") == days[-1] else {}}
     f = Path(__file__).with_name("warrant_study.json")

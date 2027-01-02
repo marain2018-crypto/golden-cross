@@ -1,8 +1,9 @@
 """策略八（個股）：10 種籌碼和 1、5、20 個交易日前相比變了多少。
 借券賣出餘額、當沖來自證交所與櫃買中心；千張大戶、小股東來自集保結算所每週公布的股權分散表；
 三大法人、融資融券、權證沿用策略一、四、六已經抓好的資料。歷史存在網站自己的加密檔 data/cxhist.json。"""
-import base64, csv, io, re, time
+import base64, csv, io, json, re, time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 import requests
@@ -12,9 +13,11 @@ GAPS = (1, 5, 20)
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 MK = ("上市", "上櫃")
 NONE = -2 ** 31
-# 名稱, 單位, 增加算好（1）或壞（-1）
-KIND = [("外資", "張", 1), ("投信", "張", 1), ("自營商", "張", 1), ("千張大戶", "%", 1), ("小股東", "%", -1),
-        ("融資", "張", -1), ("融券", "張", -1), ("借券賣出", "張", -1), ("當沖", "%", -1), ("權證", "萬", 1)]
+# 名稱, 單位, 增加是 1 或 -1（只影響顏色深淺的正負）, 哪一邊算進分數：u 加分、d 扣分。
+# 依 2024/12～2026/12 的回測（chipsx_study.json）決定：只有外資買賣超、投信買超、借券賣出增加，前後兩段都有效；融資和一般說法相反，其他看不出關係。
+KIND = [("外資", "張", 1, "ud"), ("投信", "張", 1, "u"), ("自營商", "張", 1, ""), ("千張大戶", "%", 1, ""), ("小股東", "%", -1, ""),
+        ("融資", "張", -1, ""), ("融券", "張", -1, ""), ("借券賣出", "張", -1, "d"), ("當沖", "%", -1, ""), ("權證", "萬", 1, "")]
+STUDY = Path(__file__).with_name("chipsx_study.json")
 # 多大才算「明顯」：買賣超占「平均成交量×天數」的比例；融資券同理；大戶與當沖是百分點
 BIG = {1: (.05, .03, .2, 10), 5: (.03, .015, .2, 7), 20: (.02, .01, .5, 5)}
 num = lambda s: int(str(s).replace(",", "").strip() or 0)
@@ -228,7 +231,8 @@ def page(hist, stocks, days, flows, credit, wr):
     dates = {"外資": last["法人"], "融資": last["信用"], "借券賣出": last["借券"], "當沖": last["當沖"]}
     return {"date": days[-1], "gaps": list(GAPS), "kind": [list(k) for k in KIND], "code": [s[0] for s in stocks], "scale": sc.tolist(),
             "v": pack(np.round(V * sc), "<i4", NONE), "z": pack(np.clip(np.round(Z * 20), -127, 127), "i1", -128), "px": pack(np.round(PX * 100), "<i4", NONE),
-            "last": {k: {m: v[m] for m in MK} for k, v in dates.items()}, "weeks": td, "wr": wr["date"] if wr and wr.get("date") else None}
+            "last": {k: {m: v[m] for m in MK} for k, v in dates.items()}, "weeks": td, "wr": wr["date"] if wr and wr.get("date") else None,
+            "study": json.loads(STUDY.read_text("utf-8")) if STUDY.exists() else None}
 
 
 def demo(names, data, days):

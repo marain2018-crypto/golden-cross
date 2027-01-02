@@ -201,7 +201,7 @@ def download(tickers):
     return res
 
 
-def warrants(vault, is_demo, names, data, day):
+def warrants(vault, is_demo, names, data, day, sig):
     """策略六。失敗時頁面顯示原因，不沿用前一天的名單；已抓的歷史不會遺失。回傳 (每檔摘要, 資料日期)。"""
     try:
         err = None
@@ -214,7 +214,7 @@ def warrants(vault, is_demo, names, data, day):
                     if d <= day and n > len(data) * .5]
             hist, err = warrant.update(hist, days, {v[0]: v[1] for v in names.values()})
             vault.write(OUT / "wrhist.json", hist)
-        page, each = warrant.page(hist, names, data, err)
+        page, each = warrant.page(hist, names, data, err, sig)
         vault.write(OUT / "wr.json", page)
         return each, page["date"], page
     except Exception as e:
@@ -406,7 +406,7 @@ def main():
     rows.sort(key=lambda x: (x["ago"], -x["lots"]))
     everything.sort(key=lambda x: x["code"])
     each, chip_date = strong(vault, is_demo, names, data, flows, day, sig, vps)
-    wr, wr_date, wr_page = warrants(vault, is_demo, names, data, day)
+    wr, wr_date, wr_page = warrants(vault, is_demo, names, data, day, sig)
     for x in everything:
         x["cs"], x["wa"] = each.get(x["code"]), wr.get(x["code"])
     vault.write(OUT / "all.json", everything)
