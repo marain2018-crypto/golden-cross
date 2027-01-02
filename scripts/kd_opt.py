@@ -81,4 +81,19 @@ if have.sum() > 100:
     for g in (5, 20):
         fl, cr = chipsx.BIG[g][:2]; f, t_, s_ = np.nan_to_num(roll(X["fi"], g) / (lots * g) / fl), np.nan_to_num(roll(X["it"], g) / (lots * g) / fl), np.nan_to_num((X["sb"] - old(X["sb"], g)) / (lots * g) / cr); a = (f >= 1).astype(int) - (f <= -1) + (t_ >= 1) - (s_ >= 1)
         out["籌碼"][f"{g}天"] = {k: J2.all(core & v, (20, 60)) for k, v in {"全部買點": np.ones((T, n), bool), "分數1以上": a >= 1, "分數0": a == 0, "分數-1以下": a <= -1, "外資買": f >= 1, "外資賣": f <= -1, "投信買": t_ >= 1, "借券增": s_ >= 1}.items()}
+# 第二輪：三種偏弱的買點合起來避開，以及只買幾檔的差別
+Y = out["偏弱"] = {}; w1, w2_, w3 = R["月K高低"] < .5, R["離賣出價"] < .5, R["離一年高點"] < .5; cnt = w1.astype(int) + w2_ + w3; good = core & (cnt == 0)
+Y["買點"] = {k: {**J.all(core & v, HS), "檔數": int((core & v)[i0:].sum())} for k, v in {"月K 在後半段": w1, "離賣出價太近": w2_, "離一年高點太遠": w3, "有任何一種": cnt > 0, "有兩種以上": cnt > 1, "都沒有": cnt == 0}.items()}
+cut = pd.Series(P.C[:, 0]).index; buf = 1 - M["sp"] / P.C; h2 = P.A / hi; L = lambda v: {k: J.all(core & q, HS) for k, q in v.items()}
+with np.errstate(all="ignore"):
+    Y["固定門檻"] = {"月K": L({"50以下": M["k"] < 50, "50～70": (M["k"] >= 50) & (M["k"] < 70), "70～80": (M["k"] >= 70) & (M["k"] < 80), "80以上": M["k"] >= 80}), "離賣出價": L({"5%以內": buf < .05, "5～10%": (buf >= .05) & (buf < .1), "10～20%": (buf >= .1) & (buf < .2), "20%以上": buf >= .2}), "離一年高點": L({"20%以上": h2 < .8, "10～20%": (h2 >= .8) & (h2 < .9), "10%以內": h2 >= .9})}
+    weakf = (M["k"] < 60) | (buf < .05) | (h2 < .8); Y["固定門檻合起來"] = {"偏弱（月K60以下、離賣出價5%內、或離高點20%以上）": {**J.all(core & weakf, HS), "檔數": int((core & weakf)[i0:].sum())}, "其他": {**J.all(core & ~weakf, HS), "檔數": int((core & ~weakf)[i0:].sum())}}
+Y["組合"] = {"全部": res(base), "避開偏弱（名次）": res(keep(good, md)), "避開偏弱（固定門檻）": res(keep(core & ~weakf, md)), "只買偏弱（固定門檻）": res(keep(core & weakf, md)), "全部，月中看到就賣": res(keep(core, early | md)), "避開偏弱（固定門檻），月中看到就賣": res(keep(core & ~weakf, early | md))}
+mon = np.array([d[:7] for d in P.ds]); dm = np.array([(mon[:i] == mon[i]).sum() for i in range(T)]); Y["月份中的時間"] = {k: J.all(core & col(v), HS) for k, v in {"月初第一週": dm < 5, "第二週": (dm >= 5) & (dm < 10), "第三週": (dm >= 10) & (dm < 15), "第四週以後": dm >= 15}.items()}
+core0 = core; Y["只買幾檔"] = {}
+for nm, e in (("全部買點", core0), ("避開偏弱", core0 & ~weakf)):
+    core = e
+    for N in (5, 10, 20):
+        Q = [res(pick(None, N, z), False) for z in range(3 if MINI else 100)]; Y["只買幾檔"][f"{nm} {N}檔"] = {k: [round(float(v)) for v in np.percentile([q[k] for q in Q], (10, 50, 90))] for k in ("總報酬", "前半", "後半", "最大跌幅")} | {"贏大盤": round(float(np.mean([q["總報酬"] > (chip.curve(P, base * 0, i0)[1][-1] - 1) * 100 for q in Q])) * 100)}
+core = core0
 json.dump(out, open("kd_opt.json", "w"), ensure_ascii=False, indent=1, default=float); print("完成", out["範圍"])
