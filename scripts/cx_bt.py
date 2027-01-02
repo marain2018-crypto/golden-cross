@@ -1,4 +1,4 @@
-"""策略八個股籌碼分數的回測：定義和正式網站相同（chipsx.BIG、方向），收盤後知道、隔天開盤買，和同一天所有股票比。只輸出統計（cx_bt.json）。"""
+"""策略八個股籌碼分數的回測：定義和正式網站相同（chipsx.BIG、方向），收盤後知道、隔天開盤買，和同一天所有股票比。只輸出統計（cx_bt.json）。完整版。"""
 import glob, gzip, json, warnings
 from collections import Counter
 import numpy as np, pandas as pd

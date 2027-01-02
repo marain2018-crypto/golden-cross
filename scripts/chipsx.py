@@ -63,6 +63,8 @@ def parse_dt(j, market, day):
         return None
     if (market == "上市" and j.get("date") != day.replace("-", "")) or (market == "上櫃" and t[1].get("date") != roc(day)):
         return None
+    if not t[1].get("fields") or "證券代號" not in str(t[1]["fields"][0]):
+        return None                                      # 沒有開盤的日子，官方回傳的是別的表
     F = [f.replace(" ", "") for f in t[1]["fields"]]
     if len(F) != 6 or F[3] != "當日沖銷交易成交股數":
         raise ValueError(f"{market}當沖欄位格式改變")
@@ -135,6 +137,8 @@ def update(cache, days, fetch=get, hold=holders, wait=2.0):
                         if v:
                             res[k][m][d] = v
                             fail[k] = 0
+                        elif d < days[-4]:
+                            res[k][m][d] = {}            # 早就該公布卻沒有資料：那天沒有開盤，記下來不再重抓
                         break
                     except Exception as e:
                         if i:
@@ -159,7 +163,8 @@ def page(hist, stocks, days, flows, credit, wr):
     """stocks：[(代號, 市場, 平均張數, DataFrame)]，只放最新交易日有資料的股票；days：交易日（舊到新）。
     v 是實際變化量、z 是強度（1＝明顯，正負代表對股價好或壞），都是 股票×期間×10 種。"""
     days = days[-DAYS:]
-    td, top = sorted(hist["td"]), lambda t: max((d for d in t if d in days), default=None)
+    days = [d for d in days if d == days[-1] or any(flows[m].get(d) for m in MK)]      # 價格來源偶爾多出沒有開盤的日子，兩個市場都沒有法人資料就拿掉
+    td, top = sorted(hist["td"]), lambda t: max((d for d in t if d in days and t[d]), default=None)
     last = {"法人": {m: top(flows[m]) for m in MK}, "信用": {m: top(credit[m]) for m in MK}, "借券": {m: top(hist["sbl"][m]) for m in MK}, "當沖": {m: top(hist["dt"][m]) for m in MK}}
     wn = {}
     if wr and wr.get("code"):
@@ -209,7 +214,7 @@ def page(hist, stocks, days, flows, credit, wr):
                 Z[i, q, 7] = -V[i, q, 7] / (lots * g) / cr
             d = last["當沖"][m]
             if d:
-                r = [hist["dt"][m][x].get(code, 0) / vol[x] * 100 if x in hist["dt"][m] and vol.get(x) else np.nan for x in days[max(0, at[d] - g - 19):at[d] + 1]]
+                r = [hist["dt"][m][x].get(code, 0) / vol[x] * 100 if hist["dt"][m].get(x) and vol.get(x) else np.nan for x in days[max(0, at[d] - g - 19):at[d] + 1]]
                 if len(r) == g + 20 and np.isfinite(r[-g:]).all() and np.isfinite(r[:-g]).sum() >= 15:
                     V[i, q, 8] = np.mean(r[-g:])
                     Z[i, q, 8] = -(V[i, q, 8] - np.nanmean(r[:-g])) / dy
