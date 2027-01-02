@@ -151,4 +151,18 @@ if __name__ == "__main__":
                 on[i] = s
             c = chip.curve(P, on, i0)[0]; R.append(c[-1] - 1); D_.append(chip.fall(c))
         Z["最多10檔，隨機挑"][a] = {"總報酬（差10%、中間、好10%）": [round(float(v) * 100) for v in np.percentile(R, (10, 50, 90))], "贏大盤的比例": round(float((np.array(R) > m[-1] - 1).mean()) * 100), "最大跌幅中位": round(float(np.median(D_)), 1)}
+    # ---------- 第三輪：網頁上每一種選項組合各自的成績 ----------
+    Q = out["選項"] = {}; RL = {"建議": core, "同時交叉": wx & b(M["up"]), "只看周KD": wx}
+    def ret(on):
+        a = np.r_[np.zeros((1, n), int), (on > 0).astype(int), np.zeros((1, n), int)]; d = np.diff(a, axis=0); px = np.where(np.isnan(P.OA), P.A, P.OA); R = []
+        for j in range(n):
+            for s_, e_ in zip(np.flatnonzero(d[:, j] == 1), np.flatnonzero(d[:, j] == -1)):
+                if s_ >= i0 and s_ + 1 < T and not P.locked[s_ + 1, j]: R.append(px[min(e_ + 1, T - 1), j] / px[s_ + 1, j] - 1 - COST)
+        r = np.array(R); return r[~np.isnan(r)]
+    for a, e in RL.items():
+        for mm in (0, 1):
+            for st in (0, 1):
+                ent = e & hz if mm else e; on = stop(ent, md, P, .1) if st else keep(ent, md); on[:i0] = 0; c, m = chip.curve(P, on, i0); r = ret(on)
+                Q[f"{a}|{mm}|{st}"] = {"總報酬": round((c[-1] - 1) * 100), "最大跌幅": chip.fall(c), "平均持股": round(float((on[i0:] > 0).sum(1).mean())), "每年": year(c), **trades(P, on, i0), "分布": [int(x) for x in np.histogram(r, [-9, -.3, -.2, -.1, 0, .1, .2, .5, 1, 99])[0]], "二十天": J.one(ent, 20).get("贏同類"), "六十天": J.one(ent, 60).get("贏同類"), "每週": round(float(ent[i0:][fri[i0:]].sum(1).mean()), 1), "曲線": [round(float(v), 3) for v in c[::21]]}
+    out["選項"]["大盤曲線"] = [round(float(v), 3) for v in m[::21]]; out["選項"]["日期"] = P.ds[i0:][::21]
     json.dump(out, open("kd_bt.json", "w"), ensure_ascii=False, indent=1, default=float); print("完成", out["範圍"])
