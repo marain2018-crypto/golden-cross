@@ -121,6 +121,26 @@ PF = {"營收年增20%，每月換": hold(E["營收年增 20% 以上"], wn), "�
       "創新高＋年增20%＋60MA在上，年增最高20檔": top(Y, A & P.up, 20), "創新高＋年增20%＋60MA在上，年增最高10檔": top(Y, A & P.up, 10), "創新高＋年增20%＋60MA在上，離高點最近20檔": top(near, A & P.up, 20), "月周KD": keep(core, md), "月周KD＋營收年增20%": keep(core & HD["營收年增 20% 以上"], md), "月周KD＋營收創新高年增20%": keep(core & HD["創新高＋年增 20%"], md), "月周KD＋近3月加速": keep(core & HD["近3月比近12月加速"], md), "月周KD＋營收沒成長": keep(core & HD["營收年減"], md),
       "一年漲幅前10%，每月換": hold(O["一年漲幅前10%"], me), "低波動前20%，每月換": hold(O["低波動前20%"], me), "低波動＋一年漲幅前30%，每月換": hold(O["低波動＋一年漲幅前30%"], me)}
 for k, v in PF.items(): out["組合"][k] = res(v); print(k, out["組合"][k]["總報酬"], flush=True)
+# 驗證：公布日往後延、只看成交大的、隨機挑幾檔、還有「和營收無關」的對照組
+V = out["驗證"] = {}; key = "創新高＋年增 20%"; sd0 = sd.copy()
+for dl in (0, 3, 5, 10):
+    sd = np.where(sd0 >= 0, np.minimum(sd0 + dl, T - 1), -1); e, hd = spread(C[key]), spread(C[key], True); wn = np.zeros(T, bool); wn[sd[sd >= 0]] = True
+    V[f"晚 {dl} 天才買"] = {"營收單獨": J.all(e, HS), "月周KD＋營收": J.all(core & hd, HS), "組合：營收＋離高點10%內": res(hold(e & (near >= .9), wn)), "組合：月周KD＋營收": res(keep(core & hd, md))}
+sd = sd0; hd = HD[key]; big = P.amt20 >= 3
+V["成交3億以上"] = {"營收單獨": J.all(E[key] & big, HS), "月周KD＋營收": J.all(core & hd & big, HS), "組合：月周KD＋營收": res(keep(core & hd & big, md))}
+old = {k: spread(np.r_[np.zeros((6, n), bool), np.nan_to_num(C[k][:-6]).astype(bool)]) for k in (key,)}; V["對照：用半年前的營收"] = {"營收單獨": J.all(old[key], HS)}
+g = np.random.default_rng(3); cc = core & hd; V["月周KD＋營收，隨機挑"] = {}
+for N in (5, 10, 20):
+    Q = []
+    for z in range(3 if MINI else 100):
+        on, s_ = np.zeros((T, n), int), np.zeros(n, bool)
+        for i in range(i0, T):
+            s_ &= ~md[i]; q = np.flatnonzero(cc[i] & ~s_ & ~md[i]); k = N - int(s_.sum())
+            if k > 0 and len(q): s_[g.permutation(q)[:k]] = True
+            on[i] = s_
+        v, mk = chip.curve(P, on, i0); Q.append((v[-1] * 100 - 100, chip.fall(v), v[-1] > mk[-1]))
+    Q = np.array(Q, float); V["月周KD＋營收，隨機挑"][f"{N}檔"] = {"總報酬": [round(float(v)) for v in np.percentile(Q[:, 0], (10, 50, 90))], "最大跌幅": [round(float(v)) for v in np.percentile(Q[:, 1], (10, 50, 90))], "贏大盤": round(float(Q[:, 2].mean()) * 100)}
+V["現在符合"] = {"營收創新高＋年增20%（最新公布）": int((C[key][-1] & elig[-1]).sum()), "月周KD＋營收 最近8週": [int(x) for x in cc[b(W["x"]).any(1)].sum(1)[-8:]], "每週平均": round(float(cc[i0:].sum() / max(1, b(W["x"])[i0:].any(1).sum())), 1)}
 m = chip.curve(P, np.zeros((T, n), int), i0)[1]; al = [1.]
 for i in range(i0 + 1, T): al.append(al[-1] * (1 + np.nanmean(P.A[i][elig[i - 1]] / P.A[i - 1][elig[i - 1]] - 1)))
 al = np.array(al); out["組合"]["大盤含息"] = {"總報酬": round((m[-1] - 1) * 100), "最大跌幅": chip.fall(m), "每年": year(m)}; out["組合"]["全部股票平均"] = {"總報酬": round((al[-1] - 1) * 100), "最大跌幅": chip.fall(al), "每年": year(al)}
