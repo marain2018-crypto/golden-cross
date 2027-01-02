@@ -19,4 +19,5 @@ for c, s in zip(p["code"], p["s"]):
         if len(e) > 4 and e[4] >= 0 and T[e[4]] >= "2026-01-01": X.add((c, T[e[4]][:7]))
         if len(e) > 3 and T[e[2]] in ds and abs(x.o.iloc[ds.index(T[e[2]])] - e[3]) > .006: px += 1
 out |= {"2026 買點": [len(A), len(B), len(A & B)], "月死亡交叉（正式版有用到的都在回測裡）": [len(X), len(X - Y)], "買進價不同": px, "每週買點": [sum(e[0] == w and e[1] & 7 == 7 for s in p["s"] for e in s[12]) for w in p["wk"]]}
+out["對不上的月數"] = Counter(len(data[tick[c]].index.to_period("M").unique()) for c, m in X - Y).most_common(5)
 print("::notice title=核對::" + json.dumps(out, ensure_ascii=False))
